@@ -1,4 +1,10 @@
 {
+  "0.3.0": {
+    "en": "Parental control by profile (pause internet access for a set time or until resumed, also from Flows), MAC filter shown read-only, \"FreeboxPlan summary\" dashboard widget.",
+    "fr": "Contrôle parental par profil (couper l’accès Internet pour une durée ou jusqu’à la reprise, aussi par Flow), filtrage MAC affiché en lecture seule, widget de tableau de bord « Résumé FreeboxPlan ».",
+    "nl": "Ouderlijk toezicht per profiel (internettoegang pauzeren voor een bepaalde tijd of tot hervatten, ook via Flows), MAC-filter alleen-lezen weergegeven, dashboardwidget „FreeboxPlan-overzicht”.",
+    "de": "Kindersicherung pro Profil (Internetzugang für eine Dauer oder bis zur Fortsetzung sperren, auch per Flow), MAC-Filter schreibgeschützt angezeigt, Dashboard-Widget „FreeboxPlan-Übersicht“."
+  },
   "0.2.0": {
     "en": "Download and upload rate per Wi-Fi device, history of internet outages, Wi-Fi guest access (create, list, delete, also from Flows), live presence: a chosen device arrives on or leaves the network (Wi-Fi and Ethernet).",
     "fr": "Débits par appareil Wi-Fi, historique des coupures d’Internet, accès Wi-Fi invités (création, liste, suppression, aussi par Flow), présence en direct : un appareil choisi arrive sur le réseau ou le quitte (Wi-Fi et Ethernet).",

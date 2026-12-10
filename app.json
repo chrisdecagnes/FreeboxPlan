@@ -1,7 +1,7 @@
 {
   "_comment": "Ce fichier est généré depuis .homeycompose, ne pas modifier directement.",
   "id": "fr.cpistre.freeboxplan",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
