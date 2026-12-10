@@ -88,7 +88,12 @@ Write-Ok $moi
 
 # --- 3. Choix de l'app -----------------------------------------------------
 if (-not $Path) {
-  if (-not $Racine) { $Racine = Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
+  if (-not $Racine) {
+    # Remonte jusqu'au dossier qui contient les dossiers « projet ... » (ex. Documents).
+    $d = Get-Item -LiteralPath $PSScriptRoot
+    while ($d -and -not (Get-ChildItem -LiteralPath $d.FullName -Directory -Filter 'projet *' -ErrorAction SilentlyContinue)) { $d = $d.Parent }
+    $Racine = if ($d) { $d.FullName } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
+  }
   Write-Etape "Recherche des apps Homey dans $Racine"
   $apps = @(Find-AppsHomey $Racine)
   if ($apps.Count -eq 0) { Write-Erreur 'Aucune app Homey (app.json) trouvée.'; exit 1 }
