@@ -1,6 +1,6 @@
 # Historique des versions
 
-## Non publié
+## 0.2.0 — débits, coupures, accès invités, présence en direct
 
 - **Présence en direct** : flux d’événements de la box (WebSocket `ws/event`, client sans dépendance dans `lib/ws.js`), reconnexion automatique. Cartes « un appareil choisi arrive sur le réseau / quitte le réseau » et condition « est sur le réseau », Wi-Fi et Ethernet ; départ après un délai de grâce réglable (5 min par défaut). Les relevés périodiques servent de secours.
 - **Débits par appareil Wi-Fi** (appareils reliés au Freebox Server) : affichés dans l’onglet Wi-Fi ; carte Flow « le débit d’un appareil Wi-Fi dépasse N Mbit/s » (au franchissement).

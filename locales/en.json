@@ -163,7 +163,7 @@
     "guest_password": "password: __k__",
     "confirm_guest_delete": "Delete guest access “__name__”? Guests using it will be disconnected.",
     "delete_guest": "Delete",
-    "guest_hint": "Same Wi-Fi network, with its own password that expires. “Internet only”: guests cannot see your devices.",
+    "guest_hint": "A separate guest Wi-Fi network, with its own password that expires. “Internet only”: guests cannot see your devices.",
     "presence_grace": "Device gone after (min)",
     "live": "Live events",
     "live_on": "connected",

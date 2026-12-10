@@ -1,6 +1,6 @@
 # FreeboxPlan — cahier des charges
 
-Version visée : 0.1.0 · Application Homey Pro (SDK 3) · identifiant `fr.cpistre.freeboxplan` · licence GPL-3.0
+Version visée : 0.2.0 · Application Homey Pro (SDK 3) · identifiant `fr.cpistre.freeboxplan` · licence GPL-3.0
 
 ## 1. Objet
 

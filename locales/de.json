@@ -163,7 +163,7 @@
     "guest_password": "Passwort: __k__",
     "confirm_guest_delete": "Gastzugang „__name__“ löschen? Gäste, die ihn nutzen, werden getrennt.",
     "delete_guest": "Löschen",
-    "guest_hint": "Gleiches WLAN mit eigenem, ablaufendem Passwort. „Nur Internet“: Gäste sehen Ihre Geräte nicht.",
+    "guest_hint": "Separates Gast-WLAN mit eigenem, ablaufendem Passwort. „Nur Internet“: Gäste sehen Ihre Geräte nicht.",
     "presence_grace": "Gerät weg nach (Min.)",
     "live": "Live-Ereignisse",
     "live_on": "verbunden",
