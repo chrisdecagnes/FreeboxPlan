@@ -2,6 +2,9 @@
 
 ## Non publié
 
+- **Débits par appareil Wi-Fi** (appareils reliés au Freebox Server) : affichés dans l’onglet Wi-Fi ; carte Flow « le débit d’un appareil Wi-Fi dépasse N Mbit/s » (au franchissement).
+- **Historique des coupures** : coupures d’Internet et redémarrages relevés par l’app (50 derniers), résumé 7 / 30 jours dans l’onglet Freebox, capacité « Coupures (30 jours) » suivie dans Insights.
+- **Accès Wi-Fi invité** : liste, création (nom, durée, Internet seul ou tout le réseau, mot de passe tiré au hasard) et suppression dans l’onglet Wi-Fi ; cartes Flow « créer un accès invité » (jetons nom du Wi-Fi, mot de passe, durée) et « supprimer tous les accès invités ».
 - Tuile **Freebox Server** enrichie : état de la liaison, média (FTTH / xDSL), débits maximums de la ligne (montant et descendant), version du firmware.
 - Modèle reconnu (Pop, Delta, Ultra, Revolution, Mini 4K) : nom et icône propres au modèle à l’ajout de l’appareil, modèle / carte / firmware / média dans les réglages de l’appareil.
 - Nouvelle icône générique pour le Freebox Server.

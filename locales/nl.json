@@ -142,7 +142,28 @@
     "api": "API-versie",
     "unpair": "Ontkoppelen",
     "unpair_hint": "Verwijder FreeboxPlan ook in Freebox OS → Gestion des accès → Applications om de toegang helemaal in te trekken.",
-    "confirm_unpair": "FreeboxPlan ontkoppelen van de Freebox? De apparaten blijven, maar worden niet meer bijgewerkt."
+    "confirm_unpair": "FreeboxPlan ontkoppelen van de Freebox? De apparaten blijven, maar worden niet meer bijgewerkt.",
+    "outages": "Internetstoringen",
+    "outages_summary": "__n7__ in 7 dagen, __n30__ in 30 dagen (__min__ min in totaal)",
+    "no_outage": "Geen storing geregistreerd.",
+    "outage_item": "Internet __min__ min uitgevallen",
+    "outage_ongoing": "Internet uitgevallen (bezig)",
+    "reboot_item": "Box herstart",
+    "outage_hint": "Door Homey geregistreerd: een storing terwijl Homey of de box onbereikbaar is, staat er niet in.",
+    "guests": "Gasttoegang",
+    "no_guest": "Geen actieve gasttoegang.",
+    "guest_desc": "Naam",
+    "guest_hours": "Duur (u)",
+    "guest_access": "Toegang",
+    "net_only": "Alleen internet",
+    "full": "Hele netwerk",
+    "guest_create": "Aanmaken",
+    "guest_created": "Wifi: __ssid__ · wachtwoord: __password__",
+    "guest_left": "nog __t__",
+    "guest_password": "wachtwoord: __k__",
+    "confirm_guest_delete": "Gasttoegang ‘__name__’ verwijderen? Gasten die hem gebruiken, worden losgekoppeld.",
+    "delete_guest": "Verwijderen",
+    "guest_hint": "Zelfde wifi-netwerk, met een eigen wachtwoord dat verloopt. ‘Alleen internet’: gasten zien je apparaten niet."
   },
   "line_state": {
     "up": "Actief",
@@ -150,5 +171,8 @@
     "going_up": "Verbinden…",
     "going_down": "Verbreken…",
     "unknown": "Onbekend"
+  },
+  "guest": {
+    "default_name": "Gasten"
   }
 }

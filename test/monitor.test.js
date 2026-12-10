@@ -62,3 +62,10 @@ test('signal faible : une seule fois, puis de nouveau après remontée de 5 dB',
   r = diff(c(-68), c(-77), r.mem);
   assert.deepStrictEqual(types(r), ['weak_signal']);
 });
+
+test('débit par appareil : événement seulement si l’appareil n’est pas au repos', () => {
+  const { diff } = require('../lib/monitor');
+  const c = (down) => ({ at: 1, connection: { up: true }, system: {}, wifi: {}, repeaters: [], clients: [{ mac: 'A', name: 'Tel', ap: 'gateway', down, up: 0.1 }] });
+  assert.ok(diff(c(2), c(40)).events.some((e) => e.type === 'client_rate' && e.down === 40 && e.previous === 2));
+  assert.ok(!diff(c(0.2), c(0.5)).events.some((e) => e.type === 'client_rate'));
+});

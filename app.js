@@ -5,6 +5,33 @@ const { FreeboxClient, DEFAULT_HOST, redact } = require('./lib/freebox');
 const N = require('./lib/normalize');
 const D = require('./lib/diagnostic');
 const M = require('./lib/monitor');
+const O = require('./lib/outages');
+const crypto = require('crypto');
+
+/** Mot de passe invité : 12 caractères faciles à dicter (sans 0/O, 1/l/I). */
+function guestPassword(len = 12) {
+  const abc = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.randomBytes(len);
+  let s = '';
+  for (let i = 0; i < len; i += 1) s += abc[bytes[i] % abc.length];
+  return s;
+}
+
+/** Accès invités tels que la page et les Flows les utilisent. */
+function guestList(keys) {
+  return (Array.isArray(keys) ? keys : []).map((k) => {
+    const p = k.params || {};
+    return {
+      id: k.id,
+      description: p.description || '',
+      remaining: typeof k.remaining === 'number' ? k.remaining : null,
+      duration: typeof p.duration === 'number' ? p.duration : null,
+      accessType: p.access_type || null,
+      maxUse: typeof p.max_use_count === 'number' ? p.max_use_count : null,
+      key: p.key || null,
+    };
+  });
+}
 
 const PAIR_TIMEOUT = 3 * 60000; // l'utilisateur a 3 minutes pour valider sur la box
 const PAIR_POLL = 2000;
@@ -30,6 +57,8 @@ class FreeboxPlanApp extends Homey.App {
     this.findings = [];
     this.lastError = null;
     this.mem = this.homey.settings.get('mem') || {};
+    this.outages = this.homey.settings.get('outages') || [];
+    this.guests = [];
     this.neighbors = {};
     this.neighborsAt = 0;
     this.pairing = null;
@@ -90,10 +119,11 @@ class FreeboxPlanApp extends Homey.App {
     try {
       const [system, connection] = await Promise.all([c.system(), c.connection()]);
       const opt = async (f) => { try { return await f(); } catch (e) { return undefined; } };
-      const [wifiConfig, planning, aps, hosts, repeaters] = await Promise.all([
+      const [wifiConfig, planning, aps, hosts, repeaters, guests] = await Promise.all([
         opt(() => c.wifiConfig()), opt(() => c.wifiPlanning()), opt(() => c.accessPoints()),
-        opt(() => c.hosts()), opt(() => c.repeaters()),
+        opt(() => c.hosts()), opt(() => c.repeaters()), opt(() => c.guestKeys()),
       ]);
+      if (guests) this.guests = guestList(guests);
       const stations = {};
       await Promise.all((aps || []).map(async (ap) => { stations[ap.id] = await opt(() => c.stations(ap.id)); }));
       const cfg = this.config();
@@ -124,6 +154,9 @@ class FreeboxPlanApp extends Homey.App {
     const { events, mem } = M.diff(this.snap, next, this.mem, cfg);
     this.mem = mem;
     this.homey.settings.set('mem', mem);
+    const before = this.outages;
+    events.forEach((ev) => { this.outages = O.record(this.outages, ev, next.at); });
+    if (this.outages !== before) this.homey.settings.set('outages', this.outages);
     const prevCodes = new Set(this.findings.map((f) => f.code + JSON.stringify(f.params.name || '')));
     const hadSnap = !!this.snap;
     this.snap = next;
@@ -185,6 +218,7 @@ class FreeboxPlanApp extends Homey.App {
         await t.client_disconnected.trigger(client(ev));
         return t.device_disconnected.trigger(client(ev), { mac: ev.mac });
       case 'weak_signal': return t.weak_signal.trigger({ ...client(ev), signal: ev.signal });
+      case 'client_rate': return t.client_rate_above.trigger({ ...client(ev), rate: ev.down }, { down: ev.down, previous: ev.previous });
       case 'repeater_online':
       case 'repeater_offline': {
         const dev = this.repeaterDevice(ev.id);
@@ -223,7 +257,7 @@ class FreeboxPlanApp extends Homey.App {
     const T = (id) => f.getTriggerCard(id);
     this.cards = {};
     ['internet_lost', 'internet_restored', 'rebooted', 'temperature_above', 'wifi_changed', 'client_connected',
-      'client_disconnected', 'device_connected', 'device_disconnected', 'weak_signal', 'diag_new'].forEach((id) => {
+      'client_disconnected', 'device_connected', 'device_disconnected', 'weak_signal', 'client_rate_above', 'diag_new'].forEach((id) => {
       this.cards[id] = T(id);
     });
     this.cards.repeater_online = f.getDeviceTriggerCard('repeater_online');
@@ -231,6 +265,8 @@ class FreeboxPlanApp extends Homey.App {
 
     this.cards.temperature_above.registerRunListener(async (args, state) => typeof state.previous === 'number'
       && state.previous < args.temperature && state.temp >= args.temperature);
+    this.cards.client_rate_above.registerRunListener(async (args, state) => typeof state.previous === 'number'
+      && state.previous < args.rate && state.down >= args.rate);
     ['device_connected', 'device_disconnected'].forEach((id) => {
       this.cards[id].registerRunListener(async (args, state) => !!args.client && args.client.mac === state.mac);
       this.cards[id].registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
@@ -256,6 +292,11 @@ class FreeboxPlanApp extends Homey.App {
     f.getActionCard('channel_optimize').registerRunListener(async () => this.optimizeChannel());
     f.getActionCard('channel_auto').registerRunListener(async () => this.channelAuto());
     f.getActionCard('refresh').registerRunListener(async () => { await this.poll(); });
+    f.getActionCard('guest_create').registerRunListener(async (args) => {
+      const g = await this.guestCreate({ description: args.description, hours: args.hours, access: args.access });
+      return { ssid: g.ssid || '', password: g.password, hours: g.hours };
+    });
+    f.getActionCard('guest_delete_all').registerRunListener(async () => this.guestDeleteAll());
   }
 
   async registerTokens() {
@@ -343,6 +384,58 @@ class FreeboxPlanApp extends Homey.App {
     });
     this.schedule(5000);
     return true;
+  }
+
+  // ------------------------------------------------------------------ accès invité
+
+  /** Nom du réseau Wi-Fi principal (l'accès invité utilise le même réseau, avec sa propre clé). */
+  async mainSsid() {
+    const list = await this.client.bss().catch(() => null);
+    const b = (Array.isArray(list) ? list : []).find((x) => x && x.config && x.config.ssid && x.config.enabled !== false);
+    return b ? b.config.ssid : null;
+  }
+
+  /**
+   * Crée un accès invité : Internet seul par défaut, mot de passe tiré au hasard.
+   * @param {object} o { description, hours (1 à 168), access ('net_only' | 'full') }
+   */
+  async guestCreate(o = {}) {
+    const hours = Math.round(Number(o.hours));
+    if (!Number.isFinite(hours) || hours < 1 || hours > 168) throw this.err('invalid_value');
+    const password = guestPassword();
+    const params = {
+      description: String(o.description || this.homey.__('guest.default_name')).slice(0, 40),
+      duration: hours * 3600,
+      max_use_count: 0,
+      access_type: o.access === 'full' ? 'full' : 'net_only',
+      key: password,
+    };
+    await this.guard(() => this.client.createGuestKey(params));
+    const ssid = await this.mainSsid();
+    this.guests = guestList(await this.client.guestKeys().catch(() => []));
+    this.log('Accès invité créé pour', hours, 'h');
+    this.pushSettings();
+    return { ssid, password, hours, description: params.description, access: params.access_type };
+  }
+
+  async guestDelete(id) {
+    await this.guard(() => this.client.deleteGuestKey(id));
+    this.guests = this.guests.filter((g) => String(g.id) !== String(id));
+    this.pushSettings();
+    return true;
+  }
+
+  async guestDeleteAll() {
+    const keys = guestList(await this.guard(() => this.client.guestKeys()));
+    for (const g of keys) await this.guard(() => this.client.deleteGuestKey(g.id));
+    this.guests = [];
+    this.pushSettings();
+    return true;
+  }
+
+  /** Coupures sur 7 et 30 jours, et les 10 dernières. */
+  outageSummary(now = Date.now()) {
+    return { d7: O.stats(this.outages, 7, now), d30: O.stats(this.outages, 30, now), last: this.outages.slice(0, 10) };
   }
 
   async applyFix(fix) {
@@ -441,6 +534,8 @@ class FreeboxPlanApp extends Homey.App {
       snapshot: this.snap,
       findings: this.findings.map((f) => ({ ...f, text: this.findingText(f) })),
       config: this.config(),
+      outages: this.outageSummary(),
+      guests: this.guests,
     };
   }
 
@@ -470,6 +565,8 @@ class FreeboxPlanApp extends Homey.App {
     if (a === 'fix') return this.applyFix(body.fix);
     if (a === 'channel_auto') return this.channelAuto();
     if (a === 'refresh') { await this.guard(() => this.poll()); return true; }
+    if (a === 'guest_create') return this.guestCreate(body);
+    if (a === 'guest_delete') return this.guestDelete(body.id);
     throw this.err('invalid_value');
   }
 

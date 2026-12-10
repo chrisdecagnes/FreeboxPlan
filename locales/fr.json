@@ -142,7 +142,28 @@
     "api": "Version d’API",
     "unpair": "Dissocier",
     "unpair_hint": "Pour retirer complètement l’accès, supprimez aussi FreeboxPlan dans Freebox OS → Gestion des accès → Applications.",
-    "confirm_unpair": "Dissocier FreeboxPlan de la Freebox ? Les appareils resteront mais ne seront plus mis à jour."
+    "confirm_unpair": "Dissocier FreeboxPlan de la Freebox ? Les appareils resteront mais ne seront plus mis à jour.",
+    "outages": "Coupures d’Internet",
+    "outages_summary": "__n7__ sur 7 jours, __n30__ sur 30 jours (__min__ min au total)",
+    "no_outage": "Aucune coupure relevée.",
+    "outage_item": "Internet coupé pendant __min__ min",
+    "outage_ongoing": "Internet coupé (en cours)",
+    "reboot_item": "Redémarrage de la box",
+    "outage_hint": "Relevées par Homey : une coupure pendant que Homey ou la box est injoignable n’apparaît pas.",
+    "guests": "Accès invités",
+    "no_guest": "Aucun accès invité en cours.",
+    "guest_desc": "Nom",
+    "guest_hours": "Durée (h)",
+    "guest_access": "Accès",
+    "net_only": "Internet seul",
+    "full": "Tout le réseau",
+    "guest_create": "Créer",
+    "guest_created": "Wi-Fi : __ssid__ · mot de passe : __password__",
+    "guest_left": "reste __t__",
+    "guest_password": "mot de passe : __k__",
+    "confirm_guest_delete": "Supprimer l’accès invité « __name__ » ? Les invités qui l’utilisent seront déconnectés.",
+    "delete_guest": "Supprimer",
+    "guest_hint": "Même réseau Wi-Fi, avec un mot de passe à part qui expire. « Internet seul » : l’invité ne voit pas vos appareils."
   },
   "line_state": {
     "up": "Active",
@@ -150,5 +171,8 @@
     "going_up": "Connexion…",
     "going_down": "Déconnexion…",
     "unknown": "Inconnu"
+  },
+  "guest": {
+    "default_name": "Invités"
   }
 }

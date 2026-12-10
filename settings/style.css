@@ -99,3 +99,4 @@ html, body { margin: 0 !important; padding: 0 !important; background: var(--bg) 
 #sp .grid2 label { font-weight: 400; }
 #sp input.num { width: 84px; text-align: right; }
 #sp .full-input { width: 100%; }
+#sp p.ok { color: #2B8A3E; font-weight: 600; font-size: 14px; user-select: all; overflow-wrap: anywhere; }

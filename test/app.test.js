@@ -183,12 +183,93 @@ test('export : réponses brutes sans jeton', async () => {
     const e = await s.app.apiExport();
     assert.ok(e.raw.system);
     assert.ok(!JSON.stringify(e).includes(s.box.appToken));
-    assert.strictEqual(e.probes.guestKeys.result[0].key, '***');
+    assert.strictEqual(e.probes.guestKeys.result[0].params.key, '***');
     assert.ok(!JSON.stringify(e).includes('motdepasse-invite'));
     assert.strictEqual(e.probes.profiles.result[0].name, 'Enfants');
     assert.strictEqual(e.probes.networkControl.result[0].current_mode, 'allowed');
     assert.strictEqual(e.probes.parentalFilters.error, 'invalid_request');
     assert.strictEqual(e.probes.parentalFilters.status, 404);
+  } finally {
+    await s.stop();
+  }
+});
+
+test('débits par appareil : affichés et carte au franchissement du seuil', async () => {
+  const s = await startApp();
+  try {
+    const { app, box, homey } = s;
+    const tel = app.snap.clients.find((c) => c.mac === 'AA:00:00:00:00:01');
+    assert.strictEqual(tel.down, 12);
+    assert.strictEqual(tel.up, 2);
+    box.phoneRate = 6250000; // 50 Mbit/s
+    homey._triggers.length = 0;
+    await app.poll();
+    const ev = homey._triggers.find((x) => x[0] === 'client_rate_above' && x[1].mac === 'AA:00:00:00:00:01');
+    assert.ok(ev);
+    assert.strictEqual(ev[1].rate, 50);
+    const card = homey._cards.client_rate_above;
+    assert.strictEqual(await card.run({ rate: 30 }, ev[2]), true);
+    assert.strictEqual(await card.run({ rate: 60 }, ev[2]), false);
+    assert.strictEqual(await card.run({ rate: 10 }, ev[2]), false); // déjà au-dessus avant
+  } finally {
+    await s.stop();
+  }
+});
+
+test('historique des coupures : relevé, gardé, compté sur 30 jours', async () => {
+  const s = await startApp();
+  try {
+    const { app, box, homey, devices } = s;
+    box.up = false;
+    await app.poll();
+    let st = await app.apiStatus();
+    assert.strictEqual(st.outages.last[0].kind, 'internet');
+    assert.strictEqual(st.outages.last[0].end, null);
+    box.up = true;
+    await app.poll();
+    st = await app.apiStatus();
+    assert.ok(st.outages.last[0].end);
+    assert.strictEqual(st.outages.d30.count, 1);
+    assert.strictEqual(homey.settings.get('outages').length, 1);
+    assert.strictEqual(devices[0].getCapabilityValue('freeboxplan_outages_30d'), 1);
+    await app.poll(); // pas de nouvel événement : rien n'est réécrit
+    assert.strictEqual(homey.settings.get('outages').length, 1);
+  } finally {
+    await s.stop();
+  }
+});
+
+test('accès invité : création, liste, carte Flow, suppression', async () => {
+  const s = await startApp();
+  try {
+    const { app, box, homey } = s;
+    assert.strictEqual(app.guests.length, 1);
+    const g = await app.apiAction({ action: 'guest_create', description: 'Anniversaire', hours: 4, access: 'net_only' });
+    assert.strictEqual(g.ssid, 'Freebox-BENCH');
+    assert.match(g.password, /^[a-zA-Z2-9]{12}$/);
+    const k = box.guestKeys.find((x) => x.params.description === 'Anniversaire');
+    assert.deepStrictEqual({ d: k.params.duration, a: k.params.access_type, key: k.params.key }, { d: 14400, a: 'net_only', key: g.password });
+    const st = await app.apiStatus();
+    assert.strictEqual(st.guests.length, 2);
+    await assert.rejects(app.apiAction({ action: 'guest_create', hours: 0 }), /Valeur invalide/);
+    const tokens = await homey._cards.guest_create.run({ description: 'Voisins', hours: 2, access: 'full' });
+    assert.strictEqual(tokens.hours, 2);
+    assert.strictEqual(box.guestKeys.find((x) => x.params.description === 'Voisins').params.access_type, 'full');
+    await app.apiAction({ action: 'guest_delete', id: k.id });
+    assert.ok(!box.guestKeys.some((x) => x.id === k.id));
+    await homey._cards.guest_delete_all.run({});
+    assert.strictEqual(box.guestKeys.length, 0);
+    const e = await app.apiExport();
+    assert.ok(!JSON.stringify(e).includes(g.password));
+  } finally {
+    await s.stop();
+  }
+});
+
+test('accès invité : refusé sans le droit « Modification des réglages »', async () => {
+  const s = await startApp({ box: { settingsRight: false } });
+  try {
+    await assert.rejects(s.app.apiAction({ action: 'guest_create', hours: 1 }), /Modification des réglages|droit/i);
   } finally {
     await s.stop();
   }
