@@ -112,7 +112,7 @@ Onglets **Freebox** (association, état, détails, répéteurs, relire, redémar
 |---|---|---|
 | Débits par appareil | `wifi/ap/{id}/stations/` : `tx_rate` (box → appareil, descendant) et `rx_rate` (montant), en octets/s | appareils reliés au Freebox Server seulement ; carte « le débit d’un appareil dépasse N Mbit/s » au franchissement |
 | Historique des coupures | aucune : relevé par l’app (`lib/outages.js`) | 50 derniers événements dans les réglages de l’app ; capacité `freeboxplan_outages_30d` |
-| Accès invité | `GET/POST wifi/custom_key/`, `DELETE wifi/custom_key/{id}` (non documentés), `GET wifi/bss/` pour le nom du Wi-Fi | création : `{ params: { description, duration, max_use_count, access_type, key } }` ; droit « Modification des réglages » |
+| Accès invité | `GET/POST wifi/custom_key/`, `DELETE wifi/custom_key/{id}` (non documentés), `GET wifi/bss/` pour le nom du Wi-Fi | création : corps à plat `{ description, key, duration, max_use_count, access_type }` (la lecture les renvoie sous `params`), nom du réseau dans `status.custom_key_ssid` de `wifi/bss/` ; droit « Modification des réglages » |
 | Présence en direct | WebSocket `ws/event` | prévue dans une version suivante |
 
 ## 9. Suite envisagée

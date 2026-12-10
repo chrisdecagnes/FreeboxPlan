@@ -152,12 +152,13 @@ function fakeFreebox(opts = {}) {
     'GET repeater/': () => (box.repeaterApi ? ok(repeaters()) : fail(404, 'invalid_api_version')),
     'GET wifi/custom_key/': () => ok(box.guestKeys),
     'POST wifi/custom_key/': (body) => {
+      if (body.params || typeof body.duration !== 'number') return fail(400, 'internal'); // comme la vraie box
       const id = box.guestKeys.reduce((m, k) => Math.max(m, k.id), 0) + 1;
-      const k = { id, remaining: body.params.duration, params: { ...body.params, origin: 'user' } };
+      const k = { id, remaining: body.duration, params: { ...body, origin: 'user' } };
       box.guestKeys.push(k);
       return ok(k);
     },
-    'GET wifi/bss/': () => ok([{ id: 'AA:00:00:00:00:F0', config: { ssid: 'Freebox-BENCH', enabled: true, key: 'cle-wifi-principale' } }]),
+    'GET wifi/bss/': () => ok([{ id: 'AA:00:00:00:00:F0', config: { ssid: 'Freebox-BENCH', enabled: true, key: 'cle-wifi-principale' }, status: { custom_key_ssid: 'Freebox-BENCH' } }]),
     'GET network_control/': () => ok([{ profile_id: 1, current_mode: 'allowed', rule_mode: 'allowed', hosts: ['AA:BB:CC:00:00:01'] }]),
     'GET profile/': () => ok([{ id: 1, name: 'Enfants', icon: '/resources/images/profile/profile_01.png' }]),
     'GET wifi/mac_filter/': () => ok([]),

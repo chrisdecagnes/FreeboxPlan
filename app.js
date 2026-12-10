@@ -391,7 +391,11 @@ class FreeboxPlanApp extends Homey.App {
   /** Nom du réseau Wi-Fi principal (l'accès invité utilise le même réseau, avec sa propre clé). */
   async mainSsid() {
     const list = await this.client.bss().catch(() => null);
-    const b = (Array.isArray(list) ? list : []).find((x) => x && x.config && x.config.ssid && x.config.enabled !== false);
+    const all = (Array.isArray(list) ? list : []).filter((x) => x && typeof x === 'object');
+    // la box indique le nom à utiliser avec une clé invité (status.custom_key_ssid)
+    const g = all.find((x) => x.status && x.status.custom_key_ssid);
+    if (g) return g.status.custom_key_ssid;
+    const b = all.find((x) => x.config && x.config.ssid && x.config.enabled !== false);
     return b ? b.config.ssid : null;
   }
 
