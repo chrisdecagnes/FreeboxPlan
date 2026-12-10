@@ -41,6 +41,12 @@ test('état, appareils, jetons et diagnostic', async () => {
     assert.strictEqual(salon.getCapabilityValue('freeboxplan_clients'), 2);
     assert.strictEqual(garage.getCapabilityValue('freeboxplan_online'), false);
     assert.strictEqual(s.homey._tokens.rate_down, 23);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_line_state'), 'Active');
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_media'), 'FTTH');
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_max_down'), 5000);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_max_up'), 700);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_firmware'), '4.9.6');
+    assert.deepStrictEqual(server.getSettings(), { model: 'Freebox Pop', board: 'fbxgw8r', firmware: '4.9.6', media: 'FTTH' });
   } finally {
     await s.stop();
   }
@@ -104,7 +110,8 @@ test('actions : Wi-Fi, correction de canal, redémarrages, tuile', async () => {
     const { app, box } = s;
     await app.apiAction({ action: 'wifi', on: false });
     assert.strictEqual(box.wifi, false);
-    await s.devices[0]._set('freeboxplan_wifi', true);
+    assert.strictEqual(s.devices[0]._listeners.freeboxplan_wifi, undefined); // tuile en lecture seule
+    await app.apiAction({ action: 'wifi', on: true });
     assert.strictEqual(box.wifi, true);
     assert.strictEqual(await app.optimizeChannel(), true);
     assert.strictEqual(box.channel24, 1);
@@ -142,12 +149,29 @@ test('box injoignable : appareils indisponibles, erreur affichée', async () => 
   }
 });
 
+test('dissociation : appareils indisponibles « pas associée », sans bandeau d’erreur', async () => {
+  const s = await startApp();
+  try {
+    await s.app.unpair();
+    s.devices.forEach((d) => assert.strictEqual(d.getAvailable(), false));
+    assert.match(s.devices[0]._unavailable, /pas encore associée/);
+    const st = await s.app.apiStatus();
+    assert.strictEqual(st.paired, false);
+    assert.strictEqual(st.error, null);
+  } finally {
+    await s.stop();
+  }
+});
+
 test('réglages : bornes vérifiées', async () => {
   const s = await startApp();
   try {
     const c = await s.app.apiPutConfig({ interval: 120, weakSignal: -70 });
     assert.strictEqual(c.interval, 120);
     await assert.rejects(s.app.apiPutConfig({ interval: 2 }), /Valeur invalide/);
+    assert.strictEqual(c.uptimeDays, 90);
+    assert.strictEqual((await s.app.apiPutConfig({ uptimeDays: 30 })).uptimeDays, 30);
+    await assert.rejects(s.app.apiPutConfig({ uptimeDays: 2 }), /Valeur invalide/);
   } finally {
     await s.stop();
   }

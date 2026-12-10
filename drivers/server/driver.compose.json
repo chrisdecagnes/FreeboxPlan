@@ -8,12 +8,17 @@
   "class": "other",
   "capabilities": [
     "freeboxplan_internet",
+    "freeboxplan_line_state",
+    "freeboxplan_media",
     "freeboxplan_rate_down",
     "freeboxplan_rate_up",
+    "freeboxplan_max_down",
+    "freeboxplan_max_up",
+    "freeboxplan_uptime",
+    "freeboxplan_firmware",
     "freeboxplan_clients",
     "freeboxplan_temp",
     "freeboxplan_wifi",
-    "freeboxplan_uptime",
     "button.reboot"
   ],
   "capabilitiesOptions": {
@@ -49,6 +54,63 @@
     {
       "id": "add_devices",
       "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Freebox Server",
+        "fr": "Freebox Server",
+        "nl": "Freebox Server",
+        "de": "Freebox Server"
+      },
+      "children": [
+        {
+          "id": "model",
+          "type": "label",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "nl": "Model",
+            "de": "Modell"
+          },
+          "value": "—"
+        },
+        {
+          "id": "board",
+          "type": "label",
+          "label": {
+            "en": "Board (board_name)",
+            "fr": "Carte (board_name)",
+            "nl": "Bord (board_name)",
+            "de": "Platine (board_name)"
+          },
+          "value": "—"
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "fr": "Firmware",
+            "nl": "Firmware",
+            "de": "Firmware"
+          },
+          "value": "—"
+        },
+        {
+          "id": "media",
+          "type": "label",
+          "label": {
+            "en": "Line type",
+            "fr": "Média",
+            "nl": "Lijntype",
+            "de": "Anschlussart"
+          },
+          "value": "—"
+        }
+      ]
     }
   ]
 }

@@ -135,6 +135,7 @@
     "temp_alert": "Temperaturalarm ab (°C)",
     "rep_link": "Schwache Repeater-Verbindung unter (dBm)",
     "neighbors_h": "Netze in der Nähe alle (Std.)",
+    "uptime_days": "Neustart empfehlen nach (Tagen)",
     "save": "Speichern",
     "saved": "Einstellungen gespeichert.",
     "link_title": "Verbindung",
@@ -142,5 +143,12 @@
     "unpair": "Trennen",
     "unpair_hint": "Um den Zugriff ganz zu entziehen, löschen Sie FreeboxPlan auch in Freebox OS → Gestion des accès → Applications.",
     "confirm_unpair": "FreeboxPlan von der Freebox trennen? Die Geräte bleiben, werden aber nicht mehr aktualisiert."
+  },
+  "line_state": {
+    "up": "Aktiv",
+    "down": "Getrennt",
+    "going_up": "Verbinde…",
+    "going_down": "Trenne…",
+    "unknown": "Unbekannt"
   }
 }

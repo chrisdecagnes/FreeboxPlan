@@ -22,7 +22,7 @@ test('découverte, autorisation puis session', async () => {
   assert.strictEqual(await c.authorizeStatus(trackId), 'granted');
   const perms = await c.login();
   assert.strictEqual(perms.settings, true);
-  assert.strictEqual((await c.system()).model_info.pretty_name, 'Freebox Pop');
+  assert.strictEqual((await c.system()).model_info.pretty_name, 'Freebox v8 (r1)');
 });
 
 test('session expirée : reconnexion automatique, une fois', async () => {

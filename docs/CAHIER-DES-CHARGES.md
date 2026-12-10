@@ -15,7 +15,7 @@ Le Freebox **Player** n’est pas concerné (le Player Pop n’expose pas d’AP
 | Accès | API Freebox OS **locale** (`http://mafreebox.freebox.fr` ou l’IP de la box), sans compte ni service en ligne |
 | Association | une seule fois : demande d’autorisation validée **sur l’écran du Freebox Server**, puis droit « Modification des réglages » coché dans Freebox OS |
 | Lecture | toutes les 60 s par défaut (15 s à 1 h) ; réseaux voisins toutes les 6 h |
-| Modifications | uniquement sur demande : tuile, carte Flow ou bouton de la page de réglages, avec confirmation |
+| Modifications | uniquement sur demande : bouton de maintenance, carte Flow ou bouton de la page de réglages, avec confirmation |
 | Optimisation | diagnostic avec conseils ; correction en un geste quand elle est sûre (canal 2,4 GHz, redémarrage d’un répéteur) ; « laisser la box choisir » toujours possible |
 | Langues | français, anglais, néerlandais, allemand |
 
@@ -44,14 +44,24 @@ Les réponses sont mises en forme par `lib/normalize.js` (champs anciens et réc
 | Capacité | Type | Rôle |
 |---|---|---|
 | `freeboxplan_internet` | booléen | connexion Internet active |
+| `freeboxplan_line_state` | texte | état de la liaison (`connection.state` : Active, Coupée, Connexion…, Déconnexion…) |
+| `freeboxplan_media` | texte | média de la ligne (`connection.media` : FTTH, xDSL, 4G de secours) |
 | `freeboxplan_rate_down` / `freeboxplan_rate_up` | nombre (Mbit/s) | débits instantanés |
+| `freeboxplan_max_down` / `freeboxplan_max_up` | nombre (Mbit/s) | débit maximum de la ligne (`connection.bandwidth_down` / `bandwidth_up`) |
 | `freeboxplan_clients` | nombre | appareils connectés en Wi-Fi (box et répéteurs) |
 | `freeboxplan_temp` | nombre (°C) | température interne la plus haute |
-| `freeboxplan_wifi` | booléen, modifiable | Wi-Fi marche / arrêt |
+| `freeboxplan_wifi` | booléen, lecture seule | Wi-Fi activé ou coupé (se pilote par carte Flow ou page de réglages : couper le Wi-Fi depuis une tuile, sans confirmation, pourrait déconnecter Homey) |
 | `freeboxplan_uptime` | texte | en marche depuis |
+| `freeboxplan_firmware` | texte | version du firmware (`system.firmware_version`) |
 | `button.reboot` | bouton de maintenance | redémarrer la box |
 
 Pas de `measure_temperature` : Homey l’utiliserait comme température de la pièce.
+
+Les capacités ajoutées après coup sont ajoutées automatiquement aux appareils existants au démarrage de l’app (en fin de tuile ; supprimer et réajouter l’appareil pour retrouver l’ordre ci-dessus).
+
+**Modèle et icône.** Le modèle est reconnu par `lib/normalize.js` (`family`) à partir de `system.model_info.pretty_name`, puis du nom de carte (`model_info.name` / `board_name` : `fbxgw8` Pop, `fbxgw7` Delta, `fbxgw9` Ultra, `fbxgw` / `fbxgw1` Revolution, `fbxgw2` Mini 4K), puis du `box_model_name` de `/api_version` (« Freebox v8 (r1) »). Sur une vraie Pop (firmware 4.13.11), `pretty_name` vaut « Freebox v8 (r1) » et la carte `fbxgw8-r1` : le nom commercial est alors déduit de la carte. L’appareil prend à l’ajout le nom du modèle (« Freebox Pop ») et une icône propre au modèle (Pop : galet rond avec bandeau noir et écran en façade) (`drivers/server/assets/pop.svg`, `delta.svg`, `ultra.svg`, `revolution.svg` ; icône générique sinon). Homey fixe l’icône à l’ajout de l’appareil : un appareil déjà ajouté garde la sienne tant qu’il n’est pas supprimé et réajouté. Les réglages de l’appareil affichent, en lecture seule, le modèle, la carte (`board_name`), le firmware et le média.
+
+À vérifier sur une vraie box (le cloud ne joint pas dev.freebox.fr) : valeurs exactes de `board_name` et `model_info` sur Pop / Delta / Ultra, unité de `bandwidth_down` / `bandwidth_up` en FTTH (bits/s attendus : 5 Gbit/s → 5000), valeur de `media` en secours 4G.
 
 ### 4.2 « Répéteur Wi-Fi » (pilote `repeater`, un par répéteur)
 

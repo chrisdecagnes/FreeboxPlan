@@ -1,0 +1,21 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max upload (line)",
+    "fr": "Débit max montant",
+    "nl": "Max. upload (lijn)",
+    "de": "Max. Upload (Leitung)"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "Mbit/s",
+    "fr": "Mbit/s",
+    "nl": "Mbit/s",
+    "de": "Mbit/s"
+  },
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/max_up.svg"
+}

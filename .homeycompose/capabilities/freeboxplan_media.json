@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Line type",
+    "fr": "Média",
+    "nl": "Lijntype",
+    "de": "Anschlussart"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/media.svg"
+}

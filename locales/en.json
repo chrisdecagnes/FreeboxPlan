@@ -135,6 +135,7 @@
     "temp_alert": "Temperature alert from (°C)",
     "rep_link": "Weak repeater link below (dBm)",
     "neighbors_h": "Read nearby networks every (h)",
+    "uptime_days": "Suggest a reboot after (days)",
     "save": "Save",
     "saved": "Settings saved.",
     "link_title": "Link",
@@ -142,5 +143,12 @@
     "unpair": "Unlink",
     "unpair_hint": "To remove access completely, also delete FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "confirm_unpair": "Unlink FreeboxPlan from the Freebox? Devices stay but will no longer update."
+  },
+  "line_state": {
+    "up": "Up",
+    "down": "Down",
+    "going_up": "Connecting…",
+    "going_down": "Disconnecting…",
+    "unknown": "Unknown"
   }
 }

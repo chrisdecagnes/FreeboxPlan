@@ -19,7 +19,8 @@ test('système : API récente (sensors[]) et ancienne (temp_cpum)', () => {
   assert.deepStrictEqual(a.fans, [1500]);
   const b = N.system({ board_name: 'fbxgw-r2', temp_cpum: 64, temp_sw: 48, fan_rpm: 1200 });
   assert.strictEqual(b.tempMax, 64);
-  assert.strictEqual(b.model, 'fbxgw-r2');
+  assert.strictEqual(b.model, 'Freebox Revolution');
+  assert.strictEqual(b.board, 'fbxgw-r2');
   assert.deepStrictEqual(b.fans, [1200]);
 });
 
@@ -72,4 +73,31 @@ test('durée lisible', () => {
   assert.strictEqual(N.duration(3720), '1 h 2 min');
   assert.strictEqual(N.duration(59), '0 min');
   assert.strictEqual(N.duration(null), '—');
+});
+
+test('famille du Freebox Server : nom commercial, carte, box_model_name', () => {
+  assert.strictEqual(N.family('Freebox Pop'), 'pop');
+  assert.strictEqual(N.family(null, 'fbxgw8-r1'), 'pop');
+  assert.strictEqual(N.family('fbxgw8r'), 'pop');
+  assert.strictEqual(N.family('fbxgw7-r1'), 'delta');
+  assert.strictEqual(N.family('fbxgw9-r1'), 'ultra');
+  assert.strictEqual(N.family('fbxgw-r2'), 'revolution');
+  assert.strictEqual(N.family('Freebox v8 (r1)'), 'pop');
+  assert.strictEqual(N.family('inconnu'), null);
+  const s = N.system({ board_name: 'fbxgw8r', firmware_version: '4.13.11' });
+  assert.strictEqual(s.family, 'pop');
+  assert.strictEqual(s.model, 'Freebox Pop');
+  assert.strictEqual(s.board, 'fbxgw8r');
+  assert.strictEqual(N.system({ model_info: { name: 'fbxgw7-r1', pretty_name: 'Freebox Delta' } }).family, 'delta');
+  // Freebox Pop réelle : pretty_name « Freebox v8 (r1) », carte fbxgw8-r1
+  const pop = N.system({ board_name: 'fbxgw8r', model_info: { name: 'fbxgw8-r1', pretty_name: 'Freebox v8 (r1)' } });
+  assert.strictEqual(pop.family, 'pop');
+  assert.strictEqual(pop.model, 'Freebox Pop');
+});
+
+test('libellé du média', () => {
+  assert.strictEqual(N.mediaLabel('ftth'), 'FTTH');
+  assert.strictEqual(N.mediaLabel('xdsl'), 'xDSL');
+  assert.strictEqual(N.mediaLabel('backup_4g'), '4G');
+  assert.strictEqual(N.mediaLabel(null), null);
 });

@@ -135,6 +135,7 @@
     "temp_alert": "Alerte température dès (°C)",
     "rep_link": "Lien répéteur faible sous (dBm)",
     "neighbors_h": "Réseaux voisins relus toutes les (h)",
+    "uptime_days": "Conseiller un redémarrage après (jours)",
     "save": "Enregistrer",
     "saved": "Réglages enregistrés.",
     "link_title": "Association",
@@ -142,5 +143,12 @@
     "unpair": "Dissocier",
     "unpair_hint": "Pour retirer complètement l’accès, supprimez aussi FreeboxPlan dans Freebox OS → Gestion des accès → Applications.",
     "confirm_unpair": "Dissocier FreeboxPlan de la Freebox ? Les appareils resteront mais ne seront plus mis à jour."
+  },
+  "line_state": {
+    "up": "Active",
+    "down": "Coupée",
+    "going_up": "Connexion…",
+    "going_down": "Déconnexion…",
+    "unknown": "Inconnu"
   }
 }
