@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Apply the recommended 2.4 GHz channel",
+    "fr": "Appliquer le canal 2,4 GHz recommandé",
+    "nl": "Aanbevolen 2,4 GHz-kanaal toepassen",
+    "de": "Empfohlenen 2,4-GHz-Kanal anwenden"
+  },
+  "hint": {
+    "en": "Only acts when the diagnostic recommends a less crowded channel.",
+    "fr": "N'agit que si le diagnostic recommande un canal moins encombré.",
+    "nl": "Werkt alleen als de diagnose een rustiger kanaal aanbeveelt.",
+    "de": "Wirkt nur, wenn die Diagnose einen weniger belegten Kanal empfiehlt."
+  }
+}

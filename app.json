@@ -1,0 +1,1215 @@
+{
+  "_comment": "Ce fichier est généré depuis .homeycompose, ne pas modifier directement.",
+  "id": "fr.cpistre.freeboxplan",
+  "version": "0.1.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "FreeboxPlan",
+    "fr": "FreeboxPlan",
+    "nl": "FreeboxPlan",
+    "de": "FreeboxPlan"
+  },
+  "description": {
+    "en": "Monitor and control your Freebox Server and its Wi-Fi repeaters: internet, Wi-Fi devices, reboot and Wi-Fi tuning",
+    "fr": "Surveillez et pilotez votre Freebox Server et ses répéteurs Wi-Fi : Internet, appareils Wi-Fi, redémarrage et réglage du Wi-Fi",
+    "nl": "Bewaak en bedien je Freebox Server en zijn wifi-repeaters: internet, wifi-apparaten, herstarten en wifi-afstelling",
+    "de": "Überwachen und steuern Sie Ihren Freebox Server und seine WLAN-Repeater: Internet, WLAN-Geräte, Neustart und WLAN-Optimierung"
+  },
+  "category": [
+    "internet"
+  ],
+  "tags": {
+    "en": [
+      "freebox",
+      "internet",
+      "router",
+      "wifi",
+      "repeater",
+      "reboot",
+      "network",
+      "free"
+    ],
+    "fr": [
+      "freebox",
+      "internet",
+      "box",
+      "wifi",
+      "répéteur",
+      "redémarrage",
+      "réseau",
+      "free"
+    ],
+    "nl": [
+      "freebox",
+      "internet",
+      "router",
+      "wifi",
+      "repeater",
+      "herstarten",
+      "netwerk",
+      "free"
+    ],
+    "de": [
+      "Freebox",
+      "Internet",
+      "Router",
+      "WLAN",
+      "Repeater",
+      "Neustart",
+      "Netzwerk",
+      "Free"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#CD1E25",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/FreeboxPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/FreeboxPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/FreeboxPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "pairStart": {
+      "method": "POST",
+      "path": "/pair"
+    },
+    "pairStatus": {
+      "method": "GET",
+      "path": "/pair"
+    },
+    "unpair": {
+      "method": "DELETE",
+      "path": "/pair"
+    },
+    "postAction": {
+      "method": "POST",
+      "path": "/action"
+    },
+    "getExport": {
+      "method": "GET",
+      "path": "/export"
+    }
+  },
+  "capabilities": {
+    "freeboxplan_clients": {
+      "type": "number",
+      "title": {
+        "en": "Wi-Fi devices",
+        "fr": "Appareils Wi-Fi",
+        "nl": "Wifi-apparaten",
+        "de": "WLAN-Geräte"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/clients.svg"
+    },
+    "freeboxplan_internet": {
+      "type": "boolean",
+      "title": {
+        "en": "Internet",
+        "fr": "Internet",
+        "nl": "Internet",
+        "de": "Internet"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/internet.svg",
+      "insightsTitleTrue": {
+        "en": "Internet up",
+        "fr": "Internet rétabli",
+        "nl": "Internet hersteld",
+        "de": "Internet wieder da"
+      },
+      "insightsTitleFalse": {
+        "en": "Internet down",
+        "fr": "Internet coupé",
+        "nl": "Internet weg",
+        "de": "Internet ausgefallen"
+      }
+    },
+    "freeboxplan_link": {
+      "type": "string",
+      "title": {
+        "en": "Link to the box",
+        "fr": "Lien avec la box",
+        "nl": "Verbinding met box",
+        "de": "Verbindung zur Box"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/link.svg"
+    },
+    "freeboxplan_online": {
+      "type": "boolean",
+      "title": {
+        "en": "Online",
+        "fr": "En ligne",
+        "nl": "Online",
+        "de": "Online"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/repeater.svg",
+      "insightsTitleTrue": {
+        "en": "Repeater online",
+        "fr": "Répéteur en ligne",
+        "nl": "Repeater online",
+        "de": "Repeater online"
+      },
+      "insightsTitleFalse": {
+        "en": "Repeater offline",
+        "fr": "Répéteur hors ligne",
+        "nl": "Repeater offline",
+        "de": "Repeater offline"
+      }
+    },
+    "freeboxplan_rate_down": {
+      "type": "number",
+      "title": {
+        "en": "Download",
+        "fr": "Débit descendant",
+        "nl": "Download",
+        "de": "Download"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "Mbit/s",
+        "fr": "Mbit/s",
+        "nl": "Mbit/s",
+        "de": "Mbit/s"
+      },
+      "decimals": 1,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/down.svg"
+    },
+    "freeboxplan_rate_up": {
+      "type": "number",
+      "title": {
+        "en": "Upload",
+        "fr": "Débit montant",
+        "nl": "Upload",
+        "de": "Upload"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "Mbit/s",
+        "fr": "Mbit/s",
+        "nl": "Mbit/s",
+        "de": "Mbit/s"
+      },
+      "decimals": 1,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/up.svg"
+    },
+    "freeboxplan_temp": {
+      "type": "number",
+      "title": {
+        "en": "Box temperature",
+        "fr": "Température de la box",
+        "nl": "Temperatuur box",
+        "de": "Box-Temperatur"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "°C",
+        "fr": "°C",
+        "nl": "°C",
+        "de": "°C"
+      },
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/temp.svg"
+    },
+    "freeboxplan_uptime": {
+      "type": "string",
+      "title": {
+        "en": "Running for",
+        "fr": "En marche depuis",
+        "nl": "Actief sinds",
+        "de": "Läuft seit"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/uptime.svg"
+    },
+    "freeboxplan_wifi": {
+      "type": "boolean",
+      "title": {
+        "en": "Wi-Fi",
+        "fr": "Wi-Fi",
+        "nl": "Wifi",
+        "de": "WLAN"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/wifi.svg",
+      "insightsTitleTrue": {
+        "en": "Wi-Fi on",
+        "fr": "Wi-Fi activé",
+        "nl": "Wifi aan",
+        "de": "WLAN an"
+      },
+      "insightsTitleFalse": {
+        "en": "Wi-Fi off",
+        "fr": "Wi-Fi coupé",
+        "nl": "Wifi uit",
+        "de": "WLAN aus"
+      }
+    }
+  },
+  "drivers": [
+    {
+      "id": "repeater",
+      "name": {
+        "en": "Wi-Fi repeater",
+        "fr": "Répéteur Wi-Fi",
+        "nl": "Wifi-repeater",
+        "de": "WLAN-Repeater"
+      },
+      "class": "other",
+      "capabilities": [
+        "freeboxplan_online",
+        "freeboxplan_clients",
+        "freeboxplan_link",
+        "button.reboot"
+      ],
+      "capabilitiesOptions": {
+        "button.reboot": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Reboot the repeater",
+            "fr": "Redémarrer le répéteur",
+            "nl": "Repeater herstarten",
+            "de": "Repeater neu starten"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/repeater/assets/images/small.png",
+        "large": "/drivers/repeater/assets/images/large.png",
+        "xlarge": "/drivers/repeater/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "name": {
+        "en": "Freebox Server",
+        "fr": "Freebox Server",
+        "nl": "Freebox Server",
+        "de": "Freebox Server"
+      },
+      "class": "other",
+      "capabilities": [
+        "freeboxplan_internet",
+        "freeboxplan_rate_down",
+        "freeboxplan_rate_up",
+        "freeboxplan_clients",
+        "freeboxplan_temp",
+        "freeboxplan_wifi",
+        "freeboxplan_uptime",
+        "button.reboot"
+      ],
+      "capabilitiesOptions": {
+        "button.reboot": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Reboot the Freebox Server",
+            "fr": "Redémarrer le Freebox Server",
+            "nl": "Freebox Server herstarten",
+            "de": "Freebox Server neu starten"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/server/assets/images/small.png",
+        "large": "/drivers/server/assets/images/large.png",
+        "xlarge": "/drivers/server/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "client_connected",
+        "title": {
+          "en": "A device connected to Wi-Fi",
+          "fr": "Un appareil s'est connecté au Wi-Fi",
+          "nl": "Een apparaat heeft verbinding gemaakt met wifi",
+          "de": "Ein Gerät hat sich mit dem WLAN verbunden"
+        },
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          },
+          {
+            "name": "band",
+            "type": "string",
+            "title": {
+              "en": "Band",
+              "fr": "Bande",
+              "nl": "Band",
+              "de": "Band"
+            },
+            "example": "5 GHz"
+          },
+          {
+            "name": "access_point",
+            "type": "string",
+            "title": {
+              "en": "Access point",
+              "fr": "Point d'accès",
+              "nl": "Toegangspunt",
+              "de": "Zugangspunkt"
+            },
+            "example": "Freebox Server"
+          }
+        ]
+      },
+      {
+        "id": "client_disconnected",
+        "title": {
+          "en": "A device left the Wi-Fi",
+          "fr": "Un appareil a quitté le Wi-Fi",
+          "nl": "Een apparaat heeft de wifi verlaten",
+          "de": "Ein Gerät hat das WLAN verlassen"
+        },
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          },
+          {
+            "name": "band",
+            "type": "string",
+            "title": {
+              "en": "Band",
+              "fr": "Bande",
+              "nl": "Band",
+              "de": "Band"
+            },
+            "example": "5 GHz"
+          },
+          {
+            "name": "access_point",
+            "type": "string",
+            "title": {
+              "en": "Access point",
+              "fr": "Point d'accès",
+              "nl": "Toegangspunt",
+              "de": "Zugangspunkt"
+            },
+            "example": "Freebox Server"
+          }
+        ]
+      },
+      {
+        "id": "device_connected",
+        "title": {
+          "en": "A given device connected to Wi-Fi",
+          "fr": "Un appareil choisi s'est connecté au Wi-Fi",
+          "nl": "Een gekozen apparaat heeft verbinding gemaakt",
+          "de": "Ein bestimmtes Gerät hat sich verbunden"
+        },
+        "titleFormatted": {
+          "en": "[[client]] connected to Wi-Fi",
+          "fr": "[[client]] s'est connecté au Wi-Fi",
+          "nl": "[[client]] heeft verbinding gemaakt met wifi",
+          "de": "[[client]] hat sich mit dem WLAN verbunden"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          },
+          {
+            "name": "band",
+            "type": "string",
+            "title": {
+              "en": "Band",
+              "fr": "Bande",
+              "nl": "Band",
+              "de": "Band"
+            },
+            "example": "5 GHz"
+          },
+          {
+            "name": "access_point",
+            "type": "string",
+            "title": {
+              "en": "Access point",
+              "fr": "Point d'accès",
+              "nl": "Toegangspunt",
+              "de": "Zugangspunkt"
+            },
+            "example": "Freebox Server"
+          }
+        ]
+      },
+      {
+        "id": "device_disconnected",
+        "title": {
+          "en": "A given device left the Wi-Fi",
+          "fr": "Un appareil choisi a quitté le Wi-Fi",
+          "nl": "Een gekozen apparaat heeft de wifi verlaten",
+          "de": "Ein bestimmtes Gerät hat das WLAN verlassen"
+        },
+        "titleFormatted": {
+          "en": "[[client]] left the Wi-Fi",
+          "fr": "[[client]] a quitté le Wi-Fi",
+          "nl": "[[client]] heeft de wifi verlaten",
+          "de": "[[client]] hat das WLAN verlassen"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          },
+          {
+            "name": "band",
+            "type": "string",
+            "title": {
+              "en": "Band",
+              "fr": "Bande",
+              "nl": "Band",
+              "de": "Band"
+            },
+            "example": "5 GHz"
+          },
+          {
+            "name": "access_point",
+            "type": "string",
+            "title": {
+              "en": "Access point",
+              "fr": "Point d'accès",
+              "nl": "Toegangspunt",
+              "de": "Zugangspunkt"
+            },
+            "example": "Freebox Server"
+          }
+        ]
+      },
+      {
+        "id": "diag_new",
+        "title": {
+          "en": "The diagnostic found a new problem",
+          "fr": "Le diagnostic signale un nouveau problème",
+          "nl": "De diagnose meldt een nieuw probleem",
+          "de": "Die Diagnose meldet ein neues Problem"
+        },
+        "tokens": [
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "fr": "Message",
+              "nl": "Bericht",
+              "de": "Meldung"
+            },
+            "example": "Le répéteur Salon est hors ligne."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "fr": "Niveau",
+              "nl": "Niveau",
+              "de": "Stufe"
+            },
+            "example": "alert"
+          }
+        ]
+      },
+      {
+        "id": "internet_lost",
+        "title": {
+          "en": "Internet connection lost",
+          "fr": "La connexion Internet est coupée",
+          "nl": "Internetverbinding verbroken",
+          "de": "Internetverbindung unterbrochen"
+        },
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "Connection state",
+              "fr": "État de la connexion",
+              "nl": "Verbindingsstatus",
+              "de": "Verbindungsstatus"
+            },
+            "example": "down"
+          }
+        ]
+      },
+      {
+        "id": "internet_restored",
+        "title": {
+          "en": "Internet connection restored",
+          "fr": "La connexion Internet est rétablie",
+          "nl": "Internetverbinding hersteld",
+          "de": "Internetverbindung wiederhergestellt"
+        },
+        "tokens": [
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Outage (minutes)",
+              "fr": "Durée de la coupure (minutes)",
+              "nl": "Duur onderbreking (minuten)",
+              "de": "Ausfalldauer (Minuten)"
+            },
+            "example": 12
+          }
+        ]
+      },
+      {
+        "id": "rebooted",
+        "title": {
+          "en": "The Freebox Server restarted",
+          "fr": "Le Freebox Server a redémarré",
+          "nl": "De Freebox Server is herstart",
+          "de": "Der Freebox Server wurde neu gestartet"
+        }
+      },
+      {
+        "id": "temperature_above",
+        "title": {
+          "en": "Box temperature rises above…",
+          "fr": "La température de la box dépasse…",
+          "nl": "Temperatuur box stijgt boven…",
+          "de": "Box-Temperatur steigt über…"
+        },
+        "titleFormatted": {
+          "en": "Box temperature rises above [[temperature]] °C",
+          "fr": "La température de la box dépasse [[temperature]] °C",
+          "nl": "Temperatuur box stijgt boven [[temperature]] °C",
+          "de": "Box-Temperatur steigt über [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "temperature",
+            "min": 30,
+            "max": 120,
+            "step": 1,
+            "placeholder": {
+              "en": "°C",
+              "fr": "°C",
+              "nl": "°C",
+              "de": "°C"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)",
+              "fr": "Température (°C)",
+              "nl": "Temperatuur (°C)",
+              "de": "Temperatur (°C)"
+            },
+            "example": 78
+          }
+        ]
+      },
+      {
+        "id": "weak_signal",
+        "title": {
+          "en": "A Wi-Fi device has a weak signal",
+          "fr": "Un appareil Wi-Fi capte mal",
+          "nl": "Een wifi-apparaat heeft een zwak signaal",
+          "de": "Ein WLAN-Gerät hat schwachen Empfang"
+        },
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          },
+          {
+            "name": "band",
+            "type": "string",
+            "title": {
+              "en": "Band",
+              "fr": "Bande",
+              "nl": "Band",
+              "de": "Band"
+            },
+            "example": "5 GHz"
+          },
+          {
+            "name": "access_point",
+            "type": "string",
+            "title": {
+              "en": "Access point",
+              "fr": "Point d'accès",
+              "nl": "Toegangspunt",
+              "de": "Zugangspunkt"
+            },
+            "example": "Freebox Server"
+          },
+          {
+            "name": "signal",
+            "type": "number",
+            "title": {
+              "en": "Signal (dBm)",
+              "fr": "Signal (dBm)",
+              "nl": "Signaal (dBm)",
+              "de": "Signal (dBm)"
+            },
+            "example": -81
+          }
+        ]
+      },
+      {
+        "id": "wifi_changed",
+        "title": {
+          "en": "Wi-Fi was turned on or off",
+          "fr": "Le Wi-Fi a été activé ou coupé",
+          "nl": "Wifi is aan- of uitgezet",
+          "de": "WLAN wurde ein- oder ausgeschaltet"
+        },
+        "tokens": [
+          {
+            "name": "enabled",
+            "type": "boolean",
+            "title": {
+              "en": "Wi-Fi on",
+              "fr": "Wi-Fi activé",
+              "nl": "Wifi aan",
+              "de": "WLAN an"
+            },
+            "example": true
+          }
+        ]
+      },
+      {
+        "id": "repeater_offline",
+        "title": {
+          "en": "The repeater went offline",
+          "fr": "Le répéteur est hors ligne",
+          "nl": "De repeater is offline",
+          "de": "Der Repeater ist offline"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=repeater"
+          }
+        ]
+      },
+      {
+        "id": "repeater_online",
+        "title": {
+          "en": "The repeater is back online",
+          "fr": "Le répéteur est de nouveau en ligne",
+          "nl": "De repeater is weer online",
+          "de": "Der Repeater ist wieder online"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=repeater"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "client_is_connected",
+        "title": {
+          "en": "A given device is !{{|not}} on Wi-Fi",
+          "fr": "Un appareil choisi !{{est|n'est pas}} connecté au Wi-Fi",
+          "nl": "Een gekozen apparaat is !{{|niet}} verbonden",
+          "de": "Ein bestimmtes Gerät ist !{{|nicht}} verbunden"
+        },
+        "titleFormatted": {
+          "en": "[[client]] is !{{|not}} on Wi-Fi",
+          "fr": "[[client]] !{{est|n'est pas}} connecté au Wi-Fi",
+          "nl": "[[client]] is !{{|niet}} verbonden met wifi",
+          "de": "[[client]] ist !{{|nicht}} mit dem WLAN verbunden"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clients_above",
+        "title": {
+          "en": "More than … Wi-Fi devices",
+          "fr": "Plus de … appareils Wi-Fi",
+          "nl": "Meer dan … wifi-apparaten",
+          "de": "Mehr als … WLAN-Geräte"
+        },
+        "titleFormatted": {
+          "en": "!{{More|Not more}} than [[count]] Wi-Fi devices",
+          "fr": "!{{Plus|Pas plus}} de [[count]] appareils Wi-Fi",
+          "nl": "!{{Meer|Niet meer}} dan [[count]] wifi-apparaten",
+          "de": "!{{Mehr|Nicht mehr}} als [[count]] WLAN-Geräte"
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "count",
+            "min": 0,
+            "max": 500,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "internet_up",
+        "title": {
+          "en": "Internet is !{{|not}} up",
+          "fr": "Internet !{{fonctionne|ne fonctionne pas}}",
+          "nl": "Internet werkt !{{|niet}}",
+          "de": "Internet funktioniert !{{|nicht}}"
+        }
+      },
+      {
+        "id": "wifi_enabled",
+        "title": {
+          "en": "Wi-Fi is !{{on|off}}",
+          "fr": "Le Wi-Fi !{{est activé|est coupé}}",
+          "nl": "Wifi is !{{aan|uit}}",
+          "de": "WLAN ist !{{an|aus}}"
+        }
+      },
+      {
+        "id": "repeater_is_online",
+        "title": {
+          "en": "The repeater is !{{|not}} online",
+          "fr": "Le répéteur !{{est|n'est pas}} en ligne",
+          "nl": "De repeater is !{{|niet}} online",
+          "de": "Der Repeater ist !{{|nicht}} online"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=repeater"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "channel_auto",
+        "title": {
+          "en": "Let the box choose Wi-Fi channels",
+          "fr": "Laisser la box choisir les canaux Wi-Fi",
+          "nl": "Box laat wifi-kanalen kiezen",
+          "de": "Box wählt die WLAN-Kanäle"
+        }
+      },
+      {
+        "id": "channel_optimize",
+        "title": {
+          "en": "Apply the recommended 2.4 GHz channel",
+          "fr": "Appliquer le canal 2,4 GHz recommandé",
+          "nl": "Aanbevolen 2,4 GHz-kanaal toepassen",
+          "de": "Empfohlenen 2,4-GHz-Kanal anwenden"
+        },
+        "hint": {
+          "en": "Only acts when the diagnostic recommends a less crowded channel.",
+          "fr": "N'agit que si le diagnostic recommande un canal moins encombré.",
+          "nl": "Werkt alleen als de diagnose een rustiger kanaal aanbeveelt.",
+          "de": "Wirkt nur, wenn die Diagnose einen weniger belegten Kanal empfiehlt."
+        }
+      },
+      {
+        "id": "planning_set",
+        "title": {
+          "en": "Turn the Wi-Fi schedule on or off",
+          "fr": "Activer ou désactiver le planning Wi-Fi",
+          "nl": "Wifi-planning aan- of uitzetten",
+          "de": "WLAN-Zeitplan ein- oder ausschalten"
+        },
+        "titleFormatted": {
+          "en": "Wi-Fi schedule: [[state]]",
+          "fr": "Planning Wi-Fi : [[state]]",
+          "nl": "Wifi-planning: [[state]]",
+          "de": "WLAN-Zeitplan: [[state]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "On",
+                  "fr": "Activer",
+                  "nl": "Aan",
+                  "de": "An"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "fr": "Couper",
+                  "nl": "Uit",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reboot_server",
+        "title": {
+          "en": "Reboot the Freebox Server",
+          "fr": "Redémarrer le Freebox Server",
+          "nl": "Freebox Server herstarten",
+          "de": "Freebox Server neu starten"
+        }
+      },
+      {
+        "id": "refresh",
+        "title": {
+          "en": "Read the box now",
+          "fr": "Relire la box maintenant",
+          "nl": "Box nu uitlezen",
+          "de": "Box jetzt auslesen"
+        }
+      },
+      {
+        "id": "wifi_set",
+        "title": {
+          "en": "Turn Wi-Fi on or off",
+          "fr": "Activer ou couper le Wi-Fi",
+          "nl": "Wifi aan- of uitzetten",
+          "de": "WLAN ein- oder ausschalten"
+        },
+        "titleFormatted": {
+          "en": "Wi-Fi: [[state]]",
+          "fr": "Wi-Fi : [[state]]",
+          "nl": "Wifi: [[state]]",
+          "de": "WLAN: [[state]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "On",
+                  "fr": "Activer",
+                  "nl": "Aan",
+                  "de": "An"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "Off",
+                  "fr": "Couper",
+                  "nl": "Uit",
+                  "de": "Aus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reboot_repeater",
+        "title": {
+          "en": "Reboot the repeater",
+          "fr": "Redémarrer le répéteur",
+          "nl": "Repeater herstarten",
+          "de": "Repeater neu starten"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=repeater"
+          }
+        ]
+      }
+    ]
+  }
+}

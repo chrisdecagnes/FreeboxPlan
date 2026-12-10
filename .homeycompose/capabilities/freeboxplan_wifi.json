@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Wi-Fi",
+    "fr": "Wi-Fi",
+    "nl": "Wifi",
+    "de": "WLAN"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/wifi.svg",
+  "insightsTitleTrue": {
+    "en": "Wi-Fi on",
+    "fr": "Wi-Fi activé",
+    "nl": "Wifi aan",
+    "de": "WLAN an"
+  },
+  "insightsTitleFalse": {
+    "en": "Wi-Fi off",
+    "fr": "Wi-Fi coupé",
+    "nl": "Wifi uit",
+    "de": "WLAN aus"
+  }
+}

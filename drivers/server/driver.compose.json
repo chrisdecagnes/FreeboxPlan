@@ -1,0 +1,54 @@
+{
+  "name": {
+    "en": "Freebox Server",
+    "fr": "Freebox Server",
+    "nl": "Freebox Server",
+    "de": "Freebox Server"
+  },
+  "class": "other",
+  "capabilities": [
+    "freeboxplan_internet",
+    "freeboxplan_rate_down",
+    "freeboxplan_rate_up",
+    "freeboxplan_clients",
+    "freeboxplan_temp",
+    "freeboxplan_wifi",
+    "freeboxplan_uptime",
+    "button.reboot"
+  ],
+  "capabilitiesOptions": {
+    "button.reboot": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Reboot the Freebox Server",
+        "fr": "Redémarrer le Freebox Server",
+        "nl": "Freebox Server herstarten",
+        "de": "Freebox Server neu starten"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

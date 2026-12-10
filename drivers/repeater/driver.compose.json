@@ -1,0 +1,50 @@
+{
+  "name": {
+    "en": "Wi-Fi repeater",
+    "fr": "Répéteur Wi-Fi",
+    "nl": "Wifi-repeater",
+    "de": "WLAN-Repeater"
+  },
+  "class": "other",
+  "capabilities": [
+    "freeboxplan_online",
+    "freeboxplan_clients",
+    "freeboxplan_link",
+    "button.reboot"
+  ],
+  "capabilitiesOptions": {
+    "button.reboot": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Reboot the repeater",
+        "fr": "Redémarrer le répéteur",
+        "nl": "Repeater herstarten",
+        "de": "Repeater neu starten"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

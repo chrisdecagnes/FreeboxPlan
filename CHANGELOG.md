@@ -1,0 +1,11 @@
+# Historique des versions
+
+## 0.1.0 — première version (essais)
+
+- Association à la Freebox par l’API locale Freebox OS (demande acceptée sur l’écran du Freebox Server), session renouvelée automatiquement.
+- Appareil **Freebox Server** : Internet, débits, appareils Wi-Fi, température, durée de fonctionnement, Wi-Fi marche / arrêt, redémarrage.
+- Appareil **Répéteur Wi-Fi** : en ligne, appareils rattachés, lien avec la box, redémarrage (API `repeater/`, non documentée par Free).
+- **Diagnostic** : Internet, température, points d’accès, canal 2,4 GHz encombré (correction en un geste), largeur 40 MHz, canal 5 GHz partagé, appareils qui captent mal, répartition 2,4 / 5 GHz, répéteurs hors ligne ou mal reliés.
+- **Flows** : 13 déclencheurs, 5 conditions, 7 actions, 4 jetons.
+- Page de réglages (Freebox, Wi-Fi, Diagnostic, Réglages) avec export des réponses brutes pour le support.
+- Banc d’essai avec Freebox simulée, tests, contrôle de la page dans les 4 langues.

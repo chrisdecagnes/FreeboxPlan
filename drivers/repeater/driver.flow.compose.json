@@ -1,0 +1,44 @@
+{
+  "triggers": [
+    {
+      "id": "repeater_offline",
+      "title": {
+        "en": "The repeater went offline",
+        "fr": "Le répéteur est hors ligne",
+        "nl": "De repeater is offline",
+        "de": "Der Repeater ist offline"
+      }
+    },
+    {
+      "id": "repeater_online",
+      "title": {
+        "en": "The repeater is back online",
+        "fr": "Le répéteur est de nouveau en ligne",
+        "nl": "De repeater is weer online",
+        "de": "Der Repeater ist wieder online"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "repeater_is_online",
+      "title": {
+        "en": "The repeater is !{{|not}} online",
+        "fr": "Le répéteur !{{est|n'est pas}} en ligne",
+        "nl": "De repeater is !{{|niet}} online",
+        "de": "Der Repeater ist !{{|nicht}} online"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "reboot_repeater",
+      "title": {
+        "en": "Reboot the repeater",
+        "fr": "Redémarrer le répéteur",
+        "nl": "Repeater herstarten",
+        "de": "Repeater neu starten"
+      }
+    }
+  ]
+}

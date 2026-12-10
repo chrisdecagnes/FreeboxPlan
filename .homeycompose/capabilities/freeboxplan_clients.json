@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Wi-Fi devices",
+    "fr": "Appareils Wi-Fi",
+    "nl": "Wifi-apparaten",
+    "de": "WLAN-Geräte"
+  },
+  "getable": true,
+  "setable": false,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/clients.svg"
+}

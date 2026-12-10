@@ -1,0 +1,8 @@
+{
+  "0.1.0": {
+    "en": "First version: local Freebox OS API, \"Freebox Server\" device (internet, rates, Wi-Fi devices, temperature, Wi-Fi on/off, reboot), one device per Free Wi-Fi repeater, Wi-Fi diagnostic with one-tap fixes, Flow cards, in French, English, Dutch and German.",
+    "fr": "Première version : API locale Freebox OS, appareil « Freebox Server » (Internet, débits, appareils Wi-Fi, température, Wi-Fi marche / arrêt, redémarrage), un appareil par répéteur Wi-Fi Free, diagnostic du Wi-Fi avec corrections en un geste, cartes Flow, en français, anglais, néerlandais et allemand.",
+    "nl": "Eerste versie: lokale Freebox OS-API, apparaat „Freebox Server” (internet, snelheden, wifi-apparaten, temperatuur, wifi aan/uit, herstarten), één apparaat per Free-wifirepeater, wifi-diagnose met correcties in één tik, Flow-kaarten, in het Frans, Engels, Nederlands en Duits.",
+    "de": "Erste Version: lokale Freebox-OS-API, Gerät „Freebox Server“ (Internet, Raten, WLAN-Geräte, Temperatur, WLAN an/aus, Neustart), ein Gerät pro Free-WLAN-Repeater, WLAN-Diagnose mit Korrekturen per Tipp, Flow-Karten, auf Französisch, Englisch, Niederländisch und Deutsch."
+  }
+}

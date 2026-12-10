@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Link to the box",
+    "fr": "Lien avec la box",
+    "nl": "Verbinding met box",
+    "de": "Verbindung zur Box"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/link.svg"
+}

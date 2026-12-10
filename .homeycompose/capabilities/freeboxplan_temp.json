@@ -1,0 +1,21 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Box temperature",
+    "fr": "Température de la box",
+    "nl": "Temperatuur box",
+    "de": "Box-Temperatur"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "°C",
+    "fr": "°C",
+    "nl": "°C",
+    "de": "°C"
+  },
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/temp.svg"
+}

@@ -1,0 +1,485 @@
+'use strict';
+
+const Homey = require('homey');
+const { FreeboxClient, DEFAULT_HOST } = require('./lib/freebox');
+const N = require('./lib/normalize');
+const D = require('./lib/diagnostic');
+const M = require('./lib/monitor');
+
+const PAIR_TIMEOUT = 3 * 60000; // l'utilisateur a 3 minutes pour valider sur la box
+const PAIR_POLL = 2000;
+const DEFAULTS = {
+  interval: 60, // s entre deux relevés
+  weakSignal: -75, // dBm
+  tempAlert: 85, // °C
+  repeaterLink: -72, // dBm
+  neighborsHours: 6, // h entre deux lectures des réseaux voisins
+};
+
+/**
+ * FreeboxPlan : surveillance et pilotage du Freebox Server (Pop, Delta, Ultra, Revolution)
+ * et de ses répéteurs Wi-Fi, par l'API Freebox OS locale.
+ * Cahier des charges : docs/CAHIER-DES-CHARGES.md
+ */
+class FreeboxPlanApp extends Homey.App {
+
+  async onInit() {
+    this.log(`Démarrage v${this.homey.manifest.version}`);
+    this.snap = null;
+    this.findings = [];
+    this.lastError = null;
+    this.mem = this.homey.settings.get('mem') || {};
+    this.neighbors = {};
+    this.neighborsAt = 0;
+    this.pairing = null;
+    this.client = this.makeClient();
+
+    this.registerFlow();
+    await this.registerTokens();
+    this.homey.settings.on('set', (key) => {
+      if (key === 'config') this.schedule(2000);
+    });
+    if (this.client.paired) this.schedule(3000);
+    this.log('Prêt');
+  }
+
+  async onUninit() {
+    this.stopped = true;
+    if (this.timer) this.homey.clearTimeout(this.timer);
+    if (this.pairTimer) this.homey.clearTimeout(this.pairTimer);
+  }
+
+  // ------------------------------------------------------------------ réglages
+
+  config() {
+    return { ...DEFAULTS, ...(this.homey.settings.get('config') || {}) };
+  }
+
+  link() {
+    return this.homey.settings.get('freebox') || {};
+  }
+
+  makeClient(transport) {
+    const l = this.link();
+    return new FreeboxClient({
+      host: l.host || DEFAULT_HOST,
+      appToken: l.paired ? l.appToken : null,
+      version: this.homey.manifest.version,
+      transport: transport || this.transport,
+    });
+  }
+
+  // ------------------------------------------------------------------ relevés
+
+  schedule(ms) {
+    if (this.stopped) return;
+    if (this.timer) this.homey.clearTimeout(this.timer);
+    this.timer = this.homey.setTimeout(() => {
+      this.poll().catch((e) => this.log('Relevé', e.message)).finally(() => {
+        if (this.client.paired) this.schedule(Math.max(15, this.config().interval) * 1000);
+      });
+    }, ms);
+  }
+
+  /** Lit la box, compare avec le relevé précédent, déclenche les Flows. */
+  async poll() {
+    if (!this.client.paired) return null;
+    const c = this.client;
+    let raw;
+    try {
+      const [system, connection] = await Promise.all([c.system(), c.connection()]);
+      const opt = async (f) => { try { return await f(); } catch (e) { return undefined; } };
+      const [wifiConfig, planning, aps, hosts, repeaters] = await Promise.all([
+        opt(() => c.wifiConfig()), opt(() => c.wifiPlanning()), opt(() => c.accessPoints()),
+        opt(() => c.hosts()), opt(() => c.repeaters()),
+      ]);
+      const stations = {};
+      await Promise.all((aps || []).map(async (ap) => { stations[ap.id] = await opt(() => c.stations(ap.id)); }));
+      const cfg = this.config();
+      if (Date.now() - this.neighborsAt > cfg.neighborsHours * 3600000) {
+        await Promise.all((aps || []).map(async (ap) => {
+          const nb = await opt(() => c.neighbors(ap.id));
+          if (nb) this.neighbors[ap.id] = nb;
+        }));
+        this.neighborsAt = Date.now();
+      }
+      raw = {
+        system, connection, wifiConfig, planning, aps, hosts, repeaters, stations, neighbors: this.neighbors,
+      };
+      this.lastRaw = raw;
+      this.lastError = null;
+    } catch (e) {
+      this.lastError = { code: e.code || 'unreachable', message: e.message, at: Date.now() };
+      if (e.code === 'invalid_token' || e.code === 'denied_from_external_ip' || e.code === 'apps_denied') {
+        this.log('Accès refusé par la Freebox', e.code);
+      }
+      await this.applyDevices(null);
+      this.pushSettings();
+      throw e;
+    }
+
+    const next = N.snapshot(raw);
+    const cfg = this.config();
+    const { events, mem } = M.diff(this.snap, next, this.mem, cfg);
+    this.mem = mem;
+    this.homey.settings.set('mem', mem);
+    const prevCodes = new Set(this.findings.map((f) => f.code + JSON.stringify(f.params.name || '')));
+    const hadSnap = !!this.snap;
+    this.snap = next;
+    this.findings = D.analyze(next, cfg);
+
+    await this.applyDevices(next);
+    await this.updateTokens(next);
+    for (const ev of events) await this.fire(ev).catch((e) => this.log('Flow', ev.type, e.message));
+    if (hadSnap) {
+      for (const f of this.findings) {
+        if (f.level !== 'info' && !prevCodes.has(f.code + JSON.stringify(f.params.name || ''))) {
+          await this.cards.diag_new.trigger({ message: this.findingText(f), level: f.level }).catch(() => {});
+        }
+      }
+    }
+    this.pushSettings();
+    return next;
+  }
+
+  findingText(f) {
+    let s = this.homey.__(`diag.${f.code}`) || f.code;
+    Object.entries(f.params || {}).forEach(([k, v]) => { s = s.split(`__${k}__`).join(String(v)); });
+    return s;
+  }
+
+  pushSettings() {
+    try { this.homey.api.realtime('update', { at: Date.now() }); } catch (e) { /* page fermée */ }
+  }
+
+  // ------------------------------------------------------------------ appareils
+
+  async applyDevices(snap) {
+    const run = async (driverId, f) => {
+      let devices = [];
+      try { devices = this.homey.drivers.getDriver(driverId).getDevices(); } catch (e) { return; }
+      for (const d of devices) await f(d).catch((e) => this.log('Appareil', e.message));
+    };
+    await run('server', (d) => d.applyState(snap, this.lastError));
+    await run('repeater', (d) => d.applyState(snap, this.lastError));
+  }
+
+  // ------------------------------------------------------------------ Flows
+
+  async fire(ev) {
+    const t = this.cards;
+    const client = (e) => ({
+      name: e.name || '', mac: e.mac || '', ip: e.ip || '', band: e.band ? `${e.band} GHz` : '', access_point: e.apName || '',
+    });
+    switch (ev.type) {
+      case 'internet_lost': return t.internet_lost.trigger({ state: ev.state || '' });
+      case 'internet_restored': return t.internet_restored.trigger({ minutes: ev.minutes });
+      case 'rebooted': return t.rebooted.trigger({});
+      case 'temperature': return t.temperature_above.trigger({ temperature: Math.round(ev.temp) }, ev);
+      case 'wifi_changed': return t.wifi_changed.trigger({ enabled: ev.enabled });
+      case 'client_connected':
+        await t.client_connected.trigger(client(ev));
+        return t.device_connected.trigger(client(ev), { mac: ev.mac });
+      case 'client_disconnected':
+        await t.client_disconnected.trigger(client(ev));
+        return t.device_disconnected.trigger(client(ev), { mac: ev.mac });
+      case 'weak_signal': return t.weak_signal.trigger({ ...client(ev), signal: ev.signal });
+      case 'repeater_online':
+      case 'repeater_offline': {
+        const dev = this.repeaterDevice(ev.id);
+        if (dev) await t[ev.type].trigger(dev, {}, {});
+        return null;
+      }
+      default: return null;
+    }
+  }
+
+  repeaterDevice(id) {
+    try {
+      return this.homey.drivers.getDriver('repeater').getDevices().find((d) => String(d.getData().id) === String(id)) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  clientAutocomplete(query) {
+    const q = (query || '').toLowerCase();
+    const known = new Map();
+    (this.lastRaw && Array.isArray(this.lastRaw.hosts) ? this.lastRaw.hosts : []).forEach((h) => {
+      const m = h.l2ident && h.l2ident.id;
+      if (m) known.set(m.toUpperCase(), h.primary_name || m);
+    });
+    ((this.snap && this.snap.clients) || []).forEach((c) => known.set(c.mac, c.name));
+    return [...known.entries()]
+      .map(([mac, name]) => ({ name, description: mac, mac }))
+      .filter((x) => !q || x.name.toLowerCase().includes(q) || x.mac.toLowerCase().includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 50);
+  }
+
+  registerFlow() {
+    const f = this.homey.flow;
+    const T = (id) => f.getTriggerCard(id);
+    this.cards = {};
+    ['internet_lost', 'internet_restored', 'rebooted', 'temperature_above', 'wifi_changed', 'client_connected',
+      'client_disconnected', 'device_connected', 'device_disconnected', 'weak_signal', 'diag_new'].forEach((id) => {
+      this.cards[id] = T(id);
+    });
+    this.cards.repeater_online = f.getDeviceTriggerCard('repeater_online');
+    this.cards.repeater_offline = f.getDeviceTriggerCard('repeater_offline');
+
+    this.cards.temperature_above.registerRunListener(async (args, state) => typeof state.previous === 'number'
+      && state.previous < args.temperature && state.temp >= args.temperature);
+    ['device_connected', 'device_disconnected'].forEach((id) => {
+      this.cards[id].registerRunListener(async (args, state) => !!args.client && args.client.mac === state.mac);
+      this.cards[id].registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
+    });
+
+    // ---- conditions
+    f.getConditionCard('internet_up').registerRunListener(async () => !!(this.snap && this.snap.connection.up));
+    f.getConditionCard('wifi_enabled').registerRunListener(async () => !!(this.snap && this.snap.wifi.enabled));
+    f.getConditionCard('clients_above').registerRunListener(async (args) => !!this.snap && this.snap.clients.length > args.count);
+    const cc = f.getConditionCard('client_is_connected');
+    cc.registerRunListener(async (args) => !!this.snap && !!args.client && this.snap.clients.some((c) => c.mac === args.client.mac));
+    cc.registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
+    f.getConditionCard('repeater_is_online').registerRunListener(async (args) => {
+      const r = this.repeaterById(args.device.getData().id);
+      return !!(r && r.online);
+    });
+
+    // ---- actions
+    f.getActionCard('reboot_server').registerRunListener(async () => this.reboot());
+    f.getActionCard('reboot_repeater').registerRunListener(async (args) => this.rebootRepeater(args.device.getData().id));
+    f.getActionCard('wifi_set').registerRunListener(async (args) => this.setWifi(args.state === 'on'));
+    f.getActionCard('planning_set').registerRunListener(async (args) => this.setPlanning(args.state === 'on'));
+    f.getActionCard('channel_optimize').registerRunListener(async () => this.optimizeChannel());
+    f.getActionCard('channel_auto').registerRunListener(async () => this.channelAuto());
+    f.getActionCard('refresh').registerRunListener(async () => { await this.poll(); });
+  }
+
+  async registerTokens() {
+    const f = this.homey.flow;
+    const mk = (id, type) => f.createToken(id, { type, title: this.homey.__(`tokens.${id}`) }).catch(() => null);
+    this.tokens = {
+      rate_down: await mk('rate_down', 'number'),
+      rate_up: await mk('rate_up', 'number'),
+      clients: await mk('clients', 'number'),
+      temperature: await mk('temperature', 'number'),
+    };
+  }
+
+  async updateTokens(s) {
+    const set = (k, v) => (this.tokens[k] && typeof v === 'number' ? this.tokens[k].setValue(v).catch(() => {}) : null);
+    await set('rate_down', s.connection.down);
+    await set('rate_up', s.connection.upRate);
+    await set('clients', s.clients.length);
+    await set('temperature', s.system.tempMax);
+  }
+
+  repeaterById(id) {
+    return ((this.snap && this.snap.repeaters) || []).find((r) => String(r.id) === String(id)) || null;
+  }
+
+  // ------------------------------------------------------------------ actions
+
+  err(code) {
+    const e = new Error(this.homey.__(`errors.${code}`) || code);
+    e.code = code;
+    return e;
+  }
+
+  async guard(f) {
+    if (!this.client.paired) throw this.err('not_paired');
+    try {
+      return await f();
+    } catch (e) {
+      if (e.code === 'permission_settings' || e.code === 'insufficient_rights') throw this.err('permission_settings');
+      if (e.code === 'unreachable' || e.code === 'timeout') throw this.err('unreachable');
+      throw e;
+    }
+  }
+
+  async reboot() {
+    await this.guard(() => this.client.reboot());
+    this.log('Redémarrage du Freebox Server demandé');
+    return true;
+  }
+
+  async rebootRepeater(id) {
+    await this.guard(() => this.client.rebootRepeater(id));
+    this.log('Redémarrage du répéteur', id);
+    return true;
+  }
+
+  async setWifi(on) {
+    await this.guard(() => this.client.setWifi(on));
+    this.schedule(3000);
+    return true;
+  }
+
+  async setPlanning(on) {
+    await this.guard(() => this.client.setWifiPlanning(on));
+    this.schedule(3000);
+    return true;
+  }
+
+  /** Applique le canal 2,4 GHz recommandé par le diagnostic (s'il y en a un). */
+  async optimizeChannel() {
+    const fix = this.findings.find((f) => f.fix && f.fix.type === 'channel');
+    if (!fix) return false;
+    await this.guard(() => this.client.setChannel(fix.fix.ap, fix.fix.channel));
+    this.log('Canal 2,4 GHz', fix.params.current, '→', fix.fix.channel);
+    this.neighborsAt = 0;
+    this.schedule(5000);
+    return true;
+  }
+
+  /** Rend le choix du canal à la box sur tous les points d'accès. */
+  async channelAuto() {
+    const aps = (this.snap && this.snap.aps) || [];
+    await this.guard(async () => {
+      for (const ap of aps) await this.client.setChannel(ap.id, 0);
+    });
+    this.schedule(5000);
+    return true;
+  }
+
+  async applyFix(fix) {
+    if (!fix) throw this.err('invalid_value');
+    if (fix.type === 'channel') {
+      await this.guard(() => this.client.setChannel(fix.ap, fix.channel));
+      this.neighborsAt = 0;
+      this.schedule(5000);
+      return true;
+    }
+    if (fix.type === 'reboot_repeater') return this.rebootRepeater(fix.id);
+    throw this.err('invalid_value');
+  }
+
+  // ------------------------------------------------------------------ association
+
+  /** Lance la demande d'autorisation ; l'utilisateur valide sur l'écran de la box. */
+  async pairStart(host) {
+    const h = (host || DEFAULT_HOST).trim();
+    const client = new FreeboxClient({ host: h, version: this.homey.manifest.version, transport: this.transport });
+    let info;
+    try {
+      info = await client.discover();
+    } catch (e) {
+      throw this.err(e.code === 'not_freebox' ? 'not_freebox' : 'unreachable');
+    }
+    const { appToken, trackId } = await client.authorize('Homey');
+    this.pairing = {
+      client, trackId, state: 'pending', model: info.box_model_name || info.device_name || null, started: Date.now(),
+    };
+    this.homey.settings.set('freebox', { host: h, appToken, paired: false });
+    this.pairPoll();
+    return this.pairStatus();
+  }
+
+  pairPoll() {
+    if (this.pairTimer) this.homey.clearTimeout(this.pairTimer);
+    this.pairTimer = this.homey.setTimeout(async () => {
+      const p = this.pairing;
+      if (!p || p.state !== 'pending') return;
+      try {
+        const st = await p.client.authorizeStatus(p.trackId);
+        if (st === 'granted') {
+          p.state = 'granted';
+          const perms = await p.client.login().catch(() => ({}));
+          p.settings = perms.settings !== false;
+          this.homey.settings.set('freebox', { ...this.link(), paired: true });
+          this.client = p.client;
+          this.snap = null;
+          this.schedule(1000);
+        } else if (st === 'pending' && Date.now() - p.started < PAIR_TIMEOUT) {
+          this.pairPoll();
+        } else {
+          p.state = st === 'pending' ? 'timeout' : st;
+        }
+      } catch (e) {
+        p.state = 'error';
+        p.error = e.message;
+      }
+      this.pushSettings();
+    }, PAIR_POLL);
+  }
+
+  pairStatus() {
+    const p = this.pairing;
+    return p ? {
+      state: p.state, model: p.model, settings: p.settings, error: p.error || null,
+    } : null;
+  }
+
+  async unpair() {
+    this.homey.settings.set('freebox', { host: this.link().host || DEFAULT_HOST });
+    this.client = this.makeClient();
+    this.snap = null;
+    this.findings = [];
+    this.pairing = null;
+    if (this.timer) this.homey.clearTimeout(this.timer);
+    await this.applyDevices(null);
+    return true;
+  }
+
+  // ------------------------------------------------------------------ API (page de réglages)
+
+  async apiStatus() {
+    const l = this.link();
+    return {
+      version: this.homey.manifest.version,
+      host: l.host || DEFAULT_HOST,
+      paired: !!l.paired,
+      permissions: this.client.permissions || {},
+      model: this.client.info ? (this.client.info.box_model_name || this.client.info.device_name || null) : null,
+      apiVersion: this.client.info ? this.client.info.api_version : null,
+      pairing: this.pairStatus(),
+      error: this.lastError,
+      snapshot: this.snap,
+      findings: this.findings.map((f) => ({ ...f, text: this.findingText(f) })),
+      config: this.config(),
+    };
+  }
+
+  async apiPutConfig(body) {
+    const c = { ...this.config() };
+    const n = (v, min, max) => {
+      const x = Number(v);
+      if (!Number.isFinite(x) || x < min || x > max) throw this.err('invalid_value');
+      return x;
+    };
+    if (body.interval != null) c.interval = n(body.interval, 15, 3600);
+    if (body.weakSignal != null) c.weakSignal = n(body.weakSignal, -95, -40);
+    if (body.tempAlert != null) c.tempAlert = n(body.tempAlert, 40, 110);
+    if (body.repeaterLink != null) c.repeaterLink = n(body.repeaterLink, -95, -40);
+    if (body.neighborsHours != null) c.neighborsHours = n(body.neighborsHours, 1, 48);
+    this.homey.settings.set('config', c);
+    return c;
+  }
+
+  async apiAction(body) {
+    const a = body && body.action;
+    if (a === 'reboot') return this.reboot();
+    if (a === 'reboot_repeater') return this.rebootRepeater(body.id);
+    if (a === 'wifi') return this.setWifi(!!body.on);
+    if (a === 'planning') return this.setPlanning(!!body.on);
+    if (a === 'fix') return this.applyFix(body.fix);
+    if (a === 'channel_auto') return this.channelAuto();
+    if (a === 'refresh') { await this.guard(() => this.poll()); return true; }
+    throw this.err('invalid_value');
+  }
+
+  /** Réponses brutes de la box (sans jeton) : pour signaler un champ mal lu. */
+  async apiExport() {
+    return {
+      app: this.homey.manifest.version,
+      api: this.client.info || null,
+      permissions: this.client.permissions || {},
+      raw: this.lastRaw || null,
+    };
+  }
+
+}
+
+module.exports = FreeboxPlanApp;

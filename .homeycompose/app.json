@@ -1,0 +1,111 @@
+{
+  "id": "fr.cpistre.freeboxplan",
+  "version": "0.1.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "FreeboxPlan",
+    "fr": "FreeboxPlan",
+    "nl": "FreeboxPlan",
+    "de": "FreeboxPlan"
+  },
+  "description": {
+    "en": "Monitor and control your Freebox Server and its Wi-Fi repeaters: internet, Wi-Fi devices, reboot and Wi-Fi tuning",
+    "fr": "Surveillez et pilotez votre Freebox Server et ses répéteurs Wi-Fi : Internet, appareils Wi-Fi, redémarrage et réglage du Wi-Fi",
+    "nl": "Bewaak en bedien je Freebox Server en zijn wifi-repeaters: internet, wifi-apparaten, herstarten en wifi-afstelling",
+    "de": "Überwachen und steuern Sie Ihren Freebox Server und seine WLAN-Repeater: Internet, WLAN-Geräte, Neustart und WLAN-Optimierung"
+  },
+  "category": [
+    "internet"
+  ],
+  "tags": {
+    "en": [
+      "freebox",
+      "internet",
+      "router",
+      "wifi",
+      "repeater",
+      "reboot",
+      "network",
+      "free"
+    ],
+    "fr": [
+      "freebox",
+      "internet",
+      "box",
+      "wifi",
+      "répéteur",
+      "redémarrage",
+      "réseau",
+      "free"
+    ],
+    "nl": [
+      "freebox",
+      "internet",
+      "router",
+      "wifi",
+      "repeater",
+      "herstarten",
+      "netwerk",
+      "free"
+    ],
+    "de": [
+      "Freebox",
+      "Internet",
+      "Router",
+      "WLAN",
+      "Repeater",
+      "Neustart",
+      "Netzwerk",
+      "Free"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#CD1E25",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/FreeboxPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/FreeboxPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/FreeboxPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "pairStart": {
+      "method": "POST",
+      "path": "/pair"
+    },
+    "pairStatus": {
+      "method": "GET",
+      "path": "/pair"
+    },
+    "unpair": {
+      "method": "DELETE",
+      "path": "/pair"
+    },
+    "postAction": {
+      "method": "POST",
+      "path": "/action"
+    },
+    "getExport": {
+      "method": "GET",
+      "path": "/export"
+    }
+  }
+}

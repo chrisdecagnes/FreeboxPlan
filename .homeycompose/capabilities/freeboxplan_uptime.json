@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Running for",
+    "fr": "En marche depuis",
+    "nl": "Actief sinds",
+    "de": "Läuft seit"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/uptime.svg"
+}

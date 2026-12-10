@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "A given device left the Wi-Fi",
+    "fr": "Un appareil choisi a quitté le Wi-Fi",
+    "nl": "Een gekozen apparaat heeft de wifi verlaten",
+    "de": "Ein bestimmtes Gerät hat das WLAN verlassen"
+  },
+  "titleFormatted": {
+    "en": "[[client]] left the Wi-Fi",
+    "fr": "[[client]] a quitté le Wi-Fi",
+    "nl": "[[client]] heeft de wifi verlaten",
+    "de": "[[client]] hat das WLAN verlassen"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "client",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "fr": "Choisir un appareil",
+        "nl": "Kies een apparaat",
+        "de": "Gerät wählen"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "title": {
+        "en": "Band",
+        "fr": "Bande",
+        "nl": "Band",
+        "de": "Band"
+      },
+      "example": "5 GHz"
+    },
+    {
+      "name": "access_point",
+      "type": "string",
+      "title": {
+        "en": "Access point",
+        "fr": "Point d'accès",
+        "nl": "Toegangspunt",
+        "de": "Zugangspunkt"
+      },
+      "example": "Freebox Server"
+    }
+  ]
+}

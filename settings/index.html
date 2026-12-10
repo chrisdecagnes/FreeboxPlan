@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sp">
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="box" data-i18n="settings.tabs.box">Freebox</button>
+    <button class="tab" data-tab="wifi" data-i18n="settings.tabs.wifi">Wi-Fi</button>
+    <button class="tab" data-tab="diag" data-i18n="settings.tabs.diag">Diagnostic</button>
+    <button class="tab" data-tab="options" data-i18n="settings.tabs.options">Réglages</button>
+  </nav>
+
+  <!-- ===================================================== Freebox -->
+  <section id="tab-box" class="panel">
+
+    <!-- association -->
+    <div id="pair" class="hidden">
+      <h3 data-i18n="settings.pair_title">Associer la Freebox</h3>
+      <div class="card">
+        <ol class="steps">
+          <li data-i18n="settings.pair_step1">Homey doit être sur le même réseau que la Freebox.</li>
+          <li data-i18n="settings.pair_step2">Touchez « Associer », puis validez la demande sur l’écran du Freebox Server (flèche droite du bouton, puis appui).</li>
+          <li data-i18n="settings.pair_step3">Dans Freebox OS (mafreebox.freebox.fr) → Paramètres de la Freebox → Gestion des accès → Applications, cochez « Modification des réglages de la Freebox » pour FreeboxPlan.</li>
+        </ol>
+        <label for="p-host" class="sub" data-i18n="settings.host">Adresse de la Freebox</label>
+        <input id="p-host" class="full-input" type="text" placeholder="mafreebox.freebox.fr">
+        <p class="muted" data-i18n="settings.host_hint">Laissez mafreebox.freebox.fr, ou saisissez l’adresse IP de la box (souvent 192.168.1.254).</p>
+        <div class="actions"><button class="btn primary" id="p-start" data-i18n="settings.pair_btn">Associer</button></div>
+        <p class="warn hidden" id="p-state"></p>
+      </div>
+    </div>
+
+    <!-- état -->
+    <div id="box" class="hidden">
+      <div class="card">
+        <div class="hero">
+          <div class="emoji">📡</div>
+          <div>
+            <div class="name" id="b-model">Freebox</div>
+            <div class="muted" id="b-sub"></div>
+            <div id="b-pill"></div>
+          </div>
+        </div>
+        <p class="warn hidden" id="b-error"></p>
+        <p class="warn hidden" id="b-perm" data-i18n="settings.perm_missing">Droit « Modification des réglages » non accordé : lecture seule. Cochez-le dans Freebox OS → Gestion des accès → Applications → FreeboxPlan.</p>
+      </div>
+      <div class="tiles">
+        <div class="tile"><div class="v" id="t-down">—</div><div class="l" data-i18n="settings.down">Descendant (Mbit/s)</div></div>
+        <div class="tile"><div class="v" id="t-up">—</div><div class="l" data-i18n="settings.up">Montant (Mbit/s)</div></div>
+        <div class="tile"><div class="v" id="t-clients">—</div><div class="l" data-i18n="settings.clients">Appareils Wi-Fi</div></div>
+        <div class="tile"><div class="v" id="t-temp">—</div><div class="l" data-i18n="settings.temp">Température (°C)</div></div>
+      </div>
+
+      <h3 data-i18n="settings.details">Détails</h3>
+      <div class="card" id="b-details"></div>
+
+      <h3 data-i18n="settings.repeaters">Répéteurs</h3>
+      <div class="card list" id="b-repeaters"></div>
+
+      <h3 data-i18n="settings.actions">Actions</h3>
+      <div class="card">
+        <div class="actions">
+          <button class="btn light" id="b-refresh" data-i18n="settings.refresh">Relire</button>
+          <button class="btn danger" id="b-reboot" data-i18n="settings.reboot">Redémarrer la Freebox</button>
+        </div>
+        <p class="muted" data-i18n="settings.reboot_hint">Le redémarrage coupe Internet, le téléphone et la TV pendant 2 à 3 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Wi-Fi -->
+  <section id="tab-wifi" class="panel hidden">
+    <div class="card">
+      <div class="row"><label data-i18n="settings.wifi_on">Wi-Fi activé</label><input type="checkbox" id="w-on"></div>
+      <div class="row"><label data-i18n="settings.planning_on">Planning Wi-Fi</label><input type="checkbox" id="w-plan"></div>
+      <p class="muted" data-i18n="settings.planning_hint">Les plages du planning se règlent dans Freebox OS ou Freebox Connect.</p>
+    </div>
+    <h3 data-i18n="settings.aps">Points d’accès</h3>
+    <div class="card list" id="w-aps"></div>
+    <h3 id="w-clients-title" data-i18n="settings.clients">Appareils Wi-Fi</h3>
+    <div class="card list" id="w-clients"></div>
+  </section>
+
+  <!-- ===================================================== Diagnostic -->
+  <section id="tab-diag" class="panel hidden">
+    <div class="card" id="d-list"></div>
+    <div class="actions">
+      <button class="btn light" id="d-auto" data-i18n="settings.channel_auto">Laisser la box choisir les canaux</button>
+    </div>
+    <p class="muted" data-i18n="settings.diag_hint">Les réseaux voisins sont relus toutes les quelques heures (onglet Réglages). Les corrections ne s’appliquent que si vous les touchez.</p>
+
+    <h3 data-i18n="settings.export">Export pour le support</h3>
+    <div class="card">
+      <p class="muted" data-i18n="settings.export_hint">Réponses brutes de la box, sans jeton d’accès. Elles contiennent les noms et adresses de vos appareils : ne les partagez qu’avec une personne de confiance.</p>
+      <div class="actions"><button class="btn light" id="d-export" data-i18n="settings.export_btn">Afficher</button></div>
+      <textarea id="d-raw" rows="8" class="hidden" spellcheck="false" readonly></textarea>
+    </div>
+  </section>
+
+  <!-- ===================================================== Réglages -->
+  <section id="tab-options" class="panel hidden">
+    <h3 data-i18n="settings.monitoring">Surveillance</h3>
+    <div class="card">
+      <div class="grid2">
+        <label for="o-interval" data-i18n="settings.interval">Relevé toutes les (s)</label>
+        <input id="o-interval" class="num" type="number" min="15" max="3600" step="5">
+        <label for="o-weak" data-i18n="settings.weak">Signal faible sous (dBm)</label>
+        <input id="o-weak" class="num" type="number" min="-95" max="-40" step="1">
+        <label for="o-temp" data-i18n="settings.temp_alert">Alerte température dès (°C)</label>
+        <input id="o-temp" class="num" type="number" min="40" max="110" step="1">
+        <label for="o-link" data-i18n="settings.rep_link">Lien répéteur faible sous (dBm)</label>
+        <input id="o-link" class="num" type="number" min="-95" max="-40" step="1">
+        <label for="o-nb" data-i18n="settings.neighbors_h">Réseaux voisins relus toutes les (h)</label>
+        <input id="o-nb" class="num" type="number" min="1" max="48" step="1">
+      </div>
+    </div>
+    <div class="actions sticky">
+      <button class="btn primary" id="o-save" data-i18n="settings.save">Enregistrer</button>
+    </div>
+
+    <h3 data-i18n="settings.link_title">Association</h3>
+    <div class="card">
+      <div class="kv"><span data-i18n="settings.host">Adresse de la Freebox</span><span id="o-host">—</span></div>
+      <div class="kv"><span data-i18n="settings.api">Version d’API</span><span id="o-api">—</span></div>
+      <div class="actions"><button class="btn danger" id="o-unpair" data-i18n="settings.unpair">Dissocier</button></div>
+      <p class="muted" data-i18n="settings.unpair_hint">Pour retirer complètement l’accès, supprimez aussi FreeboxPlan dans Freebox OS → Gestion des accès → Applications.</p>
+    </div>
+    <p class="muted center footer" id="o-version"></p>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

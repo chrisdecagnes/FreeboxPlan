@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "The diagnostic found a new problem",
+    "fr": "Le diagnostic signale un nouveau problème",
+    "nl": "De diagnose meldt een nieuw probleem",
+    "de": "Die Diagnose meldet ein neues Problem"
+  },
+  "tokens": [
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "fr": "Message",
+        "nl": "Bericht",
+        "de": "Meldung"
+      },
+      "example": "Le répéteur Salon est hors ligne."
+    },
+    {
+      "name": "level",
+      "type": "string",
+      "title": {
+        "en": "Level",
+        "fr": "Niveau",
+        "nl": "Niveau",
+        "de": "Stufe"
+      },
+      "example": "alert"
+    }
+  ]
+}
