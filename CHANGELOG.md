@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- **Présence en direct** : flux d’événements de la box (WebSocket `ws/event`, client sans dépendance dans `lib/ws.js`), reconnexion automatique. Cartes « un appareil choisi arrive sur le réseau / quitte le réseau » et condition « est sur le réseau », Wi-Fi et Ethernet ; départ après un délai de grâce réglable (5 min par défaut). Les relevés périodiques servent de secours.
 - **Débits par appareil Wi-Fi** (appareils reliés au Freebox Server) : affichés dans l’onglet Wi-Fi ; carte Flow « le débit d’un appareil Wi-Fi dépasse N Mbit/s » (au franchissement).
 - **Historique des coupures** : coupures d’Internet et redémarrages relevés par l’app (50 derniers), résumé 7 / 30 jours dans l’onglet Freebox, capacité « Coupures (30 jours) » suivie dans Insights.
 - **Accès Wi-Fi invité** : liste, création (nom, durée, Internet seul ou tout le réseau, mot de passe tiré au hasard) et suppression dans l’onglet Wi-Fi ; cartes Flow « créer un accès invité » (jetons nom du Wi-Fi, mot de passe, durée) et « supprimer tous les accès invités ».

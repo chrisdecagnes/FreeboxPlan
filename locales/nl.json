@@ -163,7 +163,11 @@
     "guest_password": "wachtwoord: __k__",
     "confirm_guest_delete": "Gasttoegang ‘__name__’ verwijderen? Gasten die hem gebruiken, worden losgekoppeld.",
     "delete_guest": "Verwijderen",
-    "guest_hint": "Zelfde wifi-netwerk, met een eigen wachtwoord dat verloopt. ‘Alleen internet’: gasten zien je apparaten niet."
+    "guest_hint": "Zelfde wifi-netwerk, met een eigen wachtwoord dat verloopt. ‘Alleen internet’: gasten zien je apparaten niet.",
+    "presence_grace": "Apparaat weg na (min)",
+    "live": "Live-gebeurtenissen",
+    "live_on": "verbonden",
+    "live_off": "niet verbonden (periodieke metingen)"
   },
   "line_state": {
     "up": "Actief",

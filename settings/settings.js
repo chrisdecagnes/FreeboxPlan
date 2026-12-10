@@ -160,6 +160,7 @@
       kv(__('settings.uptime'), duration(s.system.uptimeSec)),
       kv(__('settings.max_rate'), c.maxDown ? `${c.maxDown} / ${c.maxUp} Mbit/s` : '—'),
       kv(__('settings.ipv4'), c.ipv4),
+      kv(__('settings.live'), __(st.live ? 'settings.live_on' : 'settings.live_off')),
       kv(__('settings.fans'), s.system.fans.length ? s.system.fans.map((f) => `${f} ${__('units.rpm')}`).join(', ') : '—'),
     );
     Object.entries(s.system.temps).forEach(([k, v]) => det.append(kv(`${__('settings.sensor')} ${k}`, `${Math.round(v)} °C`)));
@@ -364,6 +365,7 @@
     $('o-link').value = cfg.repeaterLink;
     $('o-nb').value = cfg.neighborsHours;
     $('o-uptime').value = cfg.uptimeDays;
+    $('o-grace').value = cfg.presenceGrace;
   }
 
   async function saveOptions() {
@@ -375,6 +377,7 @@
         repeaterLink: Number($('o-link').value),
         neighborsHours: Number($('o-nb').value),
         uptimeDays: Number($('o-uptime').value),
+        presenceGrace: Number($('o-grace').value),
       });
       fillOptions(cfg);
       toast(__('settings.saved'));

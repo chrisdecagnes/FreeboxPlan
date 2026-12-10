@@ -274,3 +274,40 @@ test('accès invité : refusé sans le droit « Modification des réglages »', 
     await s.stop();
   }
 });
+
+test('présence en direct : abonnement, arrivée, départ après le délai, reconnexion', async () => {
+  const s = await startApp();
+  try {
+    const { app, box, homey } = s;
+    await new Promise((r) => setImmediate(r));
+    assert.deepStrictEqual(box.wsSent[0], { action: 'register', events: ['lan_host_l3addr_reachable', 'lan_host_l3addr_unreachable'] });
+    assert.strictEqual((await app.apiStatus()).live, true);
+    const tel = (await homey._cards.host_arrived.auto('iphone'))[0];
+    homey._triggers.length = 0;
+    box.notify('l3addr_reachable', 'BB:00:00:00:00:09', 'Console', '192.168.1.77');
+    await new Promise((r) => setImmediate(r));
+    const ev = homey._triggers.find((t) => t[0] === 'host_arrived');
+    assert.deepStrictEqual(ev[1], { name: 'Console', mac: 'BB:00:00:00:00:09', ip: '192.168.1.77' });
+    box.notify('l3addr_unreachable', 'AA:00:00:00:00:01', 'iPhone de Christophe');
+    await app.presenceTick(Date.now() + 60000);
+    assert.ok(!homey._triggers.some((t) => t[0] === 'host_left'));
+    assert.strictEqual(await homey._cards.host_is_present.run({ client: tel }), true);
+    await app.presenceTick(Date.now() + 6 * 60000);
+    const left = homey._triggers.find((t) => t[0] === 'host_left');
+    assert.strictEqual(left[1].mac, 'AA:00:00:00:00:01');
+    assert.strictEqual(await homey._cards.host_left.run({ client: tel }, left[2]), true);
+    assert.strictEqual(await homey._cards.host_is_present.run({ client: tel }), false);
+    // coupure du flux : reconnexion automatique
+    const first = box.ws;
+    first.emit('close', 'socket_closed');
+    assert.strictEqual((await app.apiStatus()).live, false);
+    app.wsDelay = 10;
+    if (app.wsRetry) { clearTimeout(app.wsRetry); app.wsRetry = null; }
+    app.retryEvents();
+    await new Promise((r) => setTimeout(r, 50));
+    assert.notStrictEqual(box.ws, first);
+    assert.strictEqual(app.wsLive, true);
+  } finally {
+    await s.stop();
+  }
+});
