@@ -76,3 +76,9 @@ test('droit coché après coup dans Freebox OS : pris en compte sans réassocier
   await c.reboot();
   assert.strictEqual(box.uptime, 30);
 });
+
+test('redact : masque les secrets à toute profondeur', () => {
+  const { redact } = require('../lib/freebox');
+  const r = redact({ a: [{ key: 'x', name: 'n' }], b: { password: 'p', token: '' }, c: 3 });
+  assert.deepStrictEqual(r, { a: [{ key: '***', name: 'n' }], b: { password: '***', token: '' }, c: 3 });
+});

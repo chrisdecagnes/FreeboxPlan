@@ -5,6 +5,7 @@
 - Tuile **Freebox Server** enrichie : état de la liaison, média (FTTH / xDSL), débits maximums de la ligne (montant et descendant), version du firmware.
 - Modèle reconnu (Pop, Delta, Ultra, Revolution, Mini 4K) : nom et icône propres au modèle à l’ajout de l’appareil, modèle / carte / firmware / média dans les réglages de l’appareil.
 - Nouvelle icône générique pour le Freebox Server.
+- Export du Diagnostic : lectures « sondes » en lecture seule (accès invité `wifi/custom_key/`, profils `network_control/` et `profile/`, contrôle parental `parental/`, filtrage MAC `wifi/mac_filter/`) pour préparer la 0.2. Mots de passe et clés masqués (`***`) dans tout l’export.
 
 ## 0.1.0 — première version (essais)
 
