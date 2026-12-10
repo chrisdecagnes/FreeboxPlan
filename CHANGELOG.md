@@ -3,6 +3,7 @@
 ## Non publié
 
 - **Filtrage MAC** (lecture seule) : mode et appareils listés dans l’onglet Wi-Fi.
+- **Contrôle parental par profil** (profils créés dans Freebox OS, app Profils) : liste dans l’onglet Freebox avec l’état de chaque profil, bouton « Couper » (30 min, 1 h, 2 h ou jusqu’à la reprise) et « Rétablir » ; cartes Flow « couper l’accès Internet d’un profil pendant N min », « rétablir l’accès » et condition « l’accès d’un profil est coupé ». Le planning du profil reprend la main à la fin de la pause. Refus si le profil contient Homey lui-même. Demande le droit « Profils ».
 - **Widget de tableau de bord** « Résumé FreeboxPlan » : Internet et débits, appareils Wi-Fi, répéteurs en ligne, coupures sur 30 jours, premier problème du diagnostic ; mis à jour à chaque relevé.
 
 ## 0.2.0 — débits, coupures, accès invités, présence en direct

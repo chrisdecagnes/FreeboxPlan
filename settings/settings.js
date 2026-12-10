@@ -166,6 +166,7 @@
     Object.entries(s.system.temps).forEach(([k, v]) => det.append(kv(`${__('settings.sensor')} ${k}`, `${Math.round(v)} °C`)));
 
     renderOutages(st.outages);
+    renderProfiles(s.profiles);
 
     const reps = $('b-repeaters');
     reps.textContent = '';
@@ -199,6 +200,35 @@
     } catch (e) {
       return new Date(t).toISOString().slice(0, 16).replace('T', ' ');
     }
+  }
+
+  function renderProfiles(list) {
+    const box = $('b-profiles');
+    box.textContent = '';
+    (list || []).forEach((p) => {
+      const cut = p.mode === 'denied';
+      const state = p.override
+        ? [__('settings.profile_paused_manual'), p.until ? __('settings.profile_until', { t: when(p.until * 1000) }) : __('settings.unlimited')].join(' ')
+        : (p.mode === 'webonly' ? __('settings.profile_webonly') : null);
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [
+          el('div', { class: 't', text: p.name }),
+          el('div', { class: 'muted', text: [p.devices.join(', ') || '—', state].filter(Boolean).join(' · ') }),
+        ]),
+        cut ? pill('bad', __('settings.profile_denied')) : pill('ok', __('settings.profile_allowed')),
+        el('button', {
+          class: `btn ${p.override ? 'light' : 'danger'} small`,
+          text: p.override ? __('settings.resume') : __('settings.pause'),
+          onclick: async () => {
+            if (p.override) { act({ action: 'profile_resume', id: p.id }, __('settings.done')); return; }
+            if (await ask(__('settings.confirm_pause', { name: p.name, devices: p.devices.join(', ') || '—' }))) {
+              act({ action: 'profile_pause', id: p.id, minutes: Number($('pf-min').value) }, __('settings.done'));
+            }
+          },
+        }),
+      ]));
+    });
+    if (!list || !list.length) box.append(el('p', { class: 'muted', text: __('settings.no_profile') }));
   }
 
   function renderOutages(o) {

@@ -25,7 +25,9 @@
     "permission_settings": "Missing right: tick “Modification des réglages de la Freebox” for FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Invalid value.",
     "no_repeater_api": "This Freebox does not list its repeaters (update it, or there is no Free repeater).",
-    "repeater_gone": "The Freebox no longer lists this repeater."
+    "repeater_gone": "The Freebox no longer lists this repeater.",
+    "permission_profile": "Missing right: tick “Profiles” for FreeboxPlan in Freebox OS → Access management → Applications.",
+    "profile_has_homey": "This profile contains Homey itself: cutting it would cut FreeboxPlan off from the box."
   },
   "diag": {
     "internet_down": "Internet is down (state: __state__).",
@@ -176,7 +178,20 @@
     "mac_whitelist_short": "allowed",
     "mac_blacklist_short": "blocked",
     "no_mac": "No device in the list.",
-    "mac_hint": "Read only: filtering is set in Freebox OS → Freebox settings → Wi-Fi → MAC filtering."
+    "mac_hint": "Read only: filtering is set in Freebox OS → Freebox settings → Wi-Fi → MAC filtering.",
+    "profiles": "Profiles (parental control)",
+    "no_profile": "No profile. Create them in Freebox OS (Profiles app).",
+    "profile_allowed": "access allowed",
+    "profile_denied": "access cut",
+    "profile_webonly": "web only",
+    "profile_until": "until __t__",
+    "profile_paused_manual": "paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "pause_for": "Duration",
+    "unlimited": "until resumed",
+    "confirm_pause": "Cut internet access for “__name__” (__devices__)?",
+    "profile_hint": "Profiles and their schedules are set in Freebox OS. Requires the “Profiles” right for FreeboxPlan."
   },
   "line_state": {
     "up": "Up",

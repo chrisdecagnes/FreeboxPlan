@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Pause internet access of a profile",
+    "fr": "Couper l'accès Internet d'un profil",
+    "nl": "Internettoegang van een profiel pauzeren",
+    "de": "Internetzugang eines Profils pausieren"
+  },
+  "titleFormatted": {
+    "en": "Pause [[profile]] for [[minutes]] min (0 = until resumed)",
+    "fr": "Couper [[profile]] pendant [[minutes]] min (0 = jusqu'à la reprise)",
+    "nl": "[[profile]] [[minutes]] min pauzeren (0 = tot hervatten)",
+    "de": "[[profile]] für [[minutes]] Min. pausieren (0 = bis zur Fortsetzung)"
+  },
+  "hint": {
+    "en": "Profiles are created in Freebox OS (Profiles app). Requires the \"Profiles\" right for FreeboxPlan.",
+    "fr": "Les profils se créent dans Freebox OS (app Profils). Demande le droit « Profils » pour FreeboxPlan.",
+    "nl": "Profielen maak je in Freebox OS (app Profielen). Vereist het recht \"Profielen\" voor FreeboxPlan.",
+    "de": "Profile werden in Freebox OS (App Profile) erstellt. Erfordert das Recht „Profile“ für FreeboxPlan."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "profile",
+      "title": {
+        "en": "Profile",
+        "fr": "Profil",
+        "nl": "Profiel",
+        "de": "Profil"
+      },
+      "placeholder": {
+        "en": "Choose a profile",
+        "fr": "Choisir un profil",
+        "nl": "Kies een profiel",
+        "de": "Profil wählen"
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "min": 0,
+      "max": 10080,
+      "step": 1,
+      "placeholder": {
+        "en": "minutes",
+        "fr": "minutes",
+        "nl": "minuten",
+        "de": "Minuten"
+      }
+    }
+  ]
+}

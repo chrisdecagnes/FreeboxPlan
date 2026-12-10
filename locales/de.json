@@ -25,7 +25,9 @@
     "permission_settings": "Fehlendes Recht: Aktivieren Sie „Modification des réglages de la Freebox“ für FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Ungültiger Wert.",
     "no_repeater_api": "Diese Freebox liefert keine Liste ihrer Repeater (aktualisieren Sie sie, oder es gibt keinen Free-Repeater).",
-    "repeater_gone": "Die Freebox meldet diesen Repeater nicht mehr."
+    "repeater_gone": "Die Freebox meldet diesen Repeater nicht mehr.",
+    "permission_profile": "Recht fehlt: „Profile“ für FreeboxPlan in Freebox OS → Zugriffsverwaltung → Anwendungen aktivieren.",
+    "profile_has_homey": "Dieses Profil enthält Homey selbst: eine Sperre würde FreeboxPlan von der Box trennen."
   },
   "diag": {
     "internet_down": "Internet ist ausgefallen (Status: __state__).",
@@ -176,7 +178,20 @@
     "mac_whitelist_short": "erlaubt",
     "mac_blacklist_short": "gesperrt",
     "no_mac": "Kein Gerät in der Liste.",
-    "mac_hint": "Nur Anzeige: Die Filterung wird in Freebox OS → Freebox-Einstellungen → WLAN → MAC-Filter eingestellt."
+    "mac_hint": "Nur Anzeige: Die Filterung wird in Freebox OS → Freebox-Einstellungen → WLAN → MAC-Filter eingestellt.",
+    "profiles": "Profile (Kindersicherung)",
+    "no_profile": "Kein Profil. In Freebox OS erstellen (App Profile).",
+    "profile_allowed": "Zugang erlaubt",
+    "profile_denied": "Zugang gesperrt",
+    "profile_webonly": "nur Web",
+    "profile_until": "bis __t__",
+    "profile_paused_manual": "pausiert",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "pause_for": "Dauer",
+    "unlimited": "bis zur Fortsetzung",
+    "confirm_pause": "Internetzugang für „__name__“ (__devices__) sperren?",
+    "profile_hint": "Profile und Zeitpläne werden in Freebox OS eingestellt. Erfordert das Recht „Profile“ für FreeboxPlan."
   },
   "line_state": {
     "up": "Aktiv",

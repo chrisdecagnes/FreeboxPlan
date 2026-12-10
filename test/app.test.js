@@ -331,3 +331,50 @@ test('filtrage MAC (lecture seule) et résumé du widget', async () => {
     await s.stop();
   }
 });
+
+test('contrôle parental : pause, reprise, garde-fous', async () => {
+  const s = await startApp();
+  try {
+    const { app, box, homey } = s;
+    const [p] = app.snap.profiles;
+    assert.strictEqual(p.name, 'Enfants');
+    assert.strictEqual(p.mode, 'allowed');
+    assert.deepStrictEqual(p.devices, ['Galaxy-Tab']);
+    const auto = await homey._cards.profile_pause.auto('enf');
+    assert.deepStrictEqual(auto.map((x) => x.id), [1]);
+
+    const t0 = Math.floor(Date.now() / 1000);
+    await homey._cards.profile_pause.run({ profile: { id: 1 }, minutes: 30 });
+    const c = box.controls[0];
+    assert.strictEqual(c.override, true);
+    assert.strictEqual(c.override_mode, 'denied');
+    assert.ok(c.override_until >= t0 + 1800 && c.override_until <= t0 + 1805);
+    await app.poll();
+    assert.strictEqual(await homey._cards.profile_paused.run({ profile: { id: 1 } }), true);
+
+    await app.apiAction({ action: 'profile_resume', id: 1 });
+    assert.strictEqual(c.override, false);
+    await app.poll();
+    assert.strictEqual(await homey._cards.profile_paused.run({ profile: { id: 1 } }), false);
+
+    await app.apiAction({ action: 'profile_pause', id: 1, minutes: 0 });
+    assert.strictEqual(c.override_until, 0);
+
+    // Homey lui-même dans le profil : refus
+    app.ownMacs = () => new Set(['AA:00:00:00:00:09']);
+    await assert.rejects(app.profilePause(1, 10), (e) => e.code === 'profile_has_homey');
+    await assert.rejects(app.profilePause(99, 10), (e) => e.code === 'invalid_value');
+  } finally {
+    await s.stop();
+  }
+});
+
+test('contrôle parental sans le droit « Profils »', async () => {
+  const s = await startApp({ box: { profileRight: false } });
+  try {
+    await assert.rejects(s.app.profilePause(1, 10), (e) => e.code === 'permission_profile');
+    assert.strictEqual(s.box.controls[0].override, false);
+  } finally {
+    await s.stop();
+  }
+});

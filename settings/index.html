@@ -63,6 +63,21 @@
       <h3 data-i18n="settings.repeaters">Répéteurs</h3>
       <div class="card list" id="b-repeaters"></div>
 
+      <h3 data-i18n="settings.profiles">Profils (contrôle parental)</h3>
+      <div class="card">
+        <div class="list" id="b-profiles"></div>
+        <div class="grid2">
+          <label for="pf-min" data-i18n="settings.pause_for">Durée</label>
+          <select id="pf-min">
+            <option value="30">30 min</option>
+            <option value="60" selected>1 h</option>
+            <option value="120">2 h</option>
+            <option value="0" data-i18n="settings.unlimited">jusqu’à la reprise</option>
+          </select>
+        </div>
+        <p class="muted" data-i18n="settings.profile_hint">Les profils et leurs plannings se règlent dans Freebox OS. Demande le droit « Profils » pour FreeboxPlan.</p>
+      </div>
+
       <h3 data-i18n="settings.outages">Coupures d’Internet</h3>
       <div class="card">
         <p id="b-outages-sum"></p>

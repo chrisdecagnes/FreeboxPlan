@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "A profile's internet access is !{{|not}} cut",
+    "fr": "L'accès Internet d'un profil !{{est|n'est pas}} coupé",
+    "nl": "Internettoegang van een profiel is !{{|niet}} onderbroken",
+    "de": "Internetzugang eines Profils ist !{{|nicht}} gesperrt"
+  },
+  "titleFormatted": {
+    "en": "[[profile]] is !{{|not}} cut",
+    "fr": "[[profile]] !{{est|n'est pas}} coupé",
+    "nl": "[[profile]] is !{{|niet}} onderbroken",
+    "de": "[[profile]] ist !{{|nicht}} gesperrt"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "profile",
+      "title": {
+        "en": "Profile",
+        "fr": "Profil",
+        "nl": "Profiel",
+        "de": "Profil"
+      },
+      "placeholder": {
+        "en": "Choose a profile",
+        "fr": "Choisir un profil",
+        "nl": "Kies een profiel",
+        "de": "Profil wählen"
+      }
+    }
+  ]
+}

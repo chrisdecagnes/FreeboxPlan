@@ -25,7 +25,9 @@
     "permission_settings": "Droit manquant : cochez « Modification des réglages de la Freebox » pour FreeboxPlan dans Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Valeur invalide.",
     "no_repeater_api": "Cette Freebox ne donne pas la liste de ses répéteurs (mettez-la à jour, ou il n’y a pas de répéteur Free).",
-    "repeater_gone": "Ce répéteur n’est plus déclaré par la Freebox."
+    "repeater_gone": "Ce répéteur n’est plus déclaré par la Freebox.",
+    "permission_profile": "Droit manquant : cochez « Profils » pour FreeboxPlan dans Freebox OS → Gestion des accès → Applications.",
+    "profile_has_homey": "Ce profil contient Homey lui-même : le couper couperait FreeboxPlan de la box."
   },
   "diag": {
     "internet_down": "Internet est coupé (état : __state__).",
@@ -176,7 +178,20 @@
     "mac_whitelist_short": "autorisé",
     "mac_blacklist_short": "bloqué",
     "no_mac": "Aucun appareil dans la liste.",
-    "mac_hint": "Lecture seule : le filtrage se règle dans Freebox OS → Paramètres de la Freebox → Wi-Fi → Filtrage MAC."
+    "mac_hint": "Lecture seule : le filtrage se règle dans Freebox OS → Paramètres de la Freebox → Wi-Fi → Filtrage MAC.",
+    "profiles": "Profils (contrôle parental)",
+    "no_profile": "Aucun profil. Créez-les dans Freebox OS (app Profils).",
+    "profile_allowed": "accès autorisé",
+    "profile_denied": "accès coupé",
+    "profile_webonly": "web seulement",
+    "profile_until": "jusqu’à __t__",
+    "profile_paused_manual": "en pause",
+    "pause": "Couper",
+    "resume": "Rétablir",
+    "pause_for": "Durée",
+    "unlimited": "jusqu’à la reprise",
+    "confirm_pause": "Couper l’accès Internet de « __name__ » (__devices__) ?",
+    "profile_hint": "Les profils et leurs plannings se règlent dans Freebox OS. Demande le droit « Profils » pour FreeboxPlan."
   },
   "line_state": {
     "up": "Active",

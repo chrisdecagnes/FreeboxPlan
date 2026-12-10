@@ -25,7 +25,9 @@
     "permission_settings": "Recht ontbreekt: vink „Modification des réglages de la Freebox” aan voor FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Ongeldige waarde.",
     "no_repeater_api": "Deze Freebox geeft zijn repeaters niet door (werk hem bij, of er is geen Free-repeater).",
-    "repeater_gone": "De Freebox meldt deze repeater niet meer."
+    "repeater_gone": "De Freebox meldt deze repeater niet meer.",
+    "permission_profile": "Recht ontbreekt: vink ‘Profielen’ aan voor FreeboxPlan in Freebox OS → Toegangsbeheer → Applicaties.",
+    "profile_has_homey": "Dit profiel bevat Homey zelf: onderbreken zou FreeboxPlan van de box afsnijden."
   },
   "diag": {
     "internet_down": "Internet ligt eruit (status: __state__).",
@@ -176,7 +178,20 @@
     "mac_whitelist_short": "toegestaan",
     "mac_blacklist_short": "geblokkeerd",
     "no_mac": "Geen apparaat in de lijst.",
-    "mac_hint": "Alleen-lezen: filteren stel je in via Freebox OS → Freebox-instellingen → Wifi → MAC-filter."
+    "mac_hint": "Alleen-lezen: filteren stel je in via Freebox OS → Freebox-instellingen → Wifi → MAC-filter.",
+    "profiles": "Profielen (ouderlijk toezicht)",
+    "no_profile": "Geen profiel. Maak ze aan in Freebox OS (app Profielen).",
+    "profile_allowed": "toegang toegestaan",
+    "profile_denied": "toegang onderbroken",
+    "profile_webonly": "alleen web",
+    "profile_until": "tot __t__",
+    "profile_paused_manual": "gepauzeerd",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "pause_for": "Duur",
+    "unlimited": "tot hervatten",
+    "confirm_pause": "Internettoegang van ‘__name__’ (__devices__) onderbreken?",
+    "profile_hint": "Profielen en schema’s stel je in via Freebox OS. Vereist het recht ‘Profielen’ voor FreeboxPlan."
   },
   "line_state": {
     "up": "Actief",
