@@ -311,3 +311,23 @@ test('présence en direct : abonnement, arrivée, départ après le délai, reco
     await s.stop();
   }
 });
+
+test('filtrage MAC (lecture seule) et résumé du widget', async () => {
+  const s = await startApp();
+  try {
+    const { app } = s;
+    assert.deepStrictEqual(app.snap.wifi.macFilter, {
+      state: 'blacklist', entries: [{ mac: 'CC:00:00:00:00:01', name: 'tablette-old', comment: 'Ancienne tablette', type: 'blacklist' }],
+    });
+    const w = app.widgetSummary();
+    assert.strictEqual(w.paired, true);
+    assert.strictEqual(w.reachable, true);
+    assert.strictEqual(w.clients, 9);
+    assert.deepStrictEqual([w.repeatersOnline, w.repeatersTotal], [1, 2]);
+    assert.strictEqual(w.finding.level, 'alert');
+    const api = require('../widgets/summary/api');
+    assert.strictEqual((await api.getSummary({ homey: s.homey })).clients, 9);
+  } finally {
+    await s.stop();
+  }
+});

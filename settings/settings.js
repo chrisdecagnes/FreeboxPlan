@@ -246,6 +246,22 @@
     if (!list || !list.length) box.append(el('p', { class: 'muted', text: __('settings.no_guest') }));
   }
 
+  function renderMac(m) {
+    $('w-mac-state').textContent = m && m.state ? __(`settings.mac_${m.state}`) : '—';
+    const box = $('w-mac');
+    box.textContent = '';
+    ((m && m.entries) || []).forEach((f) => {
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [
+          el('div', { class: 't', text: f.comment || f.name || f.mac }),
+          el('div', { class: 'muted', text: [f.mac, f.name && f.comment ? f.name : null].filter(Boolean).join(' · ') }),
+        ]),
+        f.type ? pill(f.type === 'whitelist' ? 'ok' : 'bad', __(`settings.mac_${f.type}_short`)) : null,
+      ]));
+    });
+    if (!m || !m.entries.length) box.append(el('p', { class: 'muted', text: __('settings.no_mac') }));
+  }
+
   async function createGuest() {
     const btn = $('g-create');
     btn.disabled = true;
@@ -268,6 +284,7 @@
     const s = st.snapshot;
     if (!s) return;
     renderGuests(st.guests);
+    renderMac(s.wifi.macFilter);
     $('w-on').checked = !!s.wifi.enabled;
     $('w-plan').checked = !!s.wifi.planning;
     $('w-plan').disabled = s.wifi.planning == null;

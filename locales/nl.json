@@ -167,7 +167,16 @@
     "presence_grace": "Apparaat weg na (min)",
     "live": "Live-gebeurtenissen",
     "live_on": "verbonden",
-    "live_off": "niet verbonden (periodieke metingen)"
+    "live_off": "niet verbonden (periodieke metingen)",
+    "mac_filter": "MAC-filter",
+    "mac_mode": "Modus",
+    "mac_disabled": "Uit",
+    "mac_whitelist": "Alleen vermelde apparaten toegestaan",
+    "mac_blacklist": "Vermelde apparaten geblokkeerd",
+    "mac_whitelist_short": "toegestaan",
+    "mac_blacklist_short": "geblokkeerd",
+    "no_mac": "Geen apparaat in de lijst.",
+    "mac_hint": "Alleen-lezen: filteren stel je in via Freebox OS → Freebox-instellingen → Wifi → MAC-filter."
   },
   "line_state": {
     "up": "Actief",
@@ -178,5 +187,17 @@
   },
   "guest": {
     "default_name": "Gasten"
+  },
+  "widget": {
+    "title": "Freebox",
+    "internet_up": "Internet OK",
+    "internet_down": "Internet uitgevallen",
+    "unreachable": "Box onbereikbaar",
+    "not_paired": "Niet gekoppeld: open de app-instellingen",
+    "devices": "Apparaten",
+    "repeaters": "Repeaters",
+    "outages": "Storingen 30 d",
+    "guests": "Gasttoegangen",
+    "all_good": "Geen probleem gevonden"
   }
 }

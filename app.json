@@ -560,6 +560,24 @@
       ]
     }
   ],
+  "widgets": {
+    "summary": {
+      "name": {
+        "en": "FreeboxPlan summary",
+        "fr": "Résumé FreeboxPlan",
+        "nl": "FreeboxPlan-overzicht",
+        "de": "FreeboxPlan-Übersicht"
+      },
+      "height": 150,
+      "settings": [],
+      "api": {
+        "getSummary": {
+          "method": "GET",
+          "path": "/"
+        }
+      }
+    }
+  },
   "flow": {
     "triggers": [
       {

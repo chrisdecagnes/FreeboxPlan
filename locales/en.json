@@ -167,7 +167,16 @@
     "presence_grace": "Device gone after (min)",
     "live": "Live events",
     "live_on": "connected",
-    "live_off": "not connected (readings every interval)"
+    "live_off": "not connected (readings every interval)",
+    "mac_filter": "MAC filtering",
+    "mac_mode": "Mode",
+    "mac_disabled": "Off",
+    "mac_whitelist": "Only listed devices allowed",
+    "mac_blacklist": "Listed devices blocked",
+    "mac_whitelist_short": "allowed",
+    "mac_blacklist_short": "blocked",
+    "no_mac": "No device in the list.",
+    "mac_hint": "Read only: filtering is set in Freebox OS → Freebox settings → Wi-Fi → MAC filtering."
   },
   "line_state": {
     "up": "Up",
@@ -178,5 +187,17 @@
   },
   "guest": {
     "default_name": "Guests"
+  },
+  "widget": {
+    "title": "Freebox",
+    "internet_up": "Internet OK",
+    "internet_down": "Internet down",
+    "unreachable": "Box unreachable",
+    "not_paired": "Not paired: open the app settings",
+    "devices": "Devices",
+    "repeaters": "Repeaters",
+    "outages": "Outages 30 d",
+    "guests": "Guest accesses",
+    "all_good": "No problem detected"
   }
 }

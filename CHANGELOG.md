@@ -1,5 +1,10 @@
 # Historique des versions
 
+## Non publié
+
+- **Filtrage MAC** (lecture seule) : mode et appareils listés dans l’onglet Wi-Fi.
+- **Widget de tableau de bord** « Résumé FreeboxPlan » : Internet et débits, appareils Wi-Fi, répéteurs en ligne, coupures sur 30 jours, premier problème du diagnostic ; mis à jour à chaque relevé.
+
 ## 0.2.0 — débits, coupures, accès invités, présence en direct
 
 - **Présence en direct** : flux d’événements de la box (WebSocket `ws/event`, client sans dépendance dans `lib/ws.js`), reconnexion automatique. Cartes « un appareil choisi arrive sur le réseau / quitte le réseau » et condition « est sur le réseau », Wi-Fi et Ethernet ; départ après un délai de grâce réglable (5 min par défaut). Les relevés périodiques servent de secours.

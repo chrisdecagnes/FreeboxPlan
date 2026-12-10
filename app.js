@@ -133,6 +133,7 @@ class FreeboxPlanApp extends Homey.App {
         opt(() => c.wifiConfig()), opt(() => c.wifiPlanning()), opt(() => c.accessPoints()),
         opt(() => c.hosts()), opt(() => c.repeaters()), opt(() => c.guestKeys()),
       ]);
+      const macFilter = await opt(() => c.macFilter());
       if (guests) this.guests = guestList(guests);
       const stations = {};
       await Promise.all((aps || []).map(async (ap) => { stations[ap.id] = await opt(() => c.stations(ap.id)); }));
@@ -145,7 +146,7 @@ class FreeboxPlanApp extends Homey.App {
         this.neighborsAt = Date.now();
       }
       raw = {
-        system, connection, wifiConfig, planning, aps, hosts, repeaters, stations, neighbors: this.neighbors,
+        system, connection, wifiConfig, planning, aps, hosts, repeaters, stations, neighbors: this.neighbors, macFilter,
       };
       this.lastRaw = raw;
       this.lastError = null;
@@ -604,6 +605,32 @@ class FreeboxPlanApp extends Homey.App {
     if (this.timer) this.homey.clearTimeout(this.timer);
     await this.applyDevices(null);
     return true;
+  }
+
+  // ------------------------------------------------------------------ widget
+
+  /** Résumé pour le widget de tableau de bord. */
+  widgetSummary() {
+    const s = this.snap;
+    const paired = !!this.link().paired;
+    const order = { alert: 0, warning: 1, info: 2 };
+    const f = this.findings.filter((x) => x.level !== 'info').sort((a, b) => order[a.level] - order[b.level])[0];
+    const reps = (s && s.repeaters) || [];
+    return {
+      paired,
+      reachable: !!s && !this.lastError,
+      model: s ? s.system.model : null,
+      internet: !!(s && s.connection.up),
+      down: s ? s.connection.down : null,
+      up: s ? s.connection.upRate : null,
+      clients: s ? s.clients.length : 0,
+      repeatersOnline: reps.filter((r) => r.online).length,
+      repeatersTotal: reps.length,
+      outages30: this.outageSummary().d30.count,
+      guests: this.guests.length,
+      live: this.wsLive,
+      finding: f ? { level: f.level, text: this.findingText(f) } : null,
+    };
   }
 
   // ------------------------------------------------------------------ API (page de réglages)
