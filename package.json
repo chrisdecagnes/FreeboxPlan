@@ -1,6 +1,6 @@
 {
   "name": "fr.cpistre.freeboxplan",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "FreeboxPlan : surveillance et pilotage du Freebox Server et de ses répéteurs Wi-Fi pour Homey (SDK 3)",
   "main": "app.js",
   "license": "GPL-3.0",
@@ -13,7 +13,8 @@
     "install-homey": "homey app install",
     "publish-homey": "homey app publish",
     "bench": "node bench/server.js 8126 fr",
-    "check-ui": "node bench/check.js"
+    "check-ui": "node bench/check.js",
+    "widget-preview": "node bench/widget-preview.js"
   },
   "dependencies": {},
   "engines": {

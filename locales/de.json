@@ -25,7 +25,9 @@
     "permission_settings": "Fehlendes Recht: Aktivieren Sie „Modification des réglages de la Freebox“ für FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Ungültiger Wert.",
     "no_repeater_api": "Diese Freebox liefert keine Liste ihrer Repeater (aktualisieren Sie sie, oder es gibt keinen Free-Repeater).",
-    "repeater_gone": "Die Freebox meldet diesen Repeater nicht mehr."
+    "repeater_gone": "Die Freebox meldet diesen Repeater nicht mehr.",
+    "permission_profile": "Recht fehlt: „Profile“ für FreeboxPlan in Freebox OS → Zugriffsverwaltung → Anwendungen aktivieren.",
+    "profile_has_homey": "Dieses Profil enthält Homey selbst: eine Sperre würde FreeboxPlan von der Box trennen."
   },
   "diag": {
     "internet_down": "Internet ist ausgefallen (Status: __state__).",
@@ -167,7 +169,31 @@
     "presence_grace": "Gerät weg nach (Min.)",
     "live": "Live-Ereignisse",
     "live_on": "verbunden",
-    "live_off": "nicht verbunden (regelmäßige Abfragen)"
+    "live_off": "nicht verbunden (regelmäßige Abfragen)",
+    "mac_filter": "MAC-Filter",
+    "mac_mode": "Modus",
+    "mac_disabled": "Aus",
+    "mac_whitelist": "Nur gelistete Geräte erlaubt",
+    "mac_blacklist": "Gelistete Geräte gesperrt",
+    "mac_whitelist_short": "erlaubt",
+    "mac_blacklist_short": "gesperrt",
+    "no_mac": "Kein Gerät in der Liste.",
+    "mac_hint": "Nur Anzeige: Die Filterung wird in Freebox OS → Freebox-Einstellungen → WLAN → MAC-Filter eingestellt.",
+    "profiles": "Profile (Kindersicherung)",
+    "no_profile": "Kein Profil. In Freebox OS erstellen (App Profile).",
+    "profile_allowed": "Zugang erlaubt",
+    "profile_denied": "Zugang gesperrt",
+    "profile_webonly": "nur Web",
+    "profile_until": "bis __t__",
+    "profile_paused_manual": "pausiert",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "pause_for": "Dauer",
+    "unlimited": "bis zur Fortsetzung",
+    "confirm_pause": "Internetzugang für „__name__“ (__devices__) sperren?",
+    "profile_hint": "Profile und Zeitpläne werden in Freebox OS eingestellt. Erfordert das Recht „Profile“ für FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "Ein Offline-Gerät ist von der Sperre nicht betroffen. Ein iPhone oder Android-Telefon hat vielleicht eine neue private WLAN-Adresse: den aktuellen Eintrag in Freebox OS (App Profile) zum Profil hinzufügen."
   },
   "line_state": {
     "up": "Aktiv",
@@ -178,5 +204,17 @@
   },
   "guest": {
     "default_name": "Gäste"
+  },
+  "widget": {
+    "title": "Freebox",
+    "internet_up": "Internet OK",
+    "internet_down": "Internet ausgefallen",
+    "unreachable": "Box nicht erreichbar",
+    "not_paired": "Nicht gekoppelt: App-Einstellungen öffnen",
+    "devices": "Geräte",
+    "repeaters": "Repeater",
+    "outages": "Ausfälle 30 T",
+    "guests": "Gastzugänge",
+    "all_good": "Kein Problem erkannt"
   }
 }

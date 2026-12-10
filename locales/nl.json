@@ -25,7 +25,9 @@
     "permission_settings": "Recht ontbreekt: vink „Modification des réglages de la Freebox” aan voor FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Ongeldige waarde.",
     "no_repeater_api": "Deze Freebox geeft zijn repeaters niet door (werk hem bij, of er is geen Free-repeater).",
-    "repeater_gone": "De Freebox meldt deze repeater niet meer."
+    "repeater_gone": "De Freebox meldt deze repeater niet meer.",
+    "permission_profile": "Recht ontbreekt: vink ‘Profielen’ aan voor FreeboxPlan in Freebox OS → Toegangsbeheer → Applicaties.",
+    "profile_has_homey": "Dit profiel bevat Homey zelf: onderbreken zou FreeboxPlan van de box afsnijden."
   },
   "diag": {
     "internet_down": "Internet ligt eruit (status: __state__).",
@@ -167,7 +169,31 @@
     "presence_grace": "Apparaat weg na (min)",
     "live": "Live-gebeurtenissen",
     "live_on": "verbonden",
-    "live_off": "niet verbonden (periodieke metingen)"
+    "live_off": "niet verbonden (periodieke metingen)",
+    "mac_filter": "MAC-filter",
+    "mac_mode": "Modus",
+    "mac_disabled": "Uit",
+    "mac_whitelist": "Alleen vermelde apparaten toegestaan",
+    "mac_blacklist": "Vermelde apparaten geblokkeerd",
+    "mac_whitelist_short": "toegestaan",
+    "mac_blacklist_short": "geblokkeerd",
+    "no_mac": "Geen apparaat in de lijst.",
+    "mac_hint": "Alleen-lezen: filteren stel je in via Freebox OS → Freebox-instellingen → Wifi → MAC-filter.",
+    "profiles": "Profielen (ouderlijk toezicht)",
+    "no_profile": "Geen profiel. Maak ze aan in Freebox OS (app Profielen).",
+    "profile_allowed": "toegang toegestaan",
+    "profile_denied": "toegang onderbroken",
+    "profile_webonly": "alleen web",
+    "profile_until": "tot __t__",
+    "profile_paused_manual": "gepauzeerd",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "pause_for": "Duur",
+    "unlimited": "tot hervatten",
+    "confirm_pause": "Internettoegang van ‘__name__’ (__devices__) onderbreken?",
+    "profile_hint": "Profielen en schema’s stel je in via Freebox OS. Vereist het recht ‘Profielen’ voor FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "Een offline apparaat wordt niet gepauzeerd. Een iPhone of Android-telefoon heeft mogelijk een nieuw privé-wifiadres: voeg het huidige item toe aan het profiel in Freebox OS (app Profielen)."
   },
   "line_state": {
     "up": "Actief",
@@ -178,5 +204,17 @@
   },
   "guest": {
     "default_name": "Gasten"
+  },
+  "widget": {
+    "title": "Freebox",
+    "internet_up": "Internet OK",
+    "internet_down": "Internet uitgevallen",
+    "unreachable": "Box onbereikbaar",
+    "not_paired": "Niet gekoppeld: open de app-instellingen",
+    "devices": "Apparaten",
+    "repeaters": "Repeaters",
+    "outages": "Storingen 30 d",
+    "guests": "Gasttoegangen",
+    "all_good": "Geen probleem gevonden"
   }
 }

@@ -101,3 +101,15 @@ test('libellé du média', () => {
   assert.strictEqual(N.mediaLabel('backup_4g'), '4G');
   assert.strictEqual(N.mediaLabel(null), null);
 });
+
+test('profils : appareils hors ligne repérés', () => {
+  const { profiles } = require('../lib/normalize');
+  const [p] = profiles([{ id: 1, name: 'test' }], [{
+    profile_id: 1, current_mode: 'denied', override: true, override_mode: 'denied', override_until: 10,
+    macs: ['06:e2:91:8e:4a:28', '44:1B:F6:0B:64:F0'],
+    hosts: [{ primary_name: 'iPhone', active: false }, { primary_name: 'DREO', active: true }],
+  }]);
+  assert.deepStrictEqual(p.devices, ['iPhone', 'DREO']);
+  assert.deepStrictEqual(p.offline, ['iPhone']);
+  assert.deepStrictEqual(p.macs, ['06:E2:91:8E:4A:28', '44:1B:F6:0B:64:F0']);
+});

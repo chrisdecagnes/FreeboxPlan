@@ -8,6 +8,7 @@ const M = require('./lib/monitor');
 const O = require('./lib/outages');
 const P = require('./lib/presence');
 const crypto = require('crypto');
+const os = require('os');
 
 /** Mot de passe invité : 12 caractères faciles à dicter (sans 0/O, 1/l/I). */
 function guestPassword(len = 12) {
@@ -133,6 +134,9 @@ class FreeboxPlanApp extends Homey.App {
         opt(() => c.wifiConfig()), opt(() => c.wifiPlanning()), opt(() => c.accessPoints()),
         opt(() => c.hosts()), opt(() => c.repeaters()), opt(() => c.guestKeys()),
       ]);
+      const [macFilter, profiles, networkControl] = await Promise.all([
+        opt(() => c.macFilter()), opt(() => c.profiles()), opt(() => c.networkControl()),
+      ]);
       if (guests) this.guests = guestList(guests);
       const stations = {};
       await Promise.all((aps || []).map(async (ap) => { stations[ap.id] = await opt(() => c.stations(ap.id)); }));
@@ -145,7 +149,7 @@ class FreeboxPlanApp extends Homey.App {
         this.neighborsAt = Date.now();
       }
       raw = {
-        system, connection, wifiConfig, planning, aps, hosts, repeaters, stations, neighbors: this.neighbors,
+        system, connection, wifiConfig, planning, aps, hosts, repeaters, stations, neighbors: this.neighbors, macFilter, profiles, networkControl,
       };
       this.lastRaw = raw;
       this.lastError = null;
@@ -320,6 +324,18 @@ class FreeboxPlanApp extends Homey.App {
       const g = await this.guestCreate({ description: args.description, hours: args.hours, access: args.access });
       return { ssid: g.ssid || '', password: g.password, hours: g.hours };
     });
+    const pp = f.getActionCard('profile_pause');
+    pp.registerRunListener(async (args) => this.profilePause(args.profile.id, args.minutes));
+    pp.registerArgumentAutocompleteListener('profile', async (q) => this.profileAutocomplete(q));
+    const pr = f.getActionCard('profile_resume');
+    pr.registerRunListener(async (args) => this.profileResume(args.profile.id));
+    pr.registerArgumentAutocompleteListener('profile', async (q) => this.profileAutocomplete(q));
+    const pc = f.getConditionCard('profile_paused');
+    pc.registerRunListener(async (args) => {
+      const p = this.profileById(args.profile.id);
+      return !!(p && p.mode === 'denied');
+    });
+    pc.registerArgumentAutocompleteListener('profile', async (q) => this.profileAutocomplete(q));
     f.getActionCard('guest_delete_all').registerRunListener(async () => this.guestDeleteAll());
   }
 
@@ -359,6 +375,7 @@ class FreeboxPlanApp extends Homey.App {
     try {
       return await f();
     } catch (e) {
+      if (e.code === 'permission_profile') throw this.err('permission_profile');
       if (e.code === 'permission_settings' || e.code === 'insufficient_rights') throw this.err('permission_settings');
       if (e.code === 'unreachable' || e.code === 'timeout') throw this.err('unreachable');
       throw e;
@@ -606,6 +623,83 @@ class FreeboxPlanApp extends Homey.App {
     return true;
   }
 
+  // ------------------------------------------------------------------ profils (contrôle parental)
+
+  /** Adresses MAC de Homey : un profil qui les contient ne doit jamais être coupé. */
+  ownMacs() {
+    const out = new Set();
+    try {
+      Object.values(os.networkInterfaces()).flat().forEach((i) => {
+        if (i && i.mac && i.mac !== '00:00:00:00:00:00') out.add(i.mac.toUpperCase());
+      });
+    } catch (e) { /* sans importance */ }
+    return out;
+  }
+
+  profileById(id) {
+    return ((this.snap && this.snap.profiles) || []).find((p) => String(p.id) === String(id)) || null;
+  }
+
+  /**
+   * Coupe l'accès d'un profil, pour une durée ou sans limite.
+   * @param {number} id
+   * @param {number} minutes 0 = jusqu'à la reprise
+   */
+  async profilePause(id, minutes = 0) {
+    const m = Math.round(Number(minutes) || 0);
+    if (m < 0 || m > 7 * 24 * 60) throw this.err('invalid_value');
+    const p = this.profileById(id);
+    if (!p) throw this.err('invalid_value');
+    const mine = this.ownMacs();
+    if (p.macs.some((x) => mine.has(x))) throw this.err('profile_has_homey');
+    const until = m ? Math.floor(Date.now() / 1000) + m * 60 : 0;
+    await this.guard(() => this.client.setProfileOverride(p.id, { override: true, mode: 'denied', until }));
+    this.log('Profil en pause', p.name, m ? `${m} min` : 'sans limite');
+    this.schedule(2000);
+    return true;
+  }
+
+  async profileResume(id) {
+    const p = this.profileById(id);
+    if (!p) throw this.err('invalid_value');
+    await this.guard(() => this.client.setProfileOverride(p.id, { override: false }));
+    this.schedule(2000);
+    return true;
+  }
+
+  profileAutocomplete(query) {
+    const q = (query || '').toLowerCase();
+    return ((this.snap && this.snap.profiles) || [])
+      .filter((p) => !q || p.name.toLowerCase().includes(q))
+      .map((p) => ({ name: p.name, description: p.devices.join(', '), id: p.id }));
+  }
+
+  // ------------------------------------------------------------------ widget
+
+  /** Résumé pour le widget de tableau de bord. */
+  widgetSummary() {
+    const s = this.snap;
+    const paired = !!this.link().paired;
+    const order = { alert: 0, warning: 1, info: 2 };
+    const f = this.findings.filter((x) => x.level !== 'info').sort((a, b) => order[a.level] - order[b.level])[0];
+    const reps = (s && s.repeaters) || [];
+    return {
+      paired,
+      reachable: !!s && !this.lastError,
+      model: s ? s.system.model : null,
+      internet: !!(s && s.connection.up),
+      down: s ? s.connection.down : null,
+      up: s ? s.connection.upRate : null,
+      clients: s ? s.clients.length : 0,
+      repeatersOnline: reps.filter((r) => r.online).length,
+      repeatersTotal: reps.length,
+      outages30: this.outageSummary().d30.count,
+      guests: this.guests.length,
+      live: this.wsLive,
+      finding: f ? { level: f.level, text: this.findingText(f) } : null,
+    };
+  }
+
   // ------------------------------------------------------------------ API (page de réglages)
 
   async apiStatus() {
@@ -657,6 +751,8 @@ class FreeboxPlanApp extends Homey.App {
     if (a === 'refresh') { await this.guard(() => this.poll()); return true; }
     if (a === 'guest_create') return this.guestCreate(body);
     if (a === 'guest_delete') return this.guestDelete(body.id);
+    if (a === 'profile_pause') return this.profilePause(body.id, body.minutes);
+    if (a === 'profile_resume') return this.profileResume(body.id);
     throw this.err('invalid_value');
   }
 

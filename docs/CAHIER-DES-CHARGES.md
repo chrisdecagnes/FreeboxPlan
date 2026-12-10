@@ -115,8 +115,14 @@ Onglets **Freebox** (association, état, détails, répéteurs, relire, redémar
 | Accès invité | `GET/POST wifi/custom_key/`, `DELETE wifi/custom_key/{id}` (non documentés), `GET wifi/bss/` pour le nom du Wi-Fi | création : corps à plat `{ description, key, duration, max_use_count, access_type }` (la lecture les renvoie sous `params`), nom du réseau dans `status.custom_key_ssid` de `wifi/bss/` ; droit « Modification des réglages » |
 | Présence en direct | WebSocket `ws/event` : `{ action: 'register', events: ['lan_host_l3addr_reachable', 'lan_host_l3addr_unreachable'] }` | `lib/ws.js` (client minimal) et `lib/presence.js` ; départ après `presenceGrace` minutes (1 à 60, 5 par défaut) ; relevé périodique en secours |
 
+## 8 ter. Ajouts de la 0.3
+
+| Fonction | API | Remarques |
+|---|---|---|
+| Contrôle parental par profil | `GET profile/`, `GET network_control/`, `PUT network_control/{profile_id}` avec `{ override, override_mode, override_until }` | droit « Profils » ; `override_until` en secondes Unix, 0 = sans limite ; refus si le profil contient une adresse MAC de Homey |
+| Filtrage MAC (lecture seule) | `GET wifi/mac_filter/`, `mac_filter_state` de `wifi/config/` | affiché dans l’onglet Wi-Fi |
+| Widget « Résumé FreeboxPlan » | aucune : données du dernier relevé | `widgets/summary` |
+
 ## 9. Suite envisagée
 
-- Wi-Fi invité (création, durée), filtrage MAC et contrôle parental par appareil.
-- Débits par appareil, historique des coupures.
-- Widget de tableau de bord.
+- Modification du filtrage MAC, règles horaires de profil depuis Homey.

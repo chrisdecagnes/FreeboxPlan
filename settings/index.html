@@ -63,6 +63,21 @@
       <h3 data-i18n="settings.repeaters">Répéteurs</h3>
       <div class="card list" id="b-repeaters"></div>
 
+      <h3 data-i18n="settings.profiles">Profils (contrôle parental)</h3>
+      <div class="card">
+        <div class="list" id="b-profiles"></div>
+        <div class="grid2">
+          <label for="pf-min" data-i18n="settings.pause_for">Durée</label>
+          <select id="pf-min">
+            <option value="30">30 min</option>
+            <option value="60" selected>1 h</option>
+            <option value="120">2 h</option>
+            <option value="0" data-i18n="settings.unlimited">jusqu’à la reprise</option>
+          </select>
+        </div>
+        <p class="muted" data-i18n="settings.profile_hint">Les profils et leurs plannings se règlent dans Freebox OS. Demande le droit « Profils » pour FreeboxPlan.</p>
+      </div>
+
       <h3 data-i18n="settings.outages">Coupures d’Internet</h3>
       <div class="card">
         <p id="b-outages-sum"></p>
@@ -107,6 +122,12 @@
       <div class="actions"><button class="btn primary" id="g-create" data-i18n="settings.guest_create">Créer</button></div>
       <p class="ok hidden" id="g-result"></p>
       <p class="muted" data-i18n="settings.guest_hint">Réseau Wi-Fi invité à part, avec son propre mot de passe qui expire. « Internet seul » : l’invité ne voit pas vos appareils.</p>
+    </div>
+    <h3 data-i18n="settings.mac_filter">Filtrage MAC</h3>
+    <div class="card">
+      <div class="kv"><span data-i18n="settings.mac_mode">Mode</span><span id="w-mac-state">—</span></div>
+      <div class="list" id="w-mac"></div>
+      <p class="muted" data-i18n="settings.mac_hint">Lecture seule : le filtrage se règle dans Freebox OS → Paramètres de la Freebox → Wi-Fi → Filtrage MAC.</p>
     </div>
     <h3 id="w-clients-title" data-i18n="settings.clients">Appareils Wi-Fi</h3>
     <div class="card list" id="w-clients"></div>

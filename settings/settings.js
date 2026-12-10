@@ -166,6 +166,7 @@
     Object.entries(s.system.temps).forEach(([k, v]) => det.append(kv(`${__('settings.sensor')} ${k}`, `${Math.round(v)} °C`)));
 
     renderOutages(st.outages);
+    renderProfiles(s.profiles);
 
     const reps = $('b-repeaters');
     reps.textContent = '';
@@ -199,6 +200,36 @@
     } catch (e) {
       return new Date(t).toISOString().slice(0, 16).replace('T', ' ');
     }
+  }
+
+  function renderProfiles(list) {
+    const box = $('b-profiles');
+    box.textContent = '';
+    (list || []).forEach((p) => {
+      const cut = p.mode === 'denied';
+      const state = p.override
+        ? [__('settings.profile_paused_manual'), p.until ? __('settings.profile_until', { t: when(p.until * 1000) }) : __('settings.unlimited')].join(' ')
+        : (p.mode === 'webonly' ? __('settings.profile_webonly') : null);
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [
+          el('div', { class: 't', text: p.name }),
+          el('div', { class: 'muted', text: [p.devices.map((d) => ((p.offline || []).includes(d) ? `${d} (${__('settings.profile_offline')})` : d)).join(', ') || '—', state].filter(Boolean).join(' · ') }),
+          (p.offline || []).length ? el('div', { class: 'muted', text: __('settings.profile_offline_hint') }) : null,
+        ]),
+        cut ? pill('bad', __('settings.profile_denied')) : pill('ok', __('settings.profile_allowed')),
+        el('button', {
+          class: `btn ${p.override ? 'light' : 'danger'} small`,
+          text: p.override ? __('settings.resume') : __('settings.pause'),
+          onclick: async () => {
+            if (p.override) { act({ action: 'profile_resume', id: p.id }, __('settings.done')); return; }
+            if (await ask(__('settings.confirm_pause', { name: p.name, devices: p.devices.join(', ') || '—' }))) {
+              act({ action: 'profile_pause', id: p.id, minutes: Number($('pf-min').value) }, __('settings.done'));
+            }
+          },
+        }),
+      ]));
+    });
+    if (!list || !list.length) box.append(el('p', { class: 'muted', text: __('settings.no_profile') }));
   }
 
   function renderOutages(o) {
@@ -246,6 +277,22 @@
     if (!list || !list.length) box.append(el('p', { class: 'muted', text: __('settings.no_guest') }));
   }
 
+  function renderMac(m) {
+    $('w-mac-state').textContent = m && m.state ? __(`settings.mac_${m.state}`) : '—';
+    const box = $('w-mac');
+    box.textContent = '';
+    ((m && m.entries) || []).forEach((f) => {
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [
+          el('div', { class: 't', text: f.comment || f.name || f.mac }),
+          el('div', { class: 'muted', text: [f.mac, f.name && f.comment ? f.name : null].filter(Boolean).join(' · ') }),
+        ]),
+        f.type ? pill(f.type === 'whitelist' ? 'ok' : 'bad', __(`settings.mac_${f.type}_short`)) : null,
+      ]));
+    });
+    if (!m || !m.entries.length) box.append(el('p', { class: 'muted', text: __('settings.no_mac') }));
+  }
+
   async function createGuest() {
     const btn = $('g-create');
     btn.disabled = true;
@@ -268,6 +315,7 @@
     const s = st.snapshot;
     if (!s) return;
     renderGuests(st.guests);
+    renderMac(s.wifi.macFilter);
     $('w-on').checked = !!s.wifi.enabled;
     $('w-plan').checked = !!s.wifi.planning;
     $('w-plan').disabled = s.wifi.planning == null;

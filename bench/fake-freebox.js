@@ -44,6 +44,13 @@ function fakeFreebox(opts = {}) {
     hosts: HOSTS.map((h) => h.slice()),
     phoneRate: opts.phoneRate == null ? 1500000 : opts.phoneRate, // octets/s vers l'iPhone (12 Mbit/s)
     guestKeys: (opts.guestKeys || [{ id: 1, remaining: 3500, params: { description: 'Invités', duration: 3600, max_use_count: 0, access_type: 'net_only', origin: 'user', key: 'motdepasse-invite' } }]).map((k) => ({ ...k })),
+    macFilterState: opts.macFilterState || 'blacklist',
+    macFilters: opts.macFilters || [{ id: 'CC:00:00:00:00:01-blacklist', mac: 'CC:00:00:00:00:01', comment: 'Ancienne tablette', type: 'blacklist', hostname: 'tablette-old' }],
+    profileRight: opts.profileRight !== false,
+    controls: [{
+      profile_id: 1, profile_name: 'Enfants', current_mode: 'allowed', rule_mode: 'allowed', override: false, override_mode: 'allowed', override_until: 0, next_change: 0,
+      macs: ['AA:00:00:00:00:09'], hosts: [{ primary_name: 'Galaxy-Tab', l2ident: { id: 'AA:00:00:00:00:09' } }],
+    }],
     calls: [],
   };
 
@@ -114,7 +121,7 @@ function fakeFreebox(opts = {}) {
     'POST login/session/': (body) => {
       if (!body || body.password !== password(box.appToken, box.challenge)) return fail(403, 'invalid_token');
       box.session = 'sess-1';
-      return ok({ session_token: box.session, permissions: { settings: box.settingsRight, explorer: true } });
+      return ok({ session_token: box.session, permissions: { settings: box.settingsRight, profile: box.profileRight, explorer: true } });
     },
     'GET system/': () => ok({
       firmware_version: '4.9.6',
@@ -129,7 +136,7 @@ function fakeFreebox(opts = {}) {
       state: 'up', type: 'ethernet', media: 'ftth', ipv4: '82.65.12.34',
       rate_down: 2875000, rate_up: 312500, bandwidth_down: 5000000000, bandwidth_up: 700000000,
     } : { state: 'down', media: 'ftth', rate_down: 0, rate_up: 0 }),
-    'GET wifi/config/': () => ok({ enabled: box.wifi, power_saving: false }),
+    'GET wifi/config/': () => ok({ enabled: box.wifi, power_saving: false, mac_filter_state: box.macFilterState }),
     'PUT wifi/config/': (b) => { box.wifi = !!b.enabled; return ok({ enabled: box.wifi }); },
     'GET wifi/planning/': () => ok({ use_planning: box.planning, resolution: 48 }),
     'PUT wifi/planning/': (b) => { box.planning = !!b.use_planning; return ok({ use_planning: box.planning }); },
@@ -160,9 +167,20 @@ function fakeFreebox(opts = {}) {
       return ok(k);
     },
     'GET wifi/bss/': () => ok([{ id: 'AA:00:00:00:00:F0', config: { ssid: 'Freebox-BENCH', enabled: true, key: 'cle-wifi-principale' }, status: { custom_key_ssid: 'Freebox-BENCH' } }]),
-    'GET network_control/': () => ok([{ profile_id: 1, current_mode: 'allowed', rule_mode: 'allowed', hosts: ['AA:BB:CC:00:00:01'] }]),
+    'GET network_control/': () => ok(box.controls),
+    'GET network_control/1': () => ok(box.controls[0]),
+    'PUT network_control/1': (body) => {
+      // comme la vraie box : la liste des MAC est obligatoire
+      if (!Array.isArray(body.macs)) return fail(400, 'invalid_request', 'Liste d’adresses MAC manquante');
+      const c = box.controls[0];
+      box.lastControlPut = body;
+      c.override = body.override;
+      if (body.override) { c.override_mode = body.override_mode; c.override_until = body.override_until; }
+      c.current_mode = c.override ? c.override_mode : c.rule_mode;
+      return ok(c);
+    },
     'GET profile/': () => ok([{ id: 1, name: 'Enfants', icon: '/resources/images/profile/profile_01.png' }]),
-    'GET wifi/mac_filter/': () => ok([]),
+    'GET wifi/mac_filter/': () => ok(box.macFilters),
     'POST repeater/1/reboot/': () => ok({}),
     'POST repeater/2/reboot/': () => { box.rep2Online = true; return ok({}); },
     'POST system/reboot/': () => { box.uptime = 30; return ok({}); },
@@ -201,7 +219,8 @@ function fakeFreebox(opts = {}) {
     if (!route) return fail(404, 'invalid_request');
     const open = path.startsWith('login/');
     if (!open && (!headers || headers['X-Fbx-App-Auth'] !== box.session)) return fail(403, 'auth_required');
-    if (!open && method !== 'GET' && !box.settingsRight) return fail(403, 'insufficient_rights');
+    if (!open && method !== 'GET' && !path.startsWith('network_control/') && !box.settingsRight) return fail(403, 'insufficient_rights');
+    if (!open && method !== 'GET' && path.startsWith('network_control/') && !box.profileRight) return fail(403, 'insufficient_rights');
     return route(body);
   };
 

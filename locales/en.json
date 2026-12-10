@@ -25,7 +25,9 @@
     "permission_settings": "Missing right: tick “Modification des réglages de la Freebox” for FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
     "invalid_value": "Invalid value.",
     "no_repeater_api": "This Freebox does not list its repeaters (update it, or there is no Free repeater).",
-    "repeater_gone": "The Freebox no longer lists this repeater."
+    "repeater_gone": "The Freebox no longer lists this repeater.",
+    "permission_profile": "Missing right: tick “Profiles” for FreeboxPlan in Freebox OS → Access management → Applications.",
+    "profile_has_homey": "This profile contains Homey itself: cutting it would cut FreeboxPlan off from the box."
   },
   "diag": {
     "internet_down": "Internet is down (state: __state__).",
@@ -167,7 +169,31 @@
     "presence_grace": "Device gone after (min)",
     "live": "Live events",
     "live_on": "connected",
-    "live_off": "not connected (readings every interval)"
+    "live_off": "not connected (readings every interval)",
+    "mac_filter": "MAC filtering",
+    "mac_mode": "Mode",
+    "mac_disabled": "Off",
+    "mac_whitelist": "Only listed devices allowed",
+    "mac_blacklist": "Listed devices blocked",
+    "mac_whitelist_short": "allowed",
+    "mac_blacklist_short": "blocked",
+    "no_mac": "No device in the list.",
+    "mac_hint": "Read only: filtering is set in Freebox OS → Freebox settings → Wi-Fi → MAC filtering.",
+    "profiles": "Profiles (parental control)",
+    "no_profile": "No profile. Create them in Freebox OS (Profiles app).",
+    "profile_allowed": "access allowed",
+    "profile_denied": "access cut",
+    "profile_webonly": "web only",
+    "profile_until": "until __t__",
+    "profile_paused_manual": "paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "pause_for": "Duration",
+    "unlimited": "until resumed",
+    "confirm_pause": "Cut internet access for “__name__” (__devices__)?",
+    "profile_hint": "Profiles and their schedules are set in Freebox OS. Requires the “Profiles” right for FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "An offline device is not affected by a pause. An iPhone or Android phone may have changed its private Wi-Fi address: add its current entry to the profile in Freebox OS (Profiles app)."
   },
   "line_state": {
     "up": "Up",
@@ -178,5 +204,17 @@
   },
   "guest": {
     "default_name": "Guests"
+  },
+  "widget": {
+    "title": "Freebox",
+    "internet_up": "Internet OK",
+    "internet_down": "Internet down",
+    "unreachable": "Box unreachable",
+    "not_paired": "Not paired: open the app settings",
+    "devices": "Devices",
+    "repeaters": "Repeaters",
+    "outages": "Outages 30 d",
+    "guests": "Guest accesses",
+    "all_good": "No problem detected"
   }
 }
