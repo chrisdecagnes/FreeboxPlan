@@ -142,7 +142,28 @@
     "api": "API-Version",
     "unpair": "Trennen",
     "unpair_hint": "Um den Zugriff ganz zu entziehen, löschen Sie FreeboxPlan auch in Freebox OS → Gestion des accès → Applications.",
-    "confirm_unpair": "FreeboxPlan von der Freebox trennen? Die Geräte bleiben, werden aber nicht mehr aktualisiert."
+    "confirm_unpair": "FreeboxPlan von der Freebox trennen? Die Geräte bleiben, werden aber nicht mehr aktualisiert.",
+    "outages": "Internetausfälle",
+    "outages_summary": "__n7__ in 7 Tagen, __n30__ in 30 Tagen (__min__ Min. insgesamt)",
+    "no_outage": "Kein Ausfall erfasst.",
+    "outage_item": "Internet __min__ Min. ausgefallen",
+    "outage_ongoing": "Internet ausgefallen (laufend)",
+    "reboot_item": "Box neu gestartet",
+    "outage_hint": "Von Homey erfasst: Ausfälle, während Homey oder die Box nicht erreichbar ist, fehlen.",
+    "guests": "Gastzugang",
+    "no_guest": "Kein aktiver Gastzugang.",
+    "guest_desc": "Name",
+    "guest_hours": "Dauer (h)",
+    "guest_access": "Zugriff",
+    "net_only": "Nur Internet",
+    "full": "Gesamtes Netzwerk",
+    "guest_create": "Erstellen",
+    "guest_created": "WLAN: __ssid__ · Passwort: __password__",
+    "guest_left": "noch __t__",
+    "guest_password": "Passwort: __k__",
+    "confirm_guest_delete": "Gastzugang „__name__“ löschen? Gäste, die ihn nutzen, werden getrennt.",
+    "delete_guest": "Löschen",
+    "guest_hint": "Gleiches WLAN mit eigenem, ablaufendem Passwort. „Nur Internet“: Gäste sehen Ihre Geräte nicht."
   },
   "line_state": {
     "up": "Aktiv",
@@ -150,5 +171,8 @@
     "going_up": "Verbinde…",
     "going_down": "Trenne…",
     "unknown": "Unbekannt"
+  },
+  "guest": {
+    "default_name": "Gäste"
   }
 }

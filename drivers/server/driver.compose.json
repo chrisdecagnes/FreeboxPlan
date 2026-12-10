@@ -17,6 +17,7 @@
     "freeboxplan_uptime",
     "freeboxplan_firmware",
     "freeboxplan_clients",
+    "freeboxplan_outages_30d",
     "freeboxplan_temp",
     "freeboxplan_wifi",
     "button.reboot"

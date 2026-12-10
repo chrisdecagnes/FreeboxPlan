@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Outages (30 days)",
+    "fr": "Coupures (30 jours)",
+    "nl": "Storingen (30 dagen)",
+    "de": "Ausfälle (30 Tage)"
+  },
+  "getable": true,
+  "setable": false,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/internet.svg"
+}

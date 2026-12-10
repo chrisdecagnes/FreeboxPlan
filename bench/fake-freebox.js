@@ -41,6 +41,8 @@ function fakeFreebox(opts = {}) {
     repeaterApi: opts.repeaterApi !== false,
     rep2Online: opts.rep2Online === true,
     hosts: HOSTS.map((h) => h.slice()),
+    phoneRate: opts.phoneRate == null ? 1500000 : opts.phoneRate, // octets/s vers l'iPhone (12 Mbit/s)
+    guestKeys: (opts.guestKeys || [{ id: 1, remaining: 3500, params: { description: 'Invités', duration: 3600, max_use_count: 0, access_type: 'net_only', origin: 'user', key: 'motdepasse-invite' } }]).map((k) => ({ ...k })),
     calls: [],
   };
 
@@ -140,15 +142,23 @@ function fakeFreebox(opts = {}) {
         status: { state: box.wifi ? 'active' : 'disabled', primary_channel: box.channel5 || 44, channel_width: '80' },
       },
     ]),
-    'GET wifi/ap/0/stations/': () => ok([{ mac: 'AA:00:00:00:00:03', signal: -55, conn_duration: 86000, host: { primary_name: 'Homey Pro' } }]),
-    'GET wifi/ap/1/stations/': () => ok([{ mac: 'AA:00:00:00:00:01', signal: -52, conn_duration: 4000, host: { primary_name: 'iPhone de Christophe' } }]),
+    'GET wifi/ap/0/stations/': () => ok([{ mac: 'AA:00:00:00:00:03', signal: -55, conn_duration: 86000, tx_rate: 2500, rx_rate: 1200, host: { primary_name: 'Homey Pro' } }]),
+    'GET wifi/ap/1/stations/': () => ok([{ mac: 'AA:00:00:00:00:01', signal: -52, conn_duration: 4000, tx_rate: box.phoneRate, rx_rate: 250000, host: { primary_name: 'iPhone de Christophe' } }]),
     'GET wifi/ap/0/neighbors/': () => ok(neighbors(0)),
     'GET wifi/ap/1/neighbors/': () => ok(neighbors(1)),
     'PUT wifi/ap/0': (b) => { box.channel24 = b.config.primary_channel; return ok({}); },
     'PUT wifi/ap/1': (b) => { box.channel5 = b.config.primary_channel; return ok({}); },
     'GET lan/browser/pub/': () => ok(hosts()),
     'GET repeater/': () => (box.repeaterApi ? ok(repeaters()) : fail(404, 'invalid_api_version')),
-    'GET wifi/custom_key/': () => ok([{ id: 1, key: 'motdepasse-invite', params: { description: 'Invités', duration: 3600, max_use_count: 0, access_type: 'net_only' }, remaining: 3500, users: [] }]),
+    'GET wifi/custom_key/': () => ok(box.guestKeys),
+    'POST wifi/custom_key/': (body) => {
+      if (body.params || typeof body.duration !== 'number') return fail(400, 'internal'); // comme la vraie box
+      const id = box.guestKeys.reduce((m, k) => Math.max(m, k.id), 0) + 1;
+      const k = { id, remaining: body.duration, params: { ...body, origin: 'user' } };
+      box.guestKeys.push(k);
+      return ok(k);
+    },
+    'GET wifi/bss/': () => ok([{ id: 'AA:00:00:00:00:F0', config: { ssid: 'Freebox-BENCH', enabled: true, key: 'cle-wifi-principale' }, status: { custom_key_ssid: 'Freebox-BENCH' } }]),
     'GET network_control/': () => ok([{ profile_id: 1, current_mode: 'allowed', rule_mode: 'allowed', hosts: ['AA:BB:CC:00:00:01'] }]),
     'GET profile/': () => ok([{ id: 1, name: 'Enfants', icon: '/resources/images/profile/profile_01.png' }]),
     'GET wifi/mac_filter/': () => ok([]),
@@ -169,7 +179,8 @@ function fakeFreebox(opts = {}) {
     }
     const path = u.pathname.replace(/^\/api\/v\d+\//, '');
     box.calls.push(`${method} ${path}`);
-    const route = routes[`${method} ${path}`];
+    const del = method === 'DELETE' && path.match(/^wifi\/custom_key\/(\d+)$/);
+    const route = del ? () => { box.guestKeys = box.guestKeys.filter((k) => k.id !== Number(del[1])); return ok({}); } : routes[`${method} ${path}`];
     if (!route) return fail(404, 'invalid_request');
     const open = path.startsWith('login/');
     if (!open && (!headers || headers['X-Fbx-App-Auth'] !== box.session)) return fail(403, 'auth_required');

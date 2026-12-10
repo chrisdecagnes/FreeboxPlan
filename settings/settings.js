@@ -164,6 +164,8 @@
     );
     Object.entries(s.system.temps).forEach(([k, v]) => det.append(kv(`${__('settings.sensor')} ${k}`, `${Math.round(v)} °C`)));
 
+    renderOutages(st.outages);
+
     const reps = $('b-repeaters');
     reps.textContent = '';
     if (!s.repeatersSupported) reps.append(el('p', { class: 'muted', text: __('settings.no_repeater_api') }));
@@ -190,11 +192,81 @@
     });
   }
 
+  function when(t) {
+    try {
+      return new Date(t).toLocaleString(__('settings.locale'), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return new Date(t).toISOString().slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function renderOutages(o) {
+    const box = $('b-outages');
+    box.textContent = '';
+    if (!o) return;
+    $('b-outages-sum').textContent = __('settings.outages_summary', { n7: o.d7.count, n30: o.d30.count, min: o.d30.minutes });
+    o.last.forEach((x) => {
+      const text = x.kind === 'reboot' ? __('settings.reboot_item')
+        : x.end == null ? __('settings.outage_ongoing') : __('settings.outage_item', { min: x.minutes });
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [el('div', { text }), el('div', { class: 'muted', text: when(x.start) })]),
+        x.kind === 'internet' ? pill(x.end == null ? 'bad' : 'off', '!') : null,
+      ]));
+    });
+    if (!o.last.length) box.append(el('p', { class: 'muted', text: __('settings.no_outage') }));
+  }
+
   // ------------------------------------------------------------------ onglet Wi-Fi
+
+  function renderGuests(list) {
+    const box = $('w-guests');
+    box.textContent = '';
+    (list || []).forEach((g) => {
+      box.append(el('div', { class: 'item' }, [
+        el('div', { class: 'main' }, [
+          el('div', { class: 't', text: g.description || '—' }),
+          el('div', {
+            class: 'muted',
+            text: [g.key ? __('settings.guest_password', { k: g.key }) : null,
+              g.accessType ? __(`settings.${g.accessType === 'full' ? 'full' : 'net_only'}`) : null,
+              typeof g.remaining === 'number' ? __('settings.guest_left', { t: duration(g.remaining) }) : null].filter(Boolean).join(' · '),
+          }),
+        ]),
+        el('button', {
+          class: 'icon-btn',
+          title: __('settings.delete_guest'),
+          text: '✕',
+          onclick: async () => {
+            if (await ask(__('settings.confirm_guest_delete', { name: g.description || g.id }))) act({ action: 'guest_delete', id: g.id }, __('settings.done'));
+          },
+        }),
+      ]));
+    });
+    if (!list || !list.length) box.append(el('p', { class: 'muted', text: __('settings.no_guest') }));
+  }
+
+  async function createGuest() {
+    const btn = $('g-create');
+    btn.disabled = true;
+    try {
+      const g = await api('POST', '/action', {
+        action: 'guest_create', description: $('g-desc').value.trim(), hours: Number($('g-hours').value), access: $('g-access').value,
+      });
+      const r = $('g-result');
+      r.textContent = __('settings.guest_created', { ssid: g.ssid || '—', password: g.password });
+      r.classList.remove('hidden');
+      refresh().catch(() => {});
+    } catch (e) {
+      toast(errorMessage(e), true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
 
   function renderWifi(st) {
     const s = st.snapshot;
     if (!s) return;
+    renderGuests(st.guests);
     $('w-on').checked = !!s.wifi.enabled;
     $('w-plan').checked = !!s.wifi.planning;
     $('w-plan').disabled = s.wifi.planning == null;
@@ -229,7 +301,11 @@
       list.append(el('div', { class: 'item' }, [
         el('div', { class: 'main' }, [
           el('div', { class: 't', text: c.name }),
-          el('div', { class: 'muted', text: [where(c.ap), ghz(c.band), c.ip, typeof c.signal === 'number' ? `${c.signal} dBm` : null].filter(Boolean).join(' · ') }),
+          el('div', {
+            class: 'muted',
+            text: [where(c.ap), ghz(c.band), c.ip, typeof c.signal === 'number' ? `${c.signal} dBm` : null,
+              typeof c.down === 'number' ? `↓ ${dec(c.down)} ↑ ${dec(c.up)} Mbit/s` : null].filter(Boolean).join(' · '),
+          }),
         ]),
         typeof c.signal === 'number' ? bars(c.signal, st.config.weakSignal) : null,
       ]));
@@ -361,6 +437,7 @@
       if (await ask(__('settings.confirm_auto'))) act({ action: 'channel_auto' }, __('settings.done'));
     });
     $('d-export').addEventListener('click', showExport);
+    $('g-create').addEventListener('click', createGuest);
     $('o-save').addEventListener('click', saveOptions);
     $('o-unpair').addEventListener('click', unpair);
     Homey.on('update', () => refresh().catch(() => {}));

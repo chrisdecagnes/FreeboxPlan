@@ -1,0 +1,104 @@
+{
+  "title": {
+    "en": "Create a Wi-Fi guest access",
+    "fr": "Créer un accès Wi-Fi invité",
+    "nl": "Wifi-gasttoegang aanmaken",
+    "de": "WLAN-Gastzugang erstellen"
+  },
+  "titleFormatted": {
+    "en": "Create guest access [[description]] for [[hours]] h ([[access]])",
+    "fr": "Créer l'accès invité [[description]] pour [[hours]] h ([[access]])",
+    "nl": "Gasttoegang [[description]] aanmaken voor [[hours]] u ([[access]])",
+    "de": "Gastzugang [[description]] für [[hours]] h erstellen ([[access]])"
+  },
+  "hint": {
+    "en": "Creates a temporary password on your Wi-Fi network. Requires the \"Freebox settings\" right.",
+    "fr": "Crée un mot de passe temporaire sur votre réseau Wi-Fi. Demande le droit « Modification des réglages ».",
+    "nl": "Maakt een tijdelijk wachtwoord voor je wifi-netwerk. Vereist het recht \"Instellingen wijzigen\".",
+    "de": "Erstellt ein temporäres Passwort für Ihr WLAN. Erfordert das Recht „Einstellungen ändern“."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "description",
+      "placeholder": {
+        "en": "Guests",
+        "fr": "Invités",
+        "nl": "Gasten",
+        "de": "Gäste"
+      }
+    },
+    {
+      "type": "number",
+      "name": "hours",
+      "min": 1,
+      "max": 168,
+      "step": 1,
+      "placeholder": {
+        "en": "hours",
+        "fr": "heures",
+        "nl": "uren",
+        "de": "Stunden"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "access",
+      "values": [
+        {
+          "id": "net_only",
+          "title": {
+            "en": "Internet only",
+            "fr": "Internet seul",
+            "nl": "Alleen internet",
+            "de": "Nur Internet"
+          }
+        },
+        {
+          "id": "full",
+          "title": {
+            "en": "Whole network",
+            "fr": "Tout le réseau",
+            "nl": "Hele netwerk",
+            "de": "Gesamtes Netzwerk"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "ssid",
+      "type": "string",
+      "title": {
+        "en": "Wi-Fi name",
+        "fr": "Nom du Wi-Fi",
+        "nl": "Wifi-naam",
+        "de": "WLAN-Name"
+      },
+      "example": "Freebox-123456"
+    },
+    {
+      "name": "password",
+      "type": "string",
+      "title": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "nl": "Wachtwoord",
+        "de": "Passwort"
+      },
+      "example": "aB3dEf7hJk9m"
+    },
+    {
+      "name": "hours",
+      "type": "number",
+      "title": {
+        "en": "Duration (h)",
+        "fr": "Durée (h)",
+        "nl": "Duur (u)",
+        "de": "Dauer (h)"
+      },
+      "example": 4
+    }
+  ]
+}

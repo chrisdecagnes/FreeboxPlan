@@ -63,6 +63,13 @@
       <h3 data-i18n="settings.repeaters">Répéteurs</h3>
       <div class="card list" id="b-repeaters"></div>
 
+      <h3 data-i18n="settings.outages">Coupures d’Internet</h3>
+      <div class="card">
+        <p id="b-outages-sum"></p>
+        <div class="list" id="b-outages"></div>
+        <p class="muted" data-i18n="settings.outage_hint">Relevées par Homey : une coupure pendant que Homey ou la box est injoignable n’apparaît pas.</p>
+      </div>
+
       <h3 data-i18n="settings.actions">Actions</h3>
       <div class="card">
         <div class="actions">
@@ -83,6 +90,24 @@
     </div>
     <h3 data-i18n="settings.aps">Points d’accès</h3>
     <div class="card list" id="w-aps"></div>
+    <h3 data-i18n="settings.guests">Accès invités</h3>
+    <div class="card">
+      <div class="list" id="w-guests"></div>
+      <div class="grid2">
+        <label for="g-desc" data-i18n="settings.guest_desc">Nom</label>
+        <input id="g-desc" type="text" maxlength="40">
+        <label for="g-hours" data-i18n="settings.guest_hours">Durée (h)</label>
+        <input id="g-hours" class="num" type="number" min="1" max="168" step="1" value="4">
+        <label for="g-access" data-i18n="settings.guest_access">Accès</label>
+        <select id="g-access">
+          <option value="net_only" data-i18n="settings.net_only">Internet seul</option>
+          <option value="full" data-i18n="settings.full">Tout le réseau</option>
+        </select>
+      </div>
+      <div class="actions"><button class="btn primary" id="g-create" data-i18n="settings.guest_create">Créer</button></div>
+      <p class="ok hidden" id="g-result"></p>
+      <p class="muted" data-i18n="settings.guest_hint">Même réseau Wi-Fi, avec un mot de passe à part qui expire. « Internet seul » : l’invité ne voit pas vos appareils.</p>
+    </div>
     <h3 id="w-clients-title" data-i18n="settings.clients">Appareils Wi-Fi</h3>
     <div class="card list" id="w-clients"></div>
   </section>

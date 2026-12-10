@@ -6,7 +6,7 @@ const N = require('../../lib/normalize');
 const CAPS = ['freeboxplan_internet', 'freeboxplan_line_state', 'freeboxplan_media',
   'freeboxplan_rate_down', 'freeboxplan_rate_up', 'freeboxplan_max_down', 'freeboxplan_max_up',
   'freeboxplan_uptime', 'freeboxplan_firmware',
-  'freeboxplan_clients', 'freeboxplan_temp', 'freeboxplan_wifi', 'button.reboot'];
+  'freeboxplan_clients', 'freeboxplan_outages_30d', 'freeboxplan_temp', 'freeboxplan_wifi', 'button.reboot'];
 
 /**
  * Appareil « Freebox Server » : Internet et état de la liaison, média (FTTH/xDSL), débits
@@ -49,6 +49,7 @@ class ServerDevice extends Homey.Device {
       freeboxplan_uptime: s.uptimeSec == null ? null : N.duration(s.uptimeSec, units),
       freeboxplan_firmware: s.firmware,
       freeboxplan_clients: snap.clients.length,
+      freeboxplan_outages_30d: this.homey.app.outageSummary ? this.homey.app.outageSummary(snap.at).d30.count : null,
       freeboxplan_temp: s.tempMax,
       freeboxplan_wifi: snap.wifi.enabled,
     };

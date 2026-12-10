@@ -142,7 +142,28 @@
     "api": "API version",
     "unpair": "Unlink",
     "unpair_hint": "To remove access completely, also delete FreeboxPlan in Freebox OS → Gestion des accès → Applications.",
-    "confirm_unpair": "Unlink FreeboxPlan from the Freebox? Devices stay but will no longer update."
+    "confirm_unpair": "Unlink FreeboxPlan from the Freebox? Devices stay but will no longer update.",
+    "outages": "Internet outages",
+    "outages_summary": "__n7__ in 7 days, __n30__ in 30 days (__min__ min in total)",
+    "no_outage": "No outage recorded.",
+    "outage_item": "Internet down for __min__ min",
+    "outage_ongoing": "Internet down (ongoing)",
+    "reboot_item": "Box restarted",
+    "outage_hint": "Recorded by Homey: an outage while Homey or the box cannot be reached is not listed.",
+    "guests": "Guest access",
+    "no_guest": "No guest access in progress.",
+    "guest_desc": "Name",
+    "guest_hours": "Duration (h)",
+    "guest_access": "Access",
+    "net_only": "Internet only",
+    "full": "Whole network",
+    "guest_create": "Create",
+    "guest_created": "Wi-Fi: __ssid__ · password: __password__",
+    "guest_left": "__t__ left",
+    "guest_password": "password: __k__",
+    "confirm_guest_delete": "Delete guest access “__name__”? Guests using it will be disconnected.",
+    "delete_guest": "Delete",
+    "guest_hint": "Same Wi-Fi network, with its own password that expires. “Internet only”: guests cannot see your devices."
   },
   "line_state": {
     "up": "Up",
@@ -150,5 +171,8 @@
     "going_up": "Connecting…",
     "going_down": "Disconnecting…",
     "unknown": "Unknown"
+  },
+  "guest": {
+    "default_name": "Guests"
   }
 }
