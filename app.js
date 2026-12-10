@@ -1,7 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
-const { FreeboxClient, DEFAULT_HOST } = require('./lib/freebox');
+const { FreeboxClient, DEFAULT_HOST, redact } = require('./lib/freebox');
 const N = require('./lib/normalize');
 const D = require('./lib/diagnostic');
 const M = require('./lib/monitor');
@@ -470,14 +470,22 @@ class FreeboxPlanApp extends Homey.App {
     throw this.err('invalid_value');
   }
 
-  /** Réponses brutes de la box (sans jeton) : pour signaler un champ mal lu. */
+  /**
+   * Réponses brutes de la box (sans jeton ni mot de passe) : pour signaler un champ mal lu.
+   * « probes » : lectures préparant la 0.2 (accès invité, profils, contrôle parental, filtrage MAC).
+   */
   async apiExport() {
-    return {
+    let probes = null;
+    if (this.client.paired) {
+      try { probes = await this.client.probe(); } catch (e) { probes = { error: e.code || 'error' }; }
+    }
+    return redact({
       app: this.homey.manifest.version,
       api: this.client.info || null,
       permissions: this.client.permissions || {},
       raw: this.lastRaw || null,
-    };
+      probes,
+    });
   }
 
 }

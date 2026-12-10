@@ -159,6 +159,12 @@ test('export : réponses brutes sans jeton', async () => {
     const e = await s.app.apiExport();
     assert.ok(e.raw.system);
     assert.ok(!JSON.stringify(e).includes(s.box.appToken));
+    assert.strictEqual(e.probes.guestKeys.result[0].key, '***');
+    assert.ok(!JSON.stringify(e).includes('motdepasse-invite'));
+    assert.strictEqual(e.probes.profiles.result[0].name, 'Enfants');
+    assert.strictEqual(e.probes.networkControl.result[0].current_mode, 'allowed');
+    assert.strictEqual(e.probes.parentalFilters.error, 'invalid_request');
+    assert.strictEqual(e.probes.parentalFilters.status, 404);
   } finally {
     await s.stop();
   }
