@@ -1,5 +1,9 @@
 # Historique des versions
 
+## Non publié
+
+- Export du Diagnostic : lectures « sondes » en lecture seule (accès invité `wifi/custom_key/`, profils `network_control/` et `profile/`, contrôle parental `parental/`, filtrage MAC `wifi/mac_filter/`) pour préparer la 0.2. Mots de passe et clés masqués (`***`) dans tout l’export.
+
 ## 0.1.0 — première version (essais)
 
 - Association à la Freebox par l’API locale Freebox OS (demande acceptée sur l’écran du Freebox Server), session renouvelée automatiquement.
