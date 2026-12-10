@@ -16,7 +16,7 @@ class ServerDriver extends Homey.Driver {
     const sys = (app.snap && app.snap.system) || {};
     const boxName = app.client.info && app.client.info.box_model_name;
     const fam = sys.family || N.family(boxName);
-    const model = sys.model || N.FAMILY_NAMES[fam] || boxName || null;
+    const model = N.FAMILY_NAMES[fam] || sys.model || boxName || null;
     const device = { name: model || this.homey.__('pair.server'), data: { id: 'server' } };
     if (ICONS[fam]) device.icon = ICONS[fam];
     return [device];

@@ -89,6 +89,10 @@ test('famille du Freebox Server : nom commercial, carte, box_model_name', () => 
   assert.strictEqual(s.model, 'Freebox Pop');
   assert.strictEqual(s.board, 'fbxgw8r');
   assert.strictEqual(N.system({ model_info: { name: 'fbxgw7-r1', pretty_name: 'Freebox Delta' } }).family, 'delta');
+  // Freebox Pop réelle : pretty_name « Freebox v8 (r1) », carte fbxgw8-r1
+  const pop = N.system({ board_name: 'fbxgw8r', model_info: { name: 'fbxgw8-r1', pretty_name: 'Freebox v8 (r1)' } });
+  assert.strictEqual(pop.family, 'pop');
+  assert.strictEqual(pop.model, 'Freebox Pop');
 });
 
 test('libellé du média', () => {

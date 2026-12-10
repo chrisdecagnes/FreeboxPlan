@@ -118,7 +118,7 @@ function fakeFreebox(opts = {}) {
       uptime: `${Math.floor(box.uptime / 86400)} jours`,
       uptime_val: box.uptime,
       board_name: 'fbxgw8r',
-      model_info: { name: 'fbxgw8-r1', pretty_name: 'Freebox Pop' },
+      model_info: { name: 'fbxgw8-r1', pretty_name: 'Freebox v8 (r1)' },
       sensors: [{ id: 'temp_cpu0', name: 'CPU 0', value: box.temp }, { id: 'temp_t1', name: 'Carte', value: box.temp - 9 }],
       fans: [{ id: 'fan0_speed', name: 'Ventilateur', value: 1810 }],
     }),
