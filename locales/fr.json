@@ -143,5 +143,12 @@
     "unpair": "Dissocier",
     "unpair_hint": "Pour retirer complètement l’accès, supprimez aussi FreeboxPlan dans Freebox OS → Gestion des accès → Applications.",
     "confirm_unpair": "Dissocier FreeboxPlan de la Freebox ? Les appareils resteront mais ne seront plus mis à jour."
+  },
+  "line_state": {
+    "up": "Active",
+    "down": "Coupée",
+    "going_up": "Connexion…",
+    "going_down": "Déconnexion…",
+    "unknown": "Inconnu"
   }
 }

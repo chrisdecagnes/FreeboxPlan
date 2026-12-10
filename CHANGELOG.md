@@ -1,5 +1,11 @@
 # Historique des versions
 
+## Non publié
+
+- Tuile **Freebox Server** enrichie : état de la liaison, média (FTTH / xDSL), débits maximums de la ligne (montant et descendant), version du firmware.
+- Modèle reconnu (Pop, Delta, Ultra, Revolution, Mini 4K) : nom et icône propres au modèle à l’ajout de l’appareil, modèle / carte / firmware / média dans les réglages de l’appareil.
+- Nouvelle icône générique pour le Freebox Server.
+
 ## 0.1.0 — première version (essais)
 
 - Association à la Freebox par l’API locale Freebox OS (demande acceptée sur l’écran du Freebox Server), session renouvelée automatiquement.

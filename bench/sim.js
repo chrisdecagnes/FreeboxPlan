@@ -57,6 +57,8 @@ class Device {
   async setCapabilityValue(c, v) { this._caps[c] = v; }
   registerCapabilityListener(c, f) { this._listeners[c] = f; }
   async _set(c, v) { await this._listeners[c](v); }
+  getSettings() { return { ...(this._settings || {}) }; }
+  async setSettings(s) { this._settings = { ...(this._settings || {}), ...s }; }
   getAvailable() { return this._available; }
   async setAvailable() { this._available = true; }
   async setUnavailable(msg) { this._available = false; this._unavailable = msg; }

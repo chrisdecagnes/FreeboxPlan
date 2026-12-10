@@ -3,13 +3,17 @@
 const Homey = require('homey');
 const N = require('../../lib/normalize');
 
-const CAPS = ['freeboxplan_internet', 'freeboxplan_rate_down', 'freeboxplan_rate_up', 'freeboxplan_clients',
-  'freeboxplan_temp', 'freeboxplan_wifi', 'freeboxplan_uptime', 'button.reboot'];
+const CAPS = ['freeboxplan_internet', 'freeboxplan_line_state', 'freeboxplan_media',
+  'freeboxplan_rate_down', 'freeboxplan_rate_up', 'freeboxplan_max_down', 'freeboxplan_max_up',
+  'freeboxplan_uptime', 'freeboxplan_firmware',
+  'freeboxplan_clients', 'freeboxplan_temp', 'freeboxplan_wifi', 'button.reboot'];
 
 /**
- * Appareil « Freebox Server » : Internet, débits, appareils Wi-Fi, température,
- * état du Wi-Fi (lecture seule : le couper depuis une tuile, sans confirmation,
+ * Appareil « Freebox Server » : Internet et état de la liaison, média (FTTH/xDSL), débits
+ * actuels et maximums de la ligne, durée depuis l'allumage, firmware, appareils Wi-Fi,
+ * température, état du Wi-Fi (lecture seule : le couper depuis une tuile, sans confirmation,
  * pourrait déconnecter Homey lui-même) et redémarrage (bouton de maintenance).
+ * Le modèle détecté (Pop, Delta, Ultra, Revolution…) est affiché dans les réglages de l'appareil.
  */
 class ServerDevice extends Homey.Device {
 
@@ -32,19 +36,41 @@ class ServerDevice extends Homey.Device {
     }
     if (!this.getAvailable()) await this.setAvailable().catch(() => {});
     const units = { d: this.homey.__('units.d'), h: this.homey.__('units.h'), m: this.homey.__('units.m') };
+    const { connection: c, system: s } = snap;
+    const state = c.state && c.state !== 'unknown' ? (this.homey.__(`line_state.${c.state}`) || c.state) : null;
     const values = {
-      freeboxplan_internet: snap.connection.up,
-      freeboxplan_rate_down: snap.connection.down,
-      freeboxplan_rate_up: snap.connection.upRate,
+      freeboxplan_internet: c.up,
+      freeboxplan_line_state: state,
+      freeboxplan_media: N.mediaLabel(c.media),
+      freeboxplan_rate_down: c.down,
+      freeboxplan_rate_up: c.upRate,
+      freeboxplan_max_down: c.maxDown,
+      freeboxplan_max_up: c.maxUp,
+      freeboxplan_uptime: s.uptimeSec == null ? null : N.duration(s.uptimeSec, units),
+      freeboxplan_firmware: s.firmware,
       freeboxplan_clients: snap.clients.length,
-      freeboxplan_temp: snap.system.tempMax,
+      freeboxplan_temp: s.tempMax,
       freeboxplan_wifi: snap.wifi.enabled,
-      freeboxplan_uptime: N.duration(snap.system.uptimeSec, units),
     };
     for (const [cap, v] of Object.entries(values)) {
-      if (v == null) continue;
+      if (v == null || !this.hasCapability(cap)) continue;
       if (this.getCapabilityValue(cap) !== v) await this.setCapabilityValue(cap, v).catch(this.error);
     }
+    await this.updateInfo(snap);
+  }
+
+  /** Réglages en lecture seule : modèle, carte, firmware, média. */
+  async updateInfo(snap) {
+    const info = {
+      model: snap.system.model,
+      board: snap.system.board,
+      firmware: snap.system.firmware,
+      media: N.mediaLabel(snap.connection.media),
+    };
+    const cur = this.getSettings();
+    const changed = {};
+    for (const [k, v] of Object.entries(info)) if (v && cur[k] !== v) changed[k] = v;
+    if (Object.keys(changed).length) await this.setSettings(changed).catch(this.error);
   }
 
 }

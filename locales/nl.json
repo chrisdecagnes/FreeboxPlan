@@ -143,5 +143,12 @@
     "unpair": "Ontkoppelen",
     "unpair_hint": "Verwijder FreeboxPlan ook in Freebox OS → Gestion des accès → Applications om de toegang helemaal in te trekken.",
     "confirm_unpair": "FreeboxPlan ontkoppelen van de Freebox? De apparaten blijven, maar worden niet meer bijgewerkt."
+  },
+  "line_state": {
+    "up": "Actief",
+    "down": "Verbroken",
+    "going_up": "Verbinden…",
+    "going_down": "Verbreken…",
+    "unknown": "Onbekend"
   }
 }

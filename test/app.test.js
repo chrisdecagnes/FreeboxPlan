@@ -41,6 +41,12 @@ test('état, appareils, jetons et diagnostic', async () => {
     assert.strictEqual(salon.getCapabilityValue('freeboxplan_clients'), 2);
     assert.strictEqual(garage.getCapabilityValue('freeboxplan_online'), false);
     assert.strictEqual(s.homey._tokens.rate_down, 23);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_line_state'), 'Active');
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_media'), 'FTTH');
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_max_down'), 5000);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_max_up'), 700);
+    assert.strictEqual(server.getCapabilityValue('freeboxplan_firmware'), '4.9.6');
+    assert.deepStrictEqual(server.getSettings(), { model: 'Freebox Pop', board: 'fbxgw8r', firmware: '4.9.6', media: 'FTTH' });
   } finally {
     await s.stop();
   }
