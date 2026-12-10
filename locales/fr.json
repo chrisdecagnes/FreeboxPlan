@@ -191,7 +191,9 @@
     "pause_for": "Durée",
     "unlimited": "jusqu’à la reprise",
     "confirm_pause": "Couper l’accès Internet de « __name__ » (__devices__) ?",
-    "profile_hint": "Les profils et leurs plannings se règlent dans Freebox OS. Demande le droit « Profils » pour FreeboxPlan."
+    "profile_hint": "Les profils et leurs plannings se règlent dans Freebox OS. Demande le droit « Profils » pour FreeboxPlan.",
+    "profile_offline": "hors ligne",
+    "profile_offline_hint": "Un appareil hors ligne n’est pas concerné par la coupure. Un iPhone ou un téléphone Android a peut-être changé d’adresse Wi-Fi privée : ajoutez son entrée actuelle au profil dans Freebox OS (app Profils)."
   },
   "line_state": {
     "up": "Active",

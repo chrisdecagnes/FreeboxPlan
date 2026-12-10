@@ -213,7 +213,8 @@
       box.append(el('div', { class: 'item' }, [
         el('div', { class: 'main' }, [
           el('div', { class: 't', text: p.name }),
-          el('div', { class: 'muted', text: [p.devices.join(', ') || '—', state].filter(Boolean).join(' · ') }),
+          el('div', { class: 'muted', text: [p.devices.map((d) => ((p.offline || []).includes(d) ? `${d} (${__('settings.profile_offline')})` : d)).join(', ') || '—', state].filter(Boolean).join(' · ') }),
+          (p.offline || []).length ? el('div', { class: 'muted', text: __('settings.profile_offline_hint') }) : null,
         ]),
         cut ? pill('bad', __('settings.profile_denied')) : pill('ok', __('settings.profile_allowed')),
         el('button', {

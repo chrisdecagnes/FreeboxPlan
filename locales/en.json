@@ -191,7 +191,9 @@
     "pause_for": "Duration",
     "unlimited": "until resumed",
     "confirm_pause": "Cut internet access for “__name__” (__devices__)?",
-    "profile_hint": "Profiles and their schedules are set in Freebox OS. Requires the “Profiles” right for FreeboxPlan."
+    "profile_hint": "Profiles and their schedules are set in Freebox OS. Requires the “Profiles” right for FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "An offline device is not affected by a pause. An iPhone or Android phone may have changed its private Wi-Fi address: add its current entry to the profile in Freebox OS (Profiles app)."
   },
   "line_state": {
     "up": "Up",

@@ -191,7 +191,9 @@
     "pause_for": "Duur",
     "unlimited": "tot hervatten",
     "confirm_pause": "Internettoegang van ‘__name__’ (__devices__) onderbreken?",
-    "profile_hint": "Profielen en schema’s stel je in via Freebox OS. Vereist het recht ‘Profielen’ voor FreeboxPlan."
+    "profile_hint": "Profielen en schema’s stel je in via Freebox OS. Vereist het recht ‘Profielen’ voor FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "Een offline apparaat wordt niet gepauzeerd. Een iPhone of Android-telefoon heeft mogelijk een nieuw privé-wifiadres: voeg het huidige item toe aan het profiel in Freebox OS (app Profielen)."
   },
   "line_state": {
     "up": "Actief",

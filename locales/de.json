@@ -191,7 +191,9 @@
     "pause_for": "Dauer",
     "unlimited": "bis zur Fortsetzung",
     "confirm_pause": "Internetzugang für „__name__“ (__devices__) sperren?",
-    "profile_hint": "Profile und Zeitpläne werden in Freebox OS eingestellt. Erfordert das Recht „Profile“ für FreeboxPlan."
+    "profile_hint": "Profile und Zeitpläne werden in Freebox OS eingestellt. Erfordert das Recht „Profile“ für FreeboxPlan.",
+    "profile_offline": "offline",
+    "profile_offline_hint": "Ein Offline-Gerät ist von der Sperre nicht betroffen. Ein iPhone oder Android-Telefon hat vielleicht eine neue private WLAN-Adresse: den aktuellen Eintrag in Freebox OS (App Profile) zum Profil hinzufügen."
   },
   "line_state": {
     "up": "Aktiv",
