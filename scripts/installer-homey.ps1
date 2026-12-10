@@ -59,6 +59,14 @@ function Find-AppsHomey([string]$racine) {
 
 # --- 1. Outils -------------------------------------------------------------
 Write-Etape 'Vérification des outils'
+# Lancé « en tant qu'administrateur », le CLI Homey part de C:\Windows\System32 et tente
+# de copier des fichiers Windows dans l'app (erreur EBUSY). Il n'a pas besoin de ces droits.
+$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if ($admin) {
+  Write-Erreur "Ce script est lancé en tant qu'administrateur. Ferme cette fenêtre et relance-le par un simple double-clic (sans « Exécuter en tant qu'administrateur »)."
+  exit 1
+}
+Write-Ok 'Lancé sans droits administrateur'
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
   Write-Erreur "Node.js n'est pas installé. Installe-le depuis https://nodejs.org (version LTS), puis relance."
   exit 1
@@ -122,6 +130,9 @@ if (-not (Test-Path -LiteralPath (Join-Path $Path 'app.json'))) {
 $app = Get-AppInfo $Path
 Write-Etape "App choisie : $($app.Nom) ($($app.Id) v$($app.Version))"
 Write-Host "    $Path"
+# Le CLI Homey et npm travaillent depuis le dossier courant : on se place dans celui de l'app.
+Set-Location -LiteralPath $Path
+[Environment]::CurrentDirectory = $Path
 
 # --- 4. Validation ---------------------------------------------------------
 if (-not $SansValidation) {
