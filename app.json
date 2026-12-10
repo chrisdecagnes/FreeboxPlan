@@ -275,8 +275,8 @@
         "de": "WLAN"
       },
       "getable": true,
-      "setable": true,
-      "uiComponent": "toggle",
+      "setable": false,
+      "uiComponent": "sensor",
       "insights": true,
       "icon": "/assets/wifi.svg",
       "insightsTitleTrue": {

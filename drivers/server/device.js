@@ -8,7 +8,8 @@ const CAPS = ['freeboxplan_internet', 'freeboxplan_rate_down', 'freeboxplan_rate
 
 /**
  * Appareil « Freebox Server » : Internet, débits, appareils Wi-Fi, température,
- * Wi-Fi marche/arrêt et redémarrage (bouton de maintenance).
+ * état du Wi-Fi (lecture seule : le couper depuis une tuile, sans confirmation,
+ * pourrait déconnecter Homey lui-même) et redémarrage (bouton de maintenance).
  */
 class ServerDevice extends Homey.Device {
 
@@ -17,7 +18,6 @@ class ServerDevice extends Homey.Device {
       if (!this.hasCapability(cap)) await this.addCapability(cap).catch(this.error);
     }
     const { app } = this.homey;
-    this.registerCapabilityListener('freeboxplan_wifi', async (value) => app.setWifi(!!value));
     this.registerCapabilityListener('button.reboot', async () => app.reboot());
     await this.applyState(app.snap, app.lastError);
   }

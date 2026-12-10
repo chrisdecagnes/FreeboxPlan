@@ -15,7 +15,7 @@ Le Freebox **Player** n’est pas concerné (le Player Pop n’expose pas d’AP
 | Accès | API Freebox OS **locale** (`http://mafreebox.freebox.fr` ou l’IP de la box), sans compte ni service en ligne |
 | Association | une seule fois : demande d’autorisation validée **sur l’écran du Freebox Server**, puis droit « Modification des réglages » coché dans Freebox OS |
 | Lecture | toutes les 60 s par défaut (15 s à 1 h) ; réseaux voisins toutes les 6 h |
-| Modifications | uniquement sur demande : tuile, carte Flow ou bouton de la page de réglages, avec confirmation |
+| Modifications | uniquement sur demande : bouton de maintenance, carte Flow ou bouton de la page de réglages, avec confirmation |
 | Optimisation | diagnostic avec conseils ; correction en un geste quand elle est sûre (canal 2,4 GHz, redémarrage d’un répéteur) ; « laisser la box choisir » toujours possible |
 | Langues | français, anglais, néerlandais, allemand |
 
@@ -47,7 +47,7 @@ Les réponses sont mises en forme par `lib/normalize.js` (champs anciens et réc
 | `freeboxplan_rate_down` / `freeboxplan_rate_up` | nombre (Mbit/s) | débits instantanés |
 | `freeboxplan_clients` | nombre | appareils connectés en Wi-Fi (box et répéteurs) |
 | `freeboxplan_temp` | nombre (°C) | température interne la plus haute |
-| `freeboxplan_wifi` | booléen, modifiable | Wi-Fi marche / arrêt |
+| `freeboxplan_wifi` | booléen, lecture seule | Wi-Fi activé ou coupé (se pilote par carte Flow ou page de réglages : couper le Wi-Fi depuis une tuile, sans confirmation, pourrait déconnecter Homey) |
 | `freeboxplan_uptime` | texte | en marche depuis |
 | `button.reboot` | bouton de maintenance | redémarrer la box |
 

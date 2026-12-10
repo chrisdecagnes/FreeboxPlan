@@ -104,7 +104,8 @@ test('actions : Wi-Fi, correction de canal, redémarrages, tuile', async () => {
     const { app, box } = s;
     await app.apiAction({ action: 'wifi', on: false });
     assert.strictEqual(box.wifi, false);
-    await s.devices[0]._set('freeboxplan_wifi', true);
+    assert.strictEqual(s.devices[0]._listeners.freeboxplan_wifi, undefined); // tuile en lecture seule
+    await app.apiAction({ action: 'wifi', on: true });
     assert.strictEqual(box.wifi, true);
     assert.strictEqual(await app.optimizeChannel(), true);
     assert.strictEqual(box.channel24, 1);
