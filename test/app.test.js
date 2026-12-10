@@ -349,6 +349,8 @@ test('contrôle parental : pause, reprise, garde-fous', async () => {
     assert.strictEqual(c.override, true);
     assert.strictEqual(c.override_mode, 'denied');
     assert.ok(c.override_until >= t0 + 1800 && c.override_until <= t0 + 1805);
+    assert.deepStrictEqual(box.lastControlPut.macs, ['AA:00:00:00:00:09']);
+    assert.ok(!('hosts' in box.lastControlPut));
     await app.poll();
     assert.strictEqual(await homey._cards.profile_paused.run({ profile: { id: 1 } }), true);
 

@@ -168,8 +168,12 @@ function fakeFreebox(opts = {}) {
     },
     'GET wifi/bss/': () => ok([{ id: 'AA:00:00:00:00:F0', config: { ssid: 'Freebox-BENCH', enabled: true, key: 'cle-wifi-principale' }, status: { custom_key_ssid: 'Freebox-BENCH' } }]),
     'GET network_control/': () => ok(box.controls),
+    'GET network_control/1': () => ok(box.controls[0]),
     'PUT network_control/1': (body) => {
+      // comme la vraie box : la liste des MAC est obligatoire
+      if (!Array.isArray(body.macs)) return fail(400, 'invalid_request', 'Liste d’adresses MAC manquante');
       const c = box.controls[0];
+      box.lastControlPut = body;
       c.override = body.override;
       if (body.override) { c.override_mode = body.override_mode; c.override_until = body.override_until; }
       c.current_mode = c.override ? c.override_mode : c.rule_mode;
