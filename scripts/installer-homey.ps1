@@ -150,8 +150,11 @@ if ($ValiderSeulement) { Write-Host ''; Write-Host 'Validation seule : rien n''a
 Write-Etape 'Installation sur la Homey (homey app install)'
 $installArgs = @('app', 'install', '--path', $Path)
 if ($Propre) { $installArgs += '--clean' }
-homey @installArgs
-if ($LASTEXITCODE -ne 0) {
+# Le CLI Homey peut afficher une erreur (« × ... ») tout en sortant avec le code 0 :
+# on vérifie donc qu'il annonce bien « successfully installed ».
+$sortie = homey @installArgs 2>&1 | ForEach-Object { $ligne = "$_"; Write-Host $ligne; $ligne }
+$reussi = ($sortie -join "`n") -match 'successfully installed'
+if ($LASTEXITCODE -ne 0 -or -not $reussi) {
   Write-Erreur "L'installation a échoué (voir les messages ci-dessus). Vérifie que la Homey est allumée et joignable."
   exit 1
 }
