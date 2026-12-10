@@ -12,10 +12,10 @@
     "de": "Gastzugang [[description]] für [[hours]] h erstellen ([[access]])"
   },
   "hint": {
-    "en": "Creates a temporary password on your Wi-Fi network. Requires the \"Freebox settings\" right.",
-    "fr": "Crée un mot de passe temporaire sur votre réseau Wi-Fi. Demande le droit « Modification des réglages ».",
-    "nl": "Maakt een tijdelijk wachtwoord voor je wifi-netwerk. Vereist het recht \"Instellingen wijzigen\".",
-    "de": "Erstellt ein temporäres Passwort für Ihr WLAN. Erfordert das Recht „Einstellungen ändern“."
+    "en": "Creates a temporary password for the guest Wi-Fi network. Requires the \"Freebox settings\" right.",
+    "fr": "Crée un mot de passe temporaire pour le réseau Wi-Fi invité. Demande le droit « Modification des réglages ».",
+    "nl": "Maakt een tijdelijk wachtwoord voor het gastnetwerk. Vereist het recht \"Instellingen wijzigen\".",
+    "de": "Erstellt ein temporäres Passwort für das Gast-WLAN. Erfordert das Recht „Einstellungen ändern“."
   },
   "args": [
     {

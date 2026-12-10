@@ -1,0 +1,73 @@
+{
+  "title": {
+    "en": "A given device leaves the network",
+    "fr": "Un appareil choisi quitte le réseau",
+    "nl": "Een gekozen apparaat verlaat het netwerk",
+    "de": "Ein bestimmtes Gerät verlässt das Netzwerk"
+  },
+  "titleFormatted": {
+    "en": "[[client]] leaves the network",
+    "fr": "[[client]] quitte le réseau",
+    "nl": "[[client]] verlaat het netwerk",
+    "de": "[[client]] verlässt das Netzwerk"
+  },
+  "hint": {
+    "en": "Wi-Fi or Ethernet, as soon as the box reports it. A device is considered gone after the delay set in the app settings (5 min by default).",
+    "fr": "Wi-Fi ou Ethernet, dès que la box le signale. Un appareil n'est considéré comme parti qu'après le délai réglé dans l'app (5 min par défaut).",
+    "nl": "Wifi of ethernet, zodra de box het meldt. Een apparaat geldt pas als vertrokken na de vertraging uit de app-instellingen (standaard 5 min).",
+    "de": "WLAN oder Ethernet, sobald die Box es meldet. Ein Gerät gilt erst nach der in der App eingestellten Wartezeit als weg (standardmäßig 5 Min.)."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "client",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "fr": "Choisir un appareil",
+        "nl": "Kies een apparaat",
+        "de": "Gerät wählen"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    }
+  ]
+}

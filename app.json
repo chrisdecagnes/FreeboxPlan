@@ -1,7 +1,7 @@
 {
   "_comment": "Ce fichier est généré depuis .homeycompose, ne pas modifier directement.",
   "id": "fr.cpistre.freeboxplan",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -1012,6 +1012,154 @@
         ]
       },
       {
+        "id": "host_arrived",
+        "title": {
+          "en": "A given device arrives on the network",
+          "fr": "Un appareil choisi arrive sur le réseau",
+          "nl": "Een gekozen apparaat komt op het netwerk",
+          "de": "Ein bestimmtes Gerät kommt ins Netzwerk"
+        },
+        "titleFormatted": {
+          "en": "[[client]] arrives on the network",
+          "fr": "[[client]] arrive sur le réseau",
+          "nl": "[[client]] komt op het netwerk",
+          "de": "[[client]] kommt ins Netzwerk"
+        },
+        "hint": {
+          "en": "Wi-Fi or Ethernet, as soon as the box reports it. A device is considered gone after the delay set in the app settings (5 min by default).",
+          "fr": "Wi-Fi ou Ethernet, dès que la box le signale. Un appareil n'est considéré comme parti qu'après le délai réglé dans l'app (5 min par défaut).",
+          "nl": "Wifi of ethernet, zodra de box het meldt. Een apparaat geldt pas als vertrokken na de vertraging uit de app-instellingen (standaard 5 min).",
+          "de": "WLAN oder Ethernet, sobald die Box es meldet. Ein Gerät gilt erst nach der in der App eingestellten Wartezeit als weg (standardmäßig 5 Min.)."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          }
+        ]
+      },
+      {
+        "id": "host_left",
+        "title": {
+          "en": "A given device leaves the network",
+          "fr": "Un appareil choisi quitte le réseau",
+          "nl": "Een gekozen apparaat verlaat het netwerk",
+          "de": "Ein bestimmtes Gerät verlässt das Netzwerk"
+        },
+        "titleFormatted": {
+          "en": "[[client]] leaves the network",
+          "fr": "[[client]] quitte le réseau",
+          "nl": "[[client]] verlaat het netwerk",
+          "de": "[[client]] verlässt das Netzwerk"
+        },
+        "hint": {
+          "en": "Wi-Fi or Ethernet, as soon as the box reports it. A device is considered gone after the delay set in the app settings (5 min by default).",
+          "fr": "Wi-Fi ou Ethernet, dès que la box le signale. Un appareil n'est considéré comme parti qu'après le délai réglé dans l'app (5 min par défaut).",
+          "nl": "Wifi of ethernet, zodra de box het meldt. Een apparaat geldt pas als vertrokken na de vertraging uit de app-instellingen (standaard 5 min).",
+          "de": "WLAN oder Ethernet, sobald die Box es meldet. Ein Gerät gilt erst nach der in der App eingestellten Wartezeit als weg (standardmäßig 5 Min.)."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "name",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "example": "Téléphone de Léa"
+          },
+          {
+            "name": "mac",
+            "type": "string",
+            "title": {
+              "en": "MAC address",
+              "fr": "Adresse MAC",
+              "nl": "MAC-adres",
+              "de": "MAC-Adresse"
+            },
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          {
+            "name": "ip",
+            "type": "string",
+            "title": {
+              "en": "IP address",
+              "fr": "Adresse IP",
+              "nl": "IP-adres",
+              "de": "IP-Adresse"
+            },
+            "example": "192.168.1.42"
+          }
+        ]
+      },
+      {
         "id": "internet_lost",
         "title": {
           "en": "Internet connection lost",
@@ -1298,6 +1446,39 @@
         ]
       },
       {
+        "id": "host_is_present",
+        "title": {
+          "en": "A given device is !{{|not}} on the network",
+          "fr": "Un appareil choisi !{{est|n'est pas}} sur le réseau",
+          "nl": "Een gekozen apparaat is !{{|niet}} op het netwerk",
+          "de": "Ein bestimmtes Gerät ist !{{|nicht}} im Netzwerk"
+        },
+        "titleFormatted": {
+          "en": "[[client]] is !{{|not}} on the network",
+          "fr": "[[client]] !{{est|n'est pas}} sur le réseau",
+          "nl": "[[client]] is !{{|niet}} op het netwerk",
+          "de": "[[client]] ist !{{|nicht}} im Netzwerk"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "client",
+            "title": {
+              "en": "Device",
+              "fr": "Appareil",
+              "nl": "Apparaat",
+              "de": "Gerät"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "fr": "Choisir un appareil",
+              "nl": "Kies een apparaat",
+              "de": "Gerät wählen"
+            }
+          }
+        ]
+      },
+      {
         "id": "internet_up",
         "title": {
           "en": "Internet is !{{|not}} up",
@@ -1372,10 +1553,10 @@
           "de": "Gastzugang [[description]] für [[hours]] h erstellen ([[access]])"
         },
         "hint": {
-          "en": "Creates a temporary password on your Wi-Fi network. Requires the \"Freebox settings\" right.",
-          "fr": "Crée un mot de passe temporaire sur votre réseau Wi-Fi. Demande le droit « Modification des réglages ».",
-          "nl": "Maakt een tijdelijk wachtwoord voor je wifi-netwerk. Vereist het recht \"Instellingen wijzigen\".",
-          "de": "Erstellt ein temporäres Passwort für Ihr WLAN. Erfordert das Recht „Einstellungen ändern“."
+          "en": "Creates a temporary password for the guest Wi-Fi network. Requires the \"Freebox settings\" right.",
+          "fr": "Crée un mot de passe temporaire pour le réseau Wi-Fi invité. Demande le droit « Modification des réglages ».",
+          "nl": "Maakt een tijdelijk wachtwoord voor het gastnetwerk. Vereist het recht \"Instellingen wijzigen\".",
+          "de": "Erstellt ein temporäres Passwort für das Gast-WLAN. Erfordert das Recht „Einstellungen ändern“."
         },
         "args": [
           {

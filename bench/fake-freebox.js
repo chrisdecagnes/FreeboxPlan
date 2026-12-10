@@ -9,6 +9,7 @@
  *
  * box.grantAfter : nombre de lectures « pending » avant l'acceptation sur l'écran.
  */
+const { EventEmitter } = require('events');
 const { password } = require('../lib/freebox');
 
 const HOSTS = [
@@ -166,6 +167,22 @@ function fakeFreebox(opts = {}) {
     'POST repeater/2/reboot/': () => { box.rep2Online = true; return ok({}); },
     'POST system/reboot/': () => { box.uptime = 30; return ok({}); },
   };
+
+  // flux d'événements simulé (remplace la WebSocket ws/event)
+  box.wsSent = [];
+  box.openEvents = async () => {
+    if (box.wsRefuse) throw new Error('refusé');
+    const ee = new EventEmitter();
+    ee.send = (m) => box.wsSent.push(m);
+    ee.close = () => ee.emit('close', 'closed');
+    box.ws = ee;
+    setImmediate(() => ee.emit('open'));
+    return ee;
+  };
+  box.notify = (event, mac, name, ip) => box.ws && box.ws.emit('message', {
+    action: 'notification', success: true, source: 'lan_host', event,
+    result: { id: `ether-${mac.toLowerCase()}`, primary_name: name, l2ident: { id: mac }, l3connectivities: ip ? [{ af: 'ipv4', addr: ip }] : [], reachable: event === 'l3addr_reachable' },
+  });
 
   box.transport = async (method, url, body, headers) => {
     const u = new URL(url);

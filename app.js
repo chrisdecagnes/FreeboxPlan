@@ -6,6 +6,7 @@ const N = require('./lib/normalize');
 const D = require('./lib/diagnostic');
 const M = require('./lib/monitor');
 const O = require('./lib/outages');
+const P = require('./lib/presence');
 const crypto = require('crypto');
 
 /** Mot de passe invité : 12 caractères faciles à dicter (sans 0/O, 1/l/I). */
@@ -41,7 +42,8 @@ const DEFAULTS = {
   tempAlert: 85, // °C
   repeaterLink: -72, // dBm
   neighborsHours: 6, // h entre deux lectures des réseaux voisins
-  uptimeDays: 90, // j sans redémarrage avant le conseil « redémarrer de temps en temps »
+  uptimeDays: 90,
+  presenceGrace: 5, // min avant de déclarer « parti » un appareil devenu injoignable // j sans redémarrage avant le conseil « redémarrer de temps en temps »
 };
 
 /**
@@ -59,6 +61,12 @@ class FreeboxPlanApp extends Homey.App {
     this.mem = this.homey.settings.get('mem') || {};
     this.outages = this.homey.settings.get('outages') || [];
     this.guests = [];
+    this.presence = {};
+    this.presenceReady = false;
+    this.ws = null;
+    this.wsLive = false;
+    this.wsDelay = 5000;
+    this.presenceTimer = this.homey.setInterval(() => this.presenceTick().catch(() => {}), 30000);
     this.neighbors = {};
     this.neighborsAt = 0;
     this.pairing = null;
@@ -77,6 +85,8 @@ class FreeboxPlanApp extends Homey.App {
     this.stopped = true;
     if (this.timer) this.homey.clearTimeout(this.timer);
     if (this.pairTimer) this.homey.clearTimeout(this.pairTimer);
+    if (this.presenceTimer) this.homey.clearInterval(this.presenceTimer);
+    this.stopEvents();
   }
 
   // ------------------------------------------------------------------ réglages
@@ -165,6 +175,13 @@ class FreeboxPlanApp extends Homey.App {
     await this.applyDevices(next);
     await this.updateTokens(next);
     for (const ev of events) await this.fire(ev).catch((e) => this.log('Flow', ev.type, e.message));
+    if (Array.isArray(raw.hosts)) {
+      const pev = P.fromHosts(this.presence, raw.hosts, next.at, !this.presenceReady);
+      this.presenceReady = true;
+      for (const ev of pev) await this.fire(ev).catch(() => {});
+    }
+    await this.presenceTick(next.at);
+    this.startEvents().catch(() => {});
     if (hadSnap) {
       for (const f of this.findings) {
         if (f.level !== 'info' && !prevCodes.has(f.code + JSON.stringify(f.params.name || ''))) {
@@ -217,6 +234,10 @@ class FreeboxPlanApp extends Homey.App {
       case 'client_disconnected':
         await t.client_disconnected.trigger(client(ev));
         return t.device_disconnected.trigger(client(ev), { mac: ev.mac });
+      case 'host_present':
+        return this.cards.host_arrived.trigger({ name: ev.name || '', mac: ev.mac, ip: ev.ip || '' }, { mac: ev.mac });
+      case 'host_away':
+        return this.cards.host_left.trigger({ name: ev.name || '', mac: ev.mac, ip: ev.ip || '' }, { mac: ev.mac });
       case 'weak_signal': return t.weak_signal.trigger({ ...client(ev), signal: ev.signal });
       case 'client_rate': return t.client_rate_above.trigger({ ...client(ev), rate: ev.down }, { down: ev.down, previous: ev.previous });
       case 'repeater_online':
@@ -257,7 +278,7 @@ class FreeboxPlanApp extends Homey.App {
     const T = (id) => f.getTriggerCard(id);
     this.cards = {};
     ['internet_lost', 'internet_restored', 'rebooted', 'temperature_above', 'wifi_changed', 'client_connected',
-      'client_disconnected', 'device_connected', 'device_disconnected', 'weak_signal', 'client_rate_above', 'diag_new'].forEach((id) => {
+      'client_disconnected', 'device_connected', 'device_disconnected', 'weak_signal', 'client_rate_above', 'host_arrived', 'host_left', 'diag_new'].forEach((id) => {
       this.cards[id] = T(id);
     });
     this.cards.repeater_online = f.getDeviceTriggerCard('repeater_online');
@@ -267,7 +288,7 @@ class FreeboxPlanApp extends Homey.App {
       && state.previous < args.temperature && state.temp >= args.temperature);
     this.cards.client_rate_above.registerRunListener(async (args, state) => typeof state.previous === 'number'
       && state.previous < args.rate && state.down >= args.rate);
-    ['device_connected', 'device_disconnected'].forEach((id) => {
+    ['device_connected', 'device_disconnected', 'host_arrived', 'host_left'].forEach((id) => {
       this.cards[id].registerRunListener(async (args, state) => !!args.client && args.client.mac === state.mac);
       this.cards[id].registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
     });
@@ -279,6 +300,9 @@ class FreeboxPlanApp extends Homey.App {
     const cc = f.getConditionCard('client_is_connected');
     cc.registerRunListener(async (args) => !!this.snap && !!args.client && this.snap.clients.some((c) => c.mac === args.client.mac));
     cc.registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
+    const hp = f.getConditionCard('host_is_present');
+    hp.registerRunListener(async (args) => !!args.client && !!(this.presence[args.client.mac] && this.presence[args.client.mac].present));
+    hp.registerArgumentAutocompleteListener('client', async (q) => this.clientAutocomplete(q));
     f.getConditionCard('repeater_is_online').registerRunListener(async (args) => {
       const r = this.repeaterById(args.device.getData().id);
       return !!(r && r.online);
@@ -384,6 +408,63 @@ class FreeboxPlanApp extends Homey.App {
     });
     this.schedule(5000);
     return true;
+  }
+
+  // ------------------------------------------------------------------ présence en direct
+
+  async presenceTick(now = Date.now()) {
+    const evs = P.tick(this.presence, now, this.config().presenceGrace * 60000);
+    for (const ev of evs) await this.fire(ev).catch(() => {});
+  }
+
+  /** Ouvre le flux d'événements de la box ; se reconnecte seul (5 s, puis jusqu'à 1 min). */
+  async startEvents() {
+    if (this.ws || this.stopped || !this.client.paired) return;
+    const open = this.eventsFactory || (() => this.client.openEvents());
+    let ws;
+    try {
+      this.ws = 'opening';
+      ws = await open();
+    } catch (e) {
+      this.ws = null;
+      this.retryEvents();
+      return;
+    }
+    if (this.stopped) { ws.close(); this.ws = null; return; }
+    this.ws = ws;
+    ws.on('open', () => {
+      this.wsLive = true;
+      this.wsDelay = 5000;
+      ws.send({ action: 'register', events: P.EVENTS });
+      this.pushSettings();
+    });
+    ws.on('message', (msg) => {
+      const evs = P.fromNotification(this.presence, msg, Date.now());
+      evs.forEach((ev) => this.fire(ev).catch(() => {}));
+    });
+    ws.on('error', () => {});
+    ws.on('close', (why) => {
+      if (this.ws === ws) this.ws = null;
+      this.wsLive = false;
+      if (why === 'http_403' || why === 'http_401') this.client.session = null; // session expirée
+      this.pushSettings();
+      if (why !== 'closed') this.retryEvents();
+    });
+  }
+
+  retryEvents() {
+    if (this.stopped || this.wsRetry) return;
+    const delay = this.wsDelay;
+    this.wsDelay = Math.min(60000, this.wsDelay * 2);
+    this.wsRetry = this.homey.setTimeout(() => { this.wsRetry = null; this.startEvents().catch(() => {}); }, delay);
+  }
+
+  stopEvents() {
+    if (this.wsRetry) { this.homey.clearTimeout(this.wsRetry); this.wsRetry = null; }
+    const ws = this.ws;
+    this.ws = null;
+    this.wsLive = false;
+    if (ws && ws.close) ws.close();
   }
 
   // ------------------------------------------------------------------ accès invité
@@ -513,6 +594,9 @@ class FreeboxPlanApp extends Homey.App {
   async unpair() {
     this.homey.settings.set('freebox', { host: this.link().host || DEFAULT_HOST });
     this.client = this.makeClient();
+    this.stopEvents();
+    this.presence = {};
+    this.presenceReady = false;
     this.snap = null;
     this.findings = [];
     this.pairing = null;
@@ -539,6 +623,7 @@ class FreeboxPlanApp extends Homey.App {
       findings: this.findings.map((f) => ({ ...f, text: this.findingText(f) })),
       config: this.config(),
       outages: this.outageSummary(),
+      live: this.wsLive,
       guests: this.guests,
     };
   }
@@ -556,6 +641,7 @@ class FreeboxPlanApp extends Homey.App {
     if (body.repeaterLink != null) c.repeaterLink = n(body.repeaterLink, -95, -40);
     if (body.neighborsHours != null) c.neighborsHours = n(body.neighborsHours, 1, 48);
     if (body.uptimeDays != null) c.uptimeDays = n(body.uptimeDays, 7, 365);
+    if (body.presenceGrace != null) c.presenceGrace = n(body.presenceGrace, 1, 60);
     this.homey.settings.set('config', c);
     return c;
   }

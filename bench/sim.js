@@ -150,6 +150,7 @@ async function startApp(o = {}) {
   const app = new App();
   app.homey = homey;
   app.transport = box.transport;
+  app.eventsFactory = box.openEvents;
   homey.app = app;
   await app.onInit();
   if (paired) await app.poll();

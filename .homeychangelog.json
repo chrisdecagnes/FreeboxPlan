@@ -1,4 +1,10 @@
 {
+  "0.2.0": {
+    "en": "Download and upload rate per Wi-Fi device, history of internet outages, Wi-Fi guest access (create, list, delete, also from Flows), live presence: a chosen device arrives on or leaves the network (Wi-Fi and Ethernet).",
+    "fr": "Débits par appareil Wi-Fi, historique des coupures d’Internet, accès Wi-Fi invités (création, liste, suppression, aussi par Flow), présence en direct : un appareil choisi arrive sur le réseau ou le quitte (Wi-Fi et Ethernet).",
+    "nl": "Snelheid per wifi-apparaat, geschiedenis van internetstoringen, wifi-gasttoegang (aanmaken, bekijken, verwijderen, ook via Flows), live aanwezigheid: een gekozen apparaat komt op het netwerk of verlaat het (wifi en ethernet).",
+    "de": "Raten pro WLAN-Gerät, Verlauf der Internetausfälle, WLAN-Gastzugang (erstellen, anzeigen, löschen, auch per Flow), Live-Anwesenheit: ein bestimmtes Gerät kommt ins Netzwerk oder verlässt es (WLAN und Ethernet)."
+  },
   "0.1.0": {
     "en": "First version: local Freebox OS API, \"Freebox Server\" device (internet, rates, Wi-Fi devices, temperature, Wi-Fi on/off, reboot), one device per Free Wi-Fi repeater, Wi-Fi diagnostic with one-tap fixes, Flow cards, in French, English, Dutch and German.",
     "fr": "Première version : API locale Freebox OS, appareil « Freebox Server » (Internet, débits, appareils Wi-Fi, température, Wi-Fi marche / arrêt, redémarrage), un appareil par répéteur Wi-Fi Free, diagnostic du Wi-Fi avec corrections en un geste, cartes Flow, en français, anglais, néerlandais et allemand.",

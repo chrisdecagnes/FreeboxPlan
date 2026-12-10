@@ -163,7 +163,11 @@
     "guest_password": "mot de passe : __k__",
     "confirm_guest_delete": "Supprimer l’accès invité « __name__ » ? Les invités qui l’utilisent seront déconnectés.",
     "delete_guest": "Supprimer",
-    "guest_hint": "Même réseau Wi-Fi, avec un mot de passe à part qui expire. « Internet seul » : l’invité ne voit pas vos appareils."
+    "guest_hint": "Réseau Wi-Fi invité à part, avec son propre mot de passe qui expire. « Internet seul » : l’invité ne voit pas vos appareils.",
+    "presence_grace": "Appareil parti après (min)",
+    "live": "Événements en direct",
+    "live_on": "connectés",
+    "live_off": "non connectés (relevés périodiques)"
   },
   "line_state": {
     "up": "Active",
