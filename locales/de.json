@@ -135,6 +135,7 @@
     "temp_alert": "Temperaturalarm ab (°C)",
     "rep_link": "Schwache Repeater-Verbindung unter (dBm)",
     "neighbors_h": "Netze in der Nähe alle (Std.)",
+    "uptime_days": "Neustart empfehlen nach (Tagen)",
     "save": "Speichern",
     "saved": "Einstellungen gespeichert.",
     "link_title": "Verbindung",

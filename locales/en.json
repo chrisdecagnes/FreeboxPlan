@@ -135,6 +135,7 @@
     "temp_alert": "Temperature alert from (°C)",
     "rep_link": "Weak repeater link below (dBm)",
     "neighbors_h": "Read nearby networks every (h)",
+    "uptime_days": "Suggest a reboot after (days)",
     "save": "Save",
     "saved": "Settings saved.",
     "link_title": "Link",

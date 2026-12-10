@@ -287,6 +287,7 @@
     $('o-temp').value = cfg.tempAlert;
     $('o-link').value = cfg.repeaterLink;
     $('o-nb').value = cfg.neighborsHours;
+    $('o-uptime').value = cfg.uptimeDays;
   }
 
   async function saveOptions() {
@@ -297,6 +298,7 @@
         tempAlert: Number($('o-temp').value),
         repeaterLink: Number($('o-link').value),
         neighborsHours: Number($('o-nb').value),
+        uptimeDays: Number($('o-uptime').value),
       });
       fillOptions(cfg);
       toast(__('settings.saved'));

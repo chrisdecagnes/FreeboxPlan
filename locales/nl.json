@@ -135,6 +135,7 @@
     "temp_alert": "Temperatuuralarm vanaf (°C)",
     "rep_link": "Zwakke repeaterverbinding onder (dBm)",
     "neighbors_h": "Netwerken in de buurt elke (u)",
+    "uptime_days": "Herstart aanraden na (dagen)",
     "save": "Opslaan",
     "saved": "Instellingen opgeslagen.",
     "link_title": "Koppeling",

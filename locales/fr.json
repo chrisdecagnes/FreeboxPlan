@@ -135,6 +135,7 @@
     "temp_alert": "Alerte température dès (°C)",
     "rep_link": "Lien répéteur faible sous (dBm)",
     "neighbors_h": "Réseaux voisins relus toutes les (h)",
+    "uptime_days": "Conseiller un redémarrage après (jours)",
     "save": "Enregistrer",
     "saved": "Réglages enregistrés.",
     "link_title": "Association",

@@ -30,7 +30,10 @@ class RepeaterDevice extends Homey.Device {
 
   async applyState(snap, error) {
     if (!snap) {
-      if (error) await this.setUnavailable(this.homey.__('errors.unreachable')).catch(() => {});
+      if (error) {
+        const msg = this.homey.__(error.code === 'not_paired' ? 'errors.not_paired' : 'errors.unreachable');
+        await this.setUnavailable(msg).catch(() => {});
+      }
       return;
     }
     const r = snap.repeaters.find((x) => String(x.id) === String(this.getData().id));

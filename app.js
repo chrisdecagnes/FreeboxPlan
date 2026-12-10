@@ -14,6 +14,7 @@ const DEFAULTS = {
   tempAlert: 85, // °C
   repeaterLink: -72, // dBm
   neighborsHours: 6, // h entre deux lectures des réseaux voisins
+  uptimeDays: 90, // j sans redémarrage avant le conseil « redémarrer de temps en temps »
 };
 
 /**
@@ -418,6 +419,7 @@ class FreeboxPlanApp extends Homey.App {
     this.snap = null;
     this.findings = [];
     this.pairing = null;
+    this.lastError = { code: 'not_paired', message: 'not_paired', at: Date.now() };
     if (this.timer) this.homey.clearTimeout(this.timer);
     await this.applyDevices(null);
     return true;
@@ -435,7 +437,7 @@ class FreeboxPlanApp extends Homey.App {
       model: this.client.info ? (this.client.info.box_model_name || this.client.info.device_name || null) : null,
       apiVersion: this.client.info ? this.client.info.api_version : null,
       pairing: this.pairStatus(),
-      error: this.lastError,
+      error: l.paired ? this.lastError : null,
       snapshot: this.snap,
       findings: this.findings.map((f) => ({ ...f, text: this.findingText(f) })),
       config: this.config(),
@@ -454,6 +456,7 @@ class FreeboxPlanApp extends Homey.App {
     if (body.tempAlert != null) c.tempAlert = n(body.tempAlert, 40, 110);
     if (body.repeaterLink != null) c.repeaterLink = n(body.repeaterLink, -95, -40);
     if (body.neighborsHours != null) c.neighborsHours = n(body.neighborsHours, 1, 48);
+    if (body.uptimeDays != null) c.uptimeDays = n(body.uptimeDays, 7, 365);
     this.homey.settings.set('config', c);
     return c;
   }
