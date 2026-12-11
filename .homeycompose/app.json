@@ -13,10 +13,10 @@
     "de": "FreeboxPlan"
   },
   "description": {
-    "en": "Monitor and control your Freebox Server and its Wi-Fi repeaters: internet, Wi-Fi devices, reboot and Wi-Fi tuning",
-    "fr": "Surveillez et pilotez votre Freebox Server et ses répéteurs Wi-Fi : Internet, appareils Wi-Fi, redémarrage et réglage du Wi-Fi",
-    "nl": "Bewaak en bedien je Freebox Server en zijn wifi-repeaters: internet, wifi-apparaten, herstarten en wifi-afstelling",
-    "de": "Überwachen und steuern Sie Ihren Freebox Server und seine WLAN-Repeater: Internet, WLAN-Geräte, Neustart und WLAN-Optimierung"
+    "en": "Your home network, Wi-Fi and repeaters, always in good shape",
+    "fr": "Votre réseau, votre Wi-Fi et vos répéteurs, toujours en forme",
+    "nl": "Je thuisnetwerk, wifi en repeaters, altijd in topvorm",
+    "de": "Ihr Heimnetz, WLAN und Repeater, immer in Bestform"
   },
   "category": [
     "internet"

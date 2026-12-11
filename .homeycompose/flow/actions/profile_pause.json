@@ -6,16 +6,16 @@
     "de": "Internetzugang eines Profils pausieren"
   },
   "titleFormatted": {
-    "en": "Pause [[profile]] for [[minutes]] min (0 = until resumed)",
-    "fr": "Couper [[profile]] pendant [[minutes]] min (0 = jusqu'à la reprise)",
-    "nl": "[[profile]] [[minutes]] min pauzeren (0 = tot hervatten)",
-    "de": "[[profile]] für [[minutes]] Min. pausieren (0 = bis zur Fortsetzung)"
+    "en": "Pause [[profile]] for [[minutes]] min",
+    "fr": "Couper [[profile]] pendant [[minutes]] min",
+    "nl": "[[profile]] [[minutes]] min pauzeren",
+    "de": "[[profile]] für [[minutes]] Min. pausieren"
   },
   "hint": {
-    "en": "Profiles are created in Freebox OS (Profiles app). Requires the \"Profiles\" right for FreeboxPlan.",
-    "fr": "Les profils se créent dans Freebox OS (app Profils). Demande le droit « Profils » pour FreeboxPlan.",
-    "nl": "Profielen maak je in Freebox OS (app Profielen). Vereist het recht \"Profielen\" voor FreeboxPlan.",
-    "de": "Profile werden in Freebox OS (App Profile) erstellt. Erfordert das Recht „Profile“ für FreeboxPlan."
+    "en": "Profiles are created in Freebox OS (Profiles app). Requires the \"Profiles\" right for FreeboxPlan. 0 minutes: until resumed.",
+    "fr": "Les profils se créent dans Freebox OS (app Profils). Demande le droit « Profils » pour FreeboxPlan. 0 minute : jusqu'à la reprise.",
+    "nl": "Profielen maak je in Freebox OS (app Profielen). Vereist het recht \"Profielen\" voor FreeboxPlan. 0 minuten: tot hervatten.",
+    "de": "Profile werden in Freebox OS (App Profile) erstellt. Erfordert das Recht „Profile“ für FreeboxPlan. 0 Minuten: bis zur Fortsetzung."
   },
   "args": [
     {

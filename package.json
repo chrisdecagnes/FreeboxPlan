@@ -14,7 +14,7 @@
     "publish-homey": "homey app publish",
     "bench": "node bench/server.js 8126 fr",
     "check-ui": "node bench/check.js",
-    "widget-preview": "node bench/widget-preview.js"
+    "widget-preview": "python3 scripts/widget_preview.py"
   },
   "dependencies": {},
   "engines": {

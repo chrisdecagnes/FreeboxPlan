@@ -1,13 +1,3 @@
-FreeboxPlan brengt je Freebox Server (Pop, Delta, Ultra, Revolution) en je Free-wifirepeaters naar Homey, via de lokale Freebox OS-API, zonder account of clouddienst.
+FreeboxPlan maakt van Homey de beheerder van je thuisnetwerk. De app praat rechtstreeks met je Freebox Server en de wifi-repeaters van Free via je lokale netwerk, zonder account en zonder clouddienst. Zo weet je altijd of het internet werkt, wie er verbonden is en hoe goed je wifi presteert, en kan Homey meteen reageren als er iets verandert.
 
-Apparaat „Freebox Server”: internet, download- en uploadsnelheid, wifi-apparaten, temperatuur, looptijd, wifi aan/uit en een herstartknop.
-
-Apparaat „Wifi-repeater” (één per repeater): online of niet, gekoppelde apparaten, verbinding met de box (Ethernet, of wifi met het signaal), herstarten.
-
-Wifi-diagnose: druk 2,4 GHz-kanaal (aanbevolen kanaal, met één tik toegepast), apparaten met zwak signaal, zwakke repeaterverbinding, warme box, te veel apparaten op 2,4 GHz.
-
-Flow-kaarten: internet weg of hersteld, de box is herstart, de temperatuur stijgt boven…, een apparaat of een gekozen apparaat komt op of verlaat de wifi, een apparaat heeft een zwak signaal, een repeater gaat offline of komt terug, de diagnose meldt een probleem; box of repeater herstarten, wifi en planning aan of uit, aanbevolen kanaal toepassen, de box kanalen laten kiezen.
-
-Aan de slag: app-instellingen → Koppelen, accepteer het verzoek op het scherm van de Freebox Server en vink daarna in Freebox OS → Gestion des accès → Applications „Modification des réglages de la Freebox” aan voor FreeboxPlan.
-
-Talen: Frans, Engels, Nederlands, Duits.
+Als de wifi het moeilijk heeft, legt FreeboxPlan in gewone woorden uit waarom en biedt de oplossing aan: een druk kanaal, een apparaat dat te ver weg is, een repeater met een zwakke verbinding. De app kan ook het internet van een profiel pauzeren tijdens het huiswerk, een tijdelijke wifi-toegang voor gasten openen en gezinsleden begroeten als ze thuiskomen, allemaal vanuit je Flows.

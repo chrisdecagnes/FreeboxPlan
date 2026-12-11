@@ -14,10 +14,10 @@
     "de": "FreeboxPlan"
   },
   "description": {
-    "en": "Monitor and control your Freebox Server and its Wi-Fi repeaters: internet, Wi-Fi devices, reboot and Wi-Fi tuning",
-    "fr": "Surveillez et pilotez votre Freebox Server et ses répéteurs Wi-Fi : Internet, appareils Wi-Fi, redémarrage et réglage du Wi-Fi",
-    "nl": "Bewaak en bedien je Freebox Server en zijn wifi-repeaters: internet, wifi-apparaten, herstarten en wifi-afstelling",
-    "de": "Überwachen und steuern Sie Ihren Freebox Server und seine WLAN-Repeater: Internet, WLAN-Geräte, Neustart und WLAN-Optimierung"
+    "en": "Your home network, Wi-Fi and repeaters, always in good shape",
+    "fr": "Votre réseau, votre Wi-Fi et vos répéteurs, toujours en forme",
+    "nl": "Je thuisnetwerk, wifi en repeaters, altijd in topvorm",
+    "de": "Ihr Heimnetz, WLAN und Repeater, immer in Bestform"
   },
   "category": [
     "internet"
@@ -1598,10 +1598,10 @@
           "de": "WLAN-Gastzugang erstellen"
         },
         "titleFormatted": {
-          "en": "Create guest access [[description]] for [[hours]] h ([[access]])",
-          "fr": "Créer l'accès invité [[description]] pour [[hours]] h ([[access]])",
-          "nl": "Gasttoegang [[description]] aanmaken voor [[hours]] u ([[access]])",
-          "de": "Gastzugang [[description]] für [[hours]] h erstellen ([[access]])"
+          "en": "Create guest access [[description]] for [[hours]] h with [[access]]",
+          "fr": "Créer l'accès invité [[description]] pour [[hours]] h avec [[access]]",
+          "nl": "Gasttoegang [[description]] aanmaken voor [[hours]] u met [[access]]",
+          "de": "Gastzugang [[description]] für [[hours]] h mit [[access]] erstellen"
         },
         "hint": {
           "en": "Creates a temporary password for the guest Wi-Fi network. Requires the \"Freebox settings\" right.",
@@ -1753,16 +1753,16 @@
           "de": "Internetzugang eines Profils pausieren"
         },
         "titleFormatted": {
-          "en": "Pause [[profile]] for [[minutes]] min (0 = until resumed)",
-          "fr": "Couper [[profile]] pendant [[minutes]] min (0 = jusqu'à la reprise)",
-          "nl": "[[profile]] [[minutes]] min pauzeren (0 = tot hervatten)",
-          "de": "[[profile]] für [[minutes]] Min. pausieren (0 = bis zur Fortsetzung)"
+          "en": "Pause [[profile]] for [[minutes]] min",
+          "fr": "Couper [[profile]] pendant [[minutes]] min",
+          "nl": "[[profile]] [[minutes]] min pauzeren",
+          "de": "[[profile]] für [[minutes]] Min. pausieren"
         },
         "hint": {
-          "en": "Profiles are created in Freebox OS (Profiles app). Requires the \"Profiles\" right for FreeboxPlan.",
-          "fr": "Les profils se créent dans Freebox OS (app Profils). Demande le droit « Profils » pour FreeboxPlan.",
-          "nl": "Profielen maak je in Freebox OS (app Profielen). Vereist het recht \"Profielen\" voor FreeboxPlan.",
-          "de": "Profile werden in Freebox OS (App Profile) erstellt. Erfordert das Recht „Profile“ für FreeboxPlan."
+          "en": "Profiles are created in Freebox OS (Profiles app). Requires the \"Profiles\" right for FreeboxPlan. 0 minutes: until resumed.",
+          "fr": "Les profils se créent dans Freebox OS (app Profils). Demande le droit « Profils » pour FreeboxPlan. 0 minute : jusqu'à la reprise.",
+          "nl": "Profielen maak je in Freebox OS (app Profielen). Vereist het recht \"Profielen\" voor FreeboxPlan. 0 minuten: tot hervatten.",
+          "de": "Profile werden in Freebox OS (App Profile) erstellt. Erfordert das Recht „Profile“ für FreeboxPlan. 0 Minuten: bis zur Fortsetzung."
         },
         "args": [
           {

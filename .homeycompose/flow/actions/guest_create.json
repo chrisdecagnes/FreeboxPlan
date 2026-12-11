@@ -6,10 +6,10 @@
     "de": "WLAN-Gastzugang erstellen"
   },
   "titleFormatted": {
-    "en": "Create guest access [[description]] for [[hours]] h ([[access]])",
-    "fr": "Créer l'accès invité [[description]] pour [[hours]] h ([[access]])",
-    "nl": "Gasttoegang [[description]] aanmaken voor [[hours]] u ([[access]])",
-    "de": "Gastzugang [[description]] für [[hours]] h erstellen ([[access]])"
+    "en": "Create guest access [[description]] for [[hours]] h with [[access]]",
+    "fr": "Créer l'accès invité [[description]] pour [[hours]] h avec [[access]]",
+    "nl": "Gasttoegang [[description]] aanmaken voor [[hours]] u met [[access]]",
+    "de": "Gastzugang [[description]] für [[hours]] h mit [[access]] erstellen"
   },
   "hint": {
     "en": "Creates a temporary password for the guest Wi-Fi network. Requires the \"Freebox settings\" right.",
