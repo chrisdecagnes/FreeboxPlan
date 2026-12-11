@@ -55,7 +55,13 @@ Quand `homey app publish` propose d'augmenter la version, répondez **Non**. Sur
 
 ### Texte pour la certification (anglais)
 
-> FreeboxPlan monitors and controls the Freebox Server (French ISP Free: Pop, Delta, Ultra, Revolution) and its Free Wi-Fi repeaters through the local Freebox OS API: internet state and rates, Wi-Fi devices, box temperature, repeater state and link, reboot of the box or a repeater, Wi-Fi on/off and schedule, and a Wi-Fi diagnostic (crowded 2.4 GHz channel, weak devices, weak repeater link) with one-tap fixes. The user authorises the app once on the Freebox Server screen; no cloud service or account is involved. The app needs no Homey permission.
+> FreeboxPlan monitors and controls the home network of the Freebox Server (French ISP Free: Pop, Delta, Ultra, Revolution) and its Free Wi-Fi repeaters through the local Freebox OS API: internet state and rates, Wi-Fi devices and their rates, repeater state and link, outage history, live presence of chosen devices, Wi-Fi guest access, parental control by profile (pause and resume), read-only MAC filter, a dashboard widget, and a Wi-Fi diagnostic (crowded 2.4 GHz channel, weak devices, weak repeater link) with one-tap fixes. The user authorises the app once on the Freebox Server screen; no cloud service or account is involved. The app needs no Homey permission.
+>
+> About the existing "Freebox" app (net.franceweb.freebox): it focuses on the Freebox Player (TV power, volume, channels, remote keys). FreeboxPlan does not control the Player at all; it covers the network side (Wi-Fi, repeaters, diagnostic, guest access, parental control, presence), which that app does not offer. Both can be installed side by side. The name FreeboxPlan is used because "Freebox" is already taken by that app; the app is not affiliated with Free or Iliad, which the readme does not claim either.
+
+### Images de la fiche
+
+Règles de la boutique : l'image de l'application doit être une photo vivante (pas un logo ni un dessin sur fond uni) ; les images des appareils doivent être une photo de l'appareil sur **fond blanc**, différente de l'image de l'application. Les aperçus du widget (1024 × 1024, fond transparent, sans texte) se régénèrent avec `npm run widget-preview`.
 
 ## 5. Versions suivantes
 
