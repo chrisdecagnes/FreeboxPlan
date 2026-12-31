@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Online",
+    "fr": "En ligne",
+    "nl": "Online",
+    "de": "Online"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/repeater.svg",
+  "insightsTitleTrue": {
+    "en": "Repeater online",
+    "fr": "Répéteur en ligne",
+    "nl": "Repeater online",
+    "de": "Repeater online"
+  },
+  "insightsTitleFalse": {
+    "en": "Repeater offline",
+    "fr": "Répéteur hors ligne",
+    "nl": "Repeater offline",
+    "de": "Repeater offline"
+  }
+}

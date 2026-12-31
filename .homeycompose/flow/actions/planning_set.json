@@ -1,0 +1,40 @@
+{
+  "title": {
+    "en": "Turn the Wi-Fi schedule on or off",
+    "fr": "Activer ou désactiver le planning Wi-Fi",
+    "nl": "Wifi-planning aan- of uitzetten",
+    "de": "WLAN-Zeitplan ein- oder ausschalten"
+  },
+  "titleFormatted": {
+    "en": "Wi-Fi schedule: [[state]]",
+    "fr": "Planning Wi-Fi : [[state]]",
+    "nl": "Wifi-planning: [[state]]",
+    "de": "WLAN-Zeitplan: [[state]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "state",
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "On",
+            "fr": "Activer",
+            "nl": "Aan",
+            "de": "An"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "fr": "Couper",
+            "nl": "Uit",
+            "de": "Aus"
+          }
+        }
+      ]
+    }
+  ]
+}

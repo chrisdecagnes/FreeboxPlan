@@ -1,0 +1,23 @@
+{
+  "title": {
+    "en": "More than … Wi-Fi devices",
+    "fr": "Plus de … appareils Wi-Fi",
+    "nl": "Meer dan … wifi-apparaten",
+    "de": "Mehr als … WLAN-Geräte"
+  },
+  "titleFormatted": {
+    "en": "!{{More|Not more}} than [[count]] Wi-Fi devices",
+    "fr": "!{{Plus|Pas plus}} de [[count]] appareils Wi-Fi",
+    "nl": "!{{Meer|Niet meer}} dan [[count]] wifi-apparaten",
+    "de": "!{{Mehr|Nicht mehr}} als [[count]] WLAN-Geräte"
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "count",
+      "min": 0,
+      "max": 500,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Internet",
+    "fr": "Internet",
+    "nl": "Internet",
+    "de": "Internet"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/internet.svg",
+  "insightsTitleTrue": {
+    "en": "Internet up",
+    "fr": "Internet rétabli",
+    "nl": "Internet hersteld",
+    "de": "Internet wieder da"
+  },
+  "insightsTitleFalse": {
+    "en": "Internet down",
+    "fr": "Internet coupé",
+    "nl": "Internet weg",
+    "de": "Internet ausgefallen"
+  }
+}

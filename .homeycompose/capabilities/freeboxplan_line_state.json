@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Line status",
+    "fr": "État de la liaison",
+    "nl": "Status verbinding",
+    "de": "Leitungsstatus"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/line.svg"
+}

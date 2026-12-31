@@ -1,0 +1,3 @@
+FreeboxPlan turns Homey into the caretaker of your home network. It talks directly to your Freebox Server and its Free Wi-Fi repeaters over your local network, with no account and no cloud service, so you always know whether the internet is up, who is connected and how well your Wi-Fi is doing, and Homey can react the moment something changes.
+
+When the Wi-Fi struggles, FreeboxPlan explains why in plain words and offers the fix: a crowded channel, a device too far away, a repeater with a weak link. It can also cut the internet of a profile when it is time for homework, open a temporary Wi-Fi access for your guests and greet family members as they come home, all from your Flows.

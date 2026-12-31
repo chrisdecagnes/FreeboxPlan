@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "A device left the Wi-Fi",
+    "fr": "Un appareil a quitté le Wi-Fi",
+    "nl": "Een apparaat heeft de wifi verlaten",
+    "de": "Ein Gerät hat das WLAN verlassen"
+  },
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "title": {
+        "en": "Band",
+        "fr": "Bande",
+        "nl": "Band",
+        "de": "Band"
+      },
+      "example": "5 GHz"
+    },
+    {
+      "name": "access_point",
+      "type": "string",
+      "title": {
+        "en": "Access point",
+        "fr": "Point d'accès",
+        "nl": "Toegangspunt",
+        "de": "Zugangspunkt"
+      },
+      "example": "Freebox Server"
+    }
+  ]
+}

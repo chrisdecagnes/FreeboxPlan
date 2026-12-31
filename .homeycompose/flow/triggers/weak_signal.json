@@ -1,0 +1,76 @@
+{
+  "title": {
+    "en": "A Wi-Fi device has a weak signal",
+    "fr": "Un appareil Wi-Fi capte mal",
+    "nl": "Een wifi-apparaat heeft een zwak signaal",
+    "de": "Ein WLAN-Gerät hat schwachen Empfang"
+  },
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "title": {
+        "en": "Band",
+        "fr": "Bande",
+        "nl": "Band",
+        "de": "Band"
+      },
+      "example": "5 GHz"
+    },
+    {
+      "name": "access_point",
+      "type": "string",
+      "title": {
+        "en": "Access point",
+        "fr": "Point d'accès",
+        "nl": "Toegangspunt",
+        "de": "Zugangspunkt"
+      },
+      "example": "Freebox Server"
+    },
+    {
+      "name": "signal",
+      "type": "number",
+      "title": {
+        "en": "Signal (dBm)",
+        "fr": "Signal (dBm)",
+        "nl": "Signaal (dBm)",
+        "de": "Signal (dBm)"
+      },
+      "example": -81
+    }
+  ]
+}

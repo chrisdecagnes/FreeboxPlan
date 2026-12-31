@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Resume internet access of a profile",
+    "fr": "Rétablir l'accès Internet d'un profil",
+    "nl": "Internettoegang van een profiel hervatten",
+    "de": "Internetzugang eines Profils fortsetzen"
+  },
+  "titleFormatted": {
+    "en": "Resume [[profile]]",
+    "fr": "Rétablir [[profile]]",
+    "nl": "[[profile]] hervatten",
+    "de": "[[profile]] fortsetzen"
+  },
+  "hint": {
+    "en": "Ends the pause; the profile's own schedule applies again.",
+    "fr": "Met fin à la pause ; le planning du profil s'applique de nouveau.",
+    "nl": "Beëindigt de pauze; het schema van het profiel geldt weer.",
+    "de": "Beendet die Pause; der Zeitplan des Profils gilt wieder."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "profile",
+      "title": {
+        "en": "Profile",
+        "fr": "Profil",
+        "nl": "Profiel",
+        "de": "Profil"
+      },
+      "placeholder": {
+        "en": "Choose a profile",
+        "fr": "Choisir un profil",
+        "nl": "Kies een profiel",
+        "de": "Profil wählen"
+      }
+    }
+  ]
+}

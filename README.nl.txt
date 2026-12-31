@@ -1,0 +1,3 @@
+FreeboxPlan maakt van Homey de beheerder van je thuisnetwerk. De app praat rechtstreeks met je Freebox Server en de wifi-repeaters van Free via je lokale netwerk, zonder account en zonder clouddienst. Zo weet je altijd of het internet werkt, wie er verbonden is en hoe goed je wifi presteert, en kan Homey meteen reageren als er iets verandert.
+
+Als de wifi het moeilijk heeft, legt FreeboxPlan in gewone woorden uit waarom en biedt de oplossing aan: een druk kanaal, een apparaat dat te ver weg is, een repeater met een zwakke verbinding. De app kan ook het internet van een profiel pauzeren tijdens het huiswerk, een tijdelijke wifi-toegang voor gasten openen en gezinsleden begroeten als ze thuiskomen, allemaal vanuit je Flows.

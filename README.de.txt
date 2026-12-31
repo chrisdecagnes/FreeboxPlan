@@ -1,0 +1,3 @@
+FreeboxPlan macht Homey zum Hüter Ihres Heimnetzes. Die App spricht über Ihr lokales Netz direkt mit Ihrem Freebox Server und den WLAN-Repeatern von Free, ohne Konto und ohne Cloud-Dienst. So wissen Sie jederzeit, ob das Internet läuft, wer verbunden ist und wie gut Ihr WLAN funktioniert, und Homey reagiert, sobald sich etwas ändert.
+
+Wenn das WLAN schwächelt, erklärt FreeboxPlan in einfachen Worten warum und bietet die Lösung an: ein überfüllter Kanal, ein zu weit entferntes Gerät, ein Repeater mit schwacher Verbindung. Die App kann auch das Internet eines Profils während der Hausaufgaben sperren, Ihren Gästen einen befristeten WLAN-Zugang öffnen und Familienmitglieder bei der Heimkehr begrüßen, alles aus Ihren Flows.

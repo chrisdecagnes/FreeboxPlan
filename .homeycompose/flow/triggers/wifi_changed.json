@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Wi-Fi was turned on or off",
+    "fr": "Le Wi-Fi a été activé ou coupé",
+    "nl": "Wifi is aan- of uitgezet",
+    "de": "WLAN wurde ein- oder ausgeschaltet"
+  },
+  "tokens": [
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "title": {
+        "en": "Wi-Fi on",
+        "fr": "Wi-Fi activé",
+        "nl": "Wifi aan",
+        "de": "WLAN an"
+      },
+      "example": true
+    }
+  ]
+}

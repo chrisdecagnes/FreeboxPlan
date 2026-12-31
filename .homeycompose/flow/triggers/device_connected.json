@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "A given device connected to Wi-Fi",
+    "fr": "Un appareil choisi s'est connecté au Wi-Fi",
+    "nl": "Een gekozen apparaat heeft verbinding gemaakt",
+    "de": "Ein bestimmtes Gerät hat sich verbunden"
+  },
+  "titleFormatted": {
+    "en": "[[client]] connected to Wi-Fi",
+    "fr": "[[client]] s'est connecté au Wi-Fi",
+    "nl": "[[client]] heeft verbinding gemaakt met wifi",
+    "de": "[[client]] hat sich mit dem WLAN verbunden"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "client",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "fr": "Choisir un appareil",
+        "nl": "Kies een apparaat",
+        "de": "Gerät wählen"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "title": {
+        "en": "Band",
+        "fr": "Bande",
+        "nl": "Band",
+        "de": "Band"
+      },
+      "example": "5 GHz"
+    },
+    {
+      "name": "access_point",
+      "type": "string",
+      "title": {
+        "en": "Access point",
+        "fr": "Point d'accès",
+        "nl": "Toegangspunt",
+        "de": "Zugangspunkt"
+      },
+      "example": "Freebox Server"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+FreeboxPlan fait de Homey le gardien de votre réseau. L’application dialogue directement avec votre Freebox Server et vos répéteurs Wi-Fi Free sur votre réseau local, sans compte ni service en ligne : vous savez à tout moment si Internet fonctionne, qui est connecté et comment se porte votre Wi-Fi, et Homey réagit dès que quelque chose change.
+
+Quand le Wi-Fi peine, FreeboxPlan explique pourquoi avec des mots simples et propose la correction : canal encombré, appareil trop loin, répéteur mal relié. Elle peut aussi couper Internet à un profil à l’heure des devoirs, ouvrir un accès Wi-Fi temporaire pour vos invités et saluer chacun à son retour à la maison, le tout depuis vos Flows.

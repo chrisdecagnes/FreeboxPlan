@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Internet connection lost",
+    "fr": "La connexion Internet est coupée",
+    "nl": "Internetverbinding verbroken",
+    "de": "Internetverbindung unterbrochen"
+  },
+  "tokens": [
+    {
+      "name": "state",
+      "type": "string",
+      "title": {
+        "en": "Connection state",
+        "fr": "État de la connexion",
+        "nl": "Verbindingsstatus",
+        "de": "Verbindungsstatus"
+      },
+      "example": "down"
+    }
+  ]
+}

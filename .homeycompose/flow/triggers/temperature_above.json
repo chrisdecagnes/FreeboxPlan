@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Box temperature rises above…",
+    "fr": "La température de la box dépasse…",
+    "nl": "Temperatuur box stijgt boven…",
+    "de": "Box-Temperatur steigt über…"
+  },
+  "titleFormatted": {
+    "en": "Box temperature rises above [[temperature]] °C",
+    "fr": "La température de la box dépasse [[temperature]] °C",
+    "nl": "Temperatuur box stijgt boven [[temperature]] °C",
+    "de": "Box-Temperatur steigt über [[temperature]] °C"
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "temperature",
+      "min": 30,
+      "max": 120,
+      "step": 1,
+      "placeholder": {
+        "en": "°C",
+        "fr": "°C",
+        "nl": "°C",
+        "de": "°C"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Temperature (°C)",
+        "fr": "Température (°C)",
+        "nl": "Temperatuur (°C)",
+        "de": "Temperatur (°C)"
+      },
+      "example": 78
+    }
+  ]
+}

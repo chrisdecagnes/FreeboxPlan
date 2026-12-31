@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "A given device is !{{|not}} on the network",
+    "fr": "Un appareil choisi !{{est|n'est pas}} sur le réseau",
+    "nl": "Een gekozen apparaat is !{{|niet}} op het netwerk",
+    "de": "Ein bestimmtes Gerät ist !{{|nicht}} im Netzwerk"
+  },
+  "titleFormatted": {
+    "en": "[[client]] is !{{|not}} on the network",
+    "fr": "[[client]] !{{est|n'est pas}} sur le réseau",
+    "nl": "[[client]] is !{{|niet}} op het netwerk",
+    "de": "[[client]] ist !{{|nicht}} im Netzwerk"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "client",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "fr": "Choisir un appareil",
+        "nl": "Kies een apparaat",
+        "de": "Gerät wählen"
+      }
+    }
+  ]
+}

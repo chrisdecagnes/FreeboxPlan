@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Firmware",
+    "fr": "Firmware",
+    "nl": "Firmware",
+    "de": "Firmware"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/firmware.svg"
+}

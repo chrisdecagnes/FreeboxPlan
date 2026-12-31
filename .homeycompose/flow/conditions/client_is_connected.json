@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "A given device is !{{|not}} on Wi-Fi",
+    "fr": "Un appareil choisi !{{est|n'est pas}} connecté au Wi-Fi",
+    "nl": "Een gekozen apparaat is !{{|niet}} verbonden",
+    "de": "Ein bestimmtes Gerät ist !{{|nicht}} verbunden"
+  },
+  "titleFormatted": {
+    "en": "[[client]] is !{{|not}} on Wi-Fi",
+    "fr": "[[client]] !{{est|n'est pas}} connecté au Wi-Fi",
+    "nl": "[[client]] is !{{|niet}} verbonden met wifi",
+    "de": "[[client]] ist !{{|nicht}} mit dem WLAN verbunden"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "client",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "fr": "Choisir un appareil",
+        "nl": "Kies een apparaat",
+        "de": "Gerät wählen"
+      }
+    }
+  ]
+}

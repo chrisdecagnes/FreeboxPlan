@@ -1,0 +1,103 @@
+{
+  "title": {
+    "en": "A Wi-Fi device's download rate rises above…",
+    "fr": "Le débit d'un appareil Wi-Fi dépasse…",
+    "nl": "Downloadsnelheid van een wifi-apparaat stijgt boven…",
+    "de": "Download-Rate eines WLAN-Geräts steigt über…"
+  },
+  "titleFormatted": {
+    "en": "A Wi-Fi device's download rate rises above [[rate]] Mbit/s",
+    "fr": "Le débit descendant d'un appareil Wi-Fi dépasse [[rate]] Mbit/s",
+    "nl": "Downloadsnelheid van een wifi-apparaat stijgt boven [[rate]] Mbit/s",
+    "de": "Download-Rate eines WLAN-Geräts steigt über [[rate]] Mbit/s"
+  },
+  "hint": {
+    "en": "Devices connected to the Freebox Server only (not to a repeater).",
+    "fr": "Appareils reliés directement au Freebox Server (pas à un répéteur).",
+    "nl": "Alleen apparaten die direct met de Freebox Server verbonden zijn (niet met een repeater).",
+    "de": "Nur direkt mit dem Freebox Server verbundene Geräte (nicht mit einem Repeater)."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "rate",
+      "min": 1,
+      "max": 10000,
+      "step": 1,
+      "placeholder": {
+        "en": "Mbit/s",
+        "fr": "Mbit/s",
+        "nl": "Mbit/s",
+        "de": "Mbit/s"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "name",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      },
+      "example": "Téléphone de Léa"
+    },
+    {
+      "name": "mac",
+      "type": "string",
+      "title": {
+        "en": "MAC address",
+        "fr": "Adresse MAC",
+        "nl": "MAC-adres",
+        "de": "MAC-Adresse"
+      },
+      "example": "AA:BB:CC:DD:EE:FF"
+    },
+    {
+      "name": "ip",
+      "type": "string",
+      "title": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "nl": "IP-adres",
+        "de": "IP-Adresse"
+      },
+      "example": "192.168.1.42"
+    },
+    {
+      "name": "band",
+      "type": "string",
+      "title": {
+        "en": "Band",
+        "fr": "Bande",
+        "nl": "Band",
+        "de": "Band"
+      },
+      "example": "5 GHz"
+    },
+    {
+      "name": "access_point",
+      "type": "string",
+      "title": {
+        "en": "Access point",
+        "fr": "Point d'accès",
+        "nl": "Toegangspunt",
+        "de": "Zugangspunkt"
+      },
+      "example": "Freebox Server"
+    },
+    {
+      "name": "rate",
+      "type": "number",
+      "title": {
+        "en": "Download rate (Mbit/s)",
+        "fr": "Débit descendant (Mbit/s)",
+        "nl": "Downloadsnelheid (Mbit/s)",
+        "de": "Download-Rate (Mbit/s)"
+      },
+      "example": 42
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Download",
+    "fr": "Débit descendant",
+    "nl": "Download",
+    "de": "Download"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "Mbit/s",
+    "fr": "Mbit/s",
+    "nl": "Mbit/s",
+    "de": "Mbit/s"
+  },
+  "decimals": 1,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/down.svg"
+}

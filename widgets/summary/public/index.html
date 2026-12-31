@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; }
+    .w { display: flex; flex-direction: column; gap: var(--homey-su-2, 8px); }
+    .head { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--homey-color-mono-300, #ccc); flex: none; }
+    .dot.ok { background: var(--homey-color-success, #2B8A3E); }
+    .dot.bad { background: var(--homey-color-danger, #E03131); }
+    .head .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rates { color: var(--homey-text-color-light, #888); white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--homey-su-2, 8px); }
+    .tile { background: var(--homey-color-mono-050, rgba(127,127,127,.08)); border-radius: 10px; padding: 8px; min-width: 0; }
+    .tile .v { font-size: var(--homey-font-size-large, 20px); font-weight: var(--homey-font-weight-bold, 700); line-height: 1.2; }
+    .tile .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .finding { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .finding.alert { color: var(--homey-text-color-danger, #E03131); }
+    .finding.warning { color: var(--homey-text-color-warning, #E8590C); }
+  </style>
+</head>
+<body class="homey-widget">
+  <div class="w">
+    <div class="head">
+      <span class="dot" id="dot"></span>
+      <span class="t homey-text-bold" id="title">Freebox</span>
+      <span class="rates homey-text-small" id="rates"></span>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="v" id="clients">—</div><div class="l homey-text-small-light" id="l-clients"></div></div>
+      <div class="tile"><div class="v" id="reps">—</div><div class="l homey-text-small-light" id="l-reps"></div></div>
+      <div class="tile"><div class="v" id="outages">—</div><div class="l homey-text-small-light" id="l-outages"></div></div>
+    </div>
+    <div class="finding homey-text-small" id="finding"></div>
+  </div>
+  <script>
+    (function () {
+      let H = null;
+      const $ = (id) => document.getElementById(id);
+      const t = (k, tokens) => (H && H.__ ? H.__(k, tokens) : k) || k;
+      const num = (v) => (typeof v === 'number' ? String(Math.round(v * 10) / 10) : '—');
+
+      function render(s) {
+        $('l-clients').textContent = t('widget.devices');
+        $('l-reps').textContent = t('widget.repeaters');
+        $('l-outages').textContent = t('widget.outages');
+        const dot = $('dot');
+        dot.className = 'dot';
+        if (!s.paired) { $('title').textContent = t('widget.not_paired'); return; }
+        if (!s.reachable) { dot.classList.add('bad'); $('title').textContent = t('widget.unreachable'); return; }
+        dot.classList.add(s.internet ? 'ok' : 'bad');
+        $('title').textContent = `${s.model || t('widget.title')} · ${t(s.internet ? 'widget.internet_up' : 'widget.internet_down')}`;
+        $('rates').textContent = `↓ ${num(s.down)} ↑ ${num(s.up)} Mbit/s`;
+        $('clients').textContent = String(s.clients);
+        $('reps').textContent = s.repeatersTotal ? `${s.repeatersOnline}/${s.repeatersTotal}` : '—';
+        $('outages').textContent = String(s.outages30);
+        const f = $('finding');
+        f.className = `finding homey-text-small ${s.finding ? s.finding.level : ''}`;
+        f.textContent = s.finding ? s.finding.text : t('widget.all_good');
+      }
+
+      async function refresh() {
+        try { render(await H.api('GET', '/')); } catch (e) { $('title').textContent = t('widget.unreachable'); }
+      }
+
+      window.onHomeyReady = async function onHomeyReady(Homey) {
+        H = Homey;
+        await refresh();
+        Homey.ready();
+        if (Homey.on) Homey.on('update', () => refresh());
+        setInterval(refresh, 60000);
+      };
+    }());
+  </script>
+</body>
+</html>

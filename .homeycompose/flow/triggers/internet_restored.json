@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Internet connection restored",
+    "fr": "La connexion Internet est rétablie",
+    "nl": "Internetverbinding hersteld",
+    "de": "Internetverbindung wiederhergestellt"
+  },
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Outage (minutes)",
+        "fr": "Durée de la coupure (minutes)",
+        "nl": "Duur onderbreking (minuten)",
+        "de": "Ausfalldauer (Minuten)"
+      },
+      "example": 12
+    }
+  ]
+}

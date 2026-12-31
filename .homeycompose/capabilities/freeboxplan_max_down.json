@@ -1,0 +1,21 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max download (line)",
+    "fr": "Débit max descendant",
+    "nl": "Max. download (lijn)",
+    "de": "Max. Download (Leitung)"
+  },
+  "getable": true,
+  "setable": false,
+  "units": {
+    "en": "Mbit/s",
+    "fr": "Mbit/s",
+    "nl": "Mbit/s",
+    "de": "Mbit/s"
+  },
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/max_down.svg"
+}
